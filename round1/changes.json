@@ -1,0 +1,369 @@
+[
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "5d40f016fa241ed122c8a96008eb2605a283252a",
+  "head": "427f639060ee8b1117fb19ccd40bd04f45cf2a77",
+  "date": "2026-12-20",
+  "title": "Fix hc.lib.emails to replace line breaks and carriage returns in subject",
+  "files": [
+   "hc/lib/emails.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "628e07b5513933d6baa66a007dcc462e839d054a",
+  "head": "5d40f016fa241ed122c8a96008eb2605a283252a",
+  "date": "2026-12-19",
+  "title": "Fix the parsing of email addresses with multiple \"@\" symbols",
+  "files": [
+   "hc/api/models.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "59360d9ae21f97ad47c8b00e126fe29b561a0af1",
+  "head": "628e07b5513933d6baa66a007dcc462e839d054a",
+  "date": "2026-12-17",
+  "title": "Update Pushover transport to use the Channel.po property",
+  "files": [
+   "hc/integrations/po/transport.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "9dc91a314b47e766777afa673bec3097ef16a211",
+  "head": "59360d9ae21f97ad47c8b00e126fe29b561a0af1",
+  "date": "2026-12-17",
+  "title": "Fix PoConf to handle integrations created before v1.4.0",
+  "files": [
+   "hc/api/models.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "d46613e150f06e635f23f4a210f0facd50739df9",
+  "head": "4257b2ec95ad7939d39c809a1ae16d55e3a95055",
+  "date": "2026-12-17",
+  "title": "Add ability to edit existing Pushover integrations",
+  "files": [
+   "hc/api/models.py",
+   "hc/front/views.py",
+   "hc/integrations/po/forms.py",
+   "hc/integrations/po/views.py"
+  ]
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "3babf3ddfb4b5f3127c5a4d2b00acf50a34afdfc",
+  "head": "33a9c58f57225a81d820ebd47bae653264fcbc59",
+  "date": "2026-12-06",
+  "title": "Bump Python to 3.15 and update Docker image versions (#1579)",
+  "files": [
+   "bookmarks/services/http_client.py",
+   "bookmarks/utils.py",
+   "bookmarks/views/access.py"
+  ]
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "ce55000004304564a1cc5d254e88d0fe9bfbc991",
+  "head": "2ffc8bbec2d4a9d372b291b871ac34d412067dc0",
+  "date": "2026-09-13",
+  "title": "Add SSRF protection for server-side requests (#1488)",
+  "files": [
+   "bookmarks/services/assets.py",
+   "bookmarks/services/http_client.py",
+   "bookmarks/services/preview_image_loader.py",
+   "bookmarks/services/website_loader.py"
+  ]
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "eb98e67d942436b8ad0207dae5fd99a268463a0b",
+  "head": "ce55000004304564a1cc5d254e88d0fe9bfbc991",
+  "date": "2026-09-12",
+  "title": "Add CORS support for the REST API (#1487)",
+  "files": [
+   "bookmarks/middlewares.py"
+  ]
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "a2c6f426b0b0e54197ea03fd6e32093f8a63ed79",
+  "head": "cd454f0ad2131605b86e59a58d3f083545d847f5",
+  "date": "2026-09-12",
+  "title": "Avoid reading assets into memory in full when viewing them in the UI (#1482)",
+  "files": [
+   "bookmarks/api/routes.py",
+   "bookmarks/services/assets.py",
+   "bookmarks/views/assets.py"
+  ]
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "8c2afb7e2f5a245a842d74c3eb46fa8d2278989a",
+  "head": "71d62f48b40a4393a1075d8e239590404c8acb10",
+  "date": "2026-09-12",
+  "title": "Fix custom CSS not working in reader view (#1481)",
+  "files": [
+   "bookmarks/templatetags/shared.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "727be416aef800b2b8d1e011acd154ab7a485fca",
+  "head": "6381dcef32ae1998d61ce6640b80c811ceb03e0a",
+  "date": "2026-12-17",
+  "title": "fix(core): measure \"Previous\" from the same child's last entry",
+  "files": [
+   "core/models.py",
+   "core/templatetags/misc.py",
+   "core/utils.py",
+   "core/views.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "1638cfb02e2681c5a0c2f24fdf8d20048fda995a",
+  "head": "59742df47f4083784186aeffc4d7d615323cbbaf",
+  "date": "2026-12-08",
+  "title": "fix: accept a decimal comma in number fields (#1191)",
+  "files": [
+   "core/forms.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "376bb9456c96c37dd1813ad5b9fe86f4cc582dd7",
+  "head": "1638cfb02e2681c5a0c2f24fdf8d20048fda995a",
+  "date": "2026-11-14",
+  "title": "fix(reports): show \"not enough data\" instead of an error when a child has only one diaper change",
+  "files": [
+   "reports/graphs/diaperchange_intervals.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "b0dffd407c883d1787f7af450883b456cc938a7b",
+  "head": "376bb9456c96c37dd1813ad5b9fe86f4cc582dd7",
+  "date": "2026-11-07",
+  "title": "fix(app-data): validate values and handle concurrent update conflicts",
+  "files": [
+   "api/views.py",
+   "core/models.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "b7ee700002f3aabd525d839c643cff36ff296a3c",
+  "head": "fca99a4a586e72f375d9defd2e830792e578e128",
+  "date": "2026-11-07",
+  "title": "feat(api): give API integrations a place for their own data",
+  "files": [
+   "api/filters.py",
+   "api/serializers.py",
+   "api/urls.py",
+   "api/views.py",
+   "core/admin.py",
+   "core/apps.py",
+   "core/models.py",
+   "webhooks/signals.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "6080156050ba8c8595aafa3b9a905b63aab3c586",
+  "head": "b021b0b6683f4d49dc0d2c51345b9a9334f147ec",
+  "date": "2026-12-18",
+  "title": "Hide soft-deleted projects from canonical API direct access",
+  "files": [
+   "bugsink/api_authorization.py",
+   "issues/serializers.py",
+   "releases/serializers.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "8f8bc7b6542d1c8a067e11172e114531cf7e8498",
+  "head": "6080156050ba8c8595aafa3b9a905b63aab3c586",
+  "date": "2026-12-14",
+  "title": "Require a list or tuple in safe_join",
+  "files": [
+   "theme/templatetags/issues.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "0dd99f63e700426656e7fb51082768b6241d76a9",
+  "head": "8f8bc7b6542d1c8a067e11172e114531cf7e8498",
+  "date": "2026-12-09",
+  "title": "Rename digest_event to digest_event_atomically",
+  "files": [
+   "ingest/tasks.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "c73ce71dc3811ed05ecbe15ce9e23a1fe5a3003b",
+  "head": "1a142538405b8ba5e807e6fa4ec29963bffca3ea",
+  "date": "2026-12-09",
+  "title": "Return 429 when the Snappea queue reaches its configured limit",
+  "files": [
+   "ingest/views.py",
+   "snappea/models.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "e1bbdca0dea525c97a33605ae270079816f696d5",
+  "head": "b42e12741f2468895006823ebd19945cdc44daaf",
+  "date": "2026-12-07",
+  "title": "Catch malformed minidumps by exception type",
+  "files": [
+   "files/minidump.py",
+   "ingest/tasks.py",
+   "sentry/minidump.py"
+  ]
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "8cf04891089113be49d65aa0e67dc0d83b9164be",
+  "head": "ddf33e22cd84114b29d907d2afc6db6af42d4a3d",
+  "date": "2026-12-09",
+  "title": "fix: invalid iCal file (empty line at end of file) (#9125)",
+  "files": [
+   "mealie/services/household_services/mealplan_ical_service.py"
+  ]
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "fbb355d361a612ca723e53b5f2dc92fe7ff96be4",
+  "head": "40e90111cf75692d92bbc0746ebee4cc7aa0e4ac",
+  "date": "2026-12-07",
+  "title": "feat: manually edit or clear last made date (#9403)",
+  "files": [
+   "mealie/schema/recipe/recipe.py",
+   "mealie/services/recipe/recipe_service.py"
+  ]
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "d12d1c1ef86a4ae1ec8eae999e67da0d058762e1",
+  "head": "dd6b46f15635c5438c5f80e30b0cd89a712d1705",
+  "date": "2026-12-07",
+  "title": "fix: don't create \"I made this\" from meal plan if a manual entry exists (#9402)",
+  "files": [
+   "mealie/services/scheduler/tasks/create_timeline_events.py"
+  ]
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "b8c004d953b9f17bec2dffd8f6d3a2b9a09ceb43",
+  "head": "96a76977f7dcf41c5dfbe0814c398388ba75104a",
+  "date": "2026-12-05",
+  "title": "fix: keep recipe references when an item update omits them (#9370)",
+  "files": [
+   "mealie/routes/households/controller_shopping_lists.py",
+   "mealie/services/household_services/shopping_lists.py"
+  ]
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "790db13f8588f55f8ed8ea2ffa14e8bda42fb271",
+  "head": "b8c004d953b9f17bec2dffd8f6d3a2b9a09ceb43",
+  "date": "2026-12-05",
+  "title": "fix: convert recipe quantities when shopping list items merge units (#9371)",
+  "files": [
+   "mealie/services/household_services/shopping_lists.py"
+  ]
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "5d8df7c4bb45b78f5f167b9f8a28a808e58538de",
+  "head": "115fa7e9c35af16e7d4146e1a36b999cc4f14caa",
+  "date": "2026-12-22",
+  "title": "fix(fiat): allow Stripe connection tokens for users allowed to use the provider (#4474)",
+  "files": [
+   "lnbits/core/views/fiat_api.py",
+   "lnbits/fiat/base.py",
+   "lnbits/fiat/stripe.py"
+  ]
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "9ad966b8151072a9d2772490d6c5320fd5f2b4f5",
+  "head": "5d8df7c4bb45b78f5f167b9f8a28a808e58538de",
+  "date": "2026-12-22",
+  "title": "Merge commit from fork",
+  "files": [
+   "lnbits/core/models/payments.py"
+  ]
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "4b32abc8d08782eddfd8f204afac73784259c6c6",
+  "head": "e40df1459b95ae194436e6f9434dee0fec52bb83",
+  "date": "2026-12-22",
+  "title": "fix(fiat): queue cash payment notifications when cancelled during commit (#4473)",
+  "files": [
+   "lnbits/core/services/fiat_providers.py",
+   "lnbits/db.py"
+  ]
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "1e19454393f2f3b8479ec2decd1e1ff636c20ea8",
+  "head": "4b32abc8d08782eddfd8f204afac73784259c6c6",
+  "date": "2026-12-21",
+  "title": "feat(wasm): expose cash payments for fiat wallets (#4472)",
+  "files": [
+   "lnbits/core/services/fiat_providers.py",
+   "lnbits/core/views/fiat_api.py",
+   "lnbits/core/wasm_ext/api/host.py",
+   "lnbits/core/wasm_ext/api/models.py",
+   "lnbits/db.py"
+  ]
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "19b80723d1bc3a4207b03efc76819c7825fedb83",
+  "head": "1e19454393f2f3b8479ec2decd1e1ff636c20ea8",
+  "date": "2026-12-21",
+  "title": "feat(wasm): expose fee reserve calculation utility (#4471)",
+  "files": [
+   "lnbits/core/wasm_ext/api/models.py",
+   "lnbits/core/wasm_ext/api/runtime.py",
+   "lnbits/core/wasm_ext/api/utils.py"
+  ]
+ }
+]

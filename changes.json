@@ -2,209 +2,136 @@
  {
   "app": "healthchecks",
   "repo": "healthchecks/healthchecks",
-  "base": "5d40f016fa241ed122c8a96008eb2605a283252a",
-  "head": "427f639060ee8b1117fb19ccd40bd04f45cf2a77",
-  "date": "2026-12-20",
-  "title": "Fix hc.lib.emails to replace line breaks and carriage returns in subject",
+  "base": "adabf9194e3964999ec936c04c5f456e57bb3500",
+  "head": "d46613e150f06e635f23f4a210f0facd50739df9",
+  "date": "2026-12-15",
+  "title": "Simplify handle_one_report",
   "files": [
-   "hc/lib/emails.py"
+   "hc/api/management/commands/sendreports.py"
   ]
  },
  {
   "app": "healthchecks",
   "repo": "healthchecks/healthchecks",
-  "base": "628e07b5513933d6baa66a007dcc462e839d054a",
-  "head": "5d40f016fa241ed122c8a96008eb2605a283252a",
-  "date": "2026-12-19",
-  "title": "Fix the parsing of email addresses with multiple \"@\" symbols",
-  "files": [
-   "hc/api/models.py"
-  ]
- },
- {
-  "app": "healthchecks",
-  "repo": "healthchecks/healthchecks",
-  "base": "59360d9ae21f97ad47c8b00e126fe29b561a0af1",
-  "head": "628e07b5513933d6baa66a007dcc462e839d054a",
-  "date": "2026-12-17",
-  "title": "Update Pushover transport to use the Channel.po property",
-  "files": [
-   "hc/integrations/po/transport.py"
-  ]
- },
- {
-  "app": "healthchecks",
-  "repo": "healthchecks/healthchecks",
-  "base": "9dc91a314b47e766777afa673bec3097ef16a211",
-  "head": "59360d9ae21f97ad47c8b00e126fe29b561a0af1",
-  "date": "2026-12-17",
-  "title": "Fix PoConf to handle integrations created before v1.4.0",
-  "files": [
-   "hc/api/models.py"
-  ]
- },
- {
-  "app": "healthchecks",
-  "repo": "healthchecks/healthchecks",
-  "base": "d46613e150f06e635f23f4a210f0facd50739df9",
-  "head": "4257b2ec95ad7939d39c809a1ae16d55e3a95055",
-  "date": "2026-12-17",
-  "title": "Add ability to edit existing Pushover integrations",
-  "files": [
-   "hc/api/models.py",
-   "hc/front/views.py",
-   "hc/integrations/po/forms.py",
-   "hc/integrations/po/views.py"
-  ]
- },
- {
-  "app": "linkding",
-  "repo": "sissbruecker/linkding",
-  "base": "3babf3ddfb4b5f3127c5a4d2b00acf50a34afdfc",
-  "head": "33a9c58f57225a81d820ebd47bae653264fcbc59",
-  "date": "2026-12-06",
-  "title": "Bump Python to 3.15 and update Docker image versions (#1579)",
-  "files": [
-   "bookmarks/services/http_client.py",
-   "bookmarks/utils.py",
-   "bookmarks/views/access.py"
-  ]
- },
- {
-  "app": "linkding",
-  "repo": "sissbruecker/linkding",
-  "base": "ce55000004304564a1cc5d254e88d0fe9bfbc991",
-  "head": "2ffc8bbec2d4a9d372b291b871ac34d412067dc0",
-  "date": "2026-09-13",
-  "title": "Add SSRF protection for server-side requests (#1488)",
-  "files": [
-   "bookmarks/services/assets.py",
-   "bookmarks/services/http_client.py",
-   "bookmarks/services/preview_image_loader.py",
-   "bookmarks/services/website_loader.py"
-  ]
- },
- {
-  "app": "linkding",
-  "repo": "sissbruecker/linkding",
-  "base": "eb98e67d942436b8ad0207dae5fd99a268463a0b",
-  "head": "ce55000004304564a1cc5d254e88d0fe9bfbc991",
-  "date": "2026-09-12",
-  "title": "Add CORS support for the REST API (#1487)",
-  "files": [
-   "bookmarks/middlewares.py"
-  ]
- },
- {
-  "app": "linkding",
-  "repo": "sissbruecker/linkding",
-  "base": "a2c6f426b0b0e54197ea03fd6e32093f8a63ed79",
-  "head": "cd454f0ad2131605b86e59a58d3f083545d847f5",
-  "date": "2026-09-12",
-  "title": "Avoid reading assets into memory in full when viewing them in the UI (#1482)",
-  "files": [
-   "bookmarks/api/routes.py",
-   "bookmarks/services/assets.py",
-   "bookmarks/views/assets.py"
-  ]
- },
- {
-  "app": "linkding",
-  "repo": "sissbruecker/linkding",
-  "base": "8c2afb7e2f5a245a842d74c3eb46fa8d2278989a",
-  "head": "71d62f48b40a4393a1075d8e239590404c8acb10",
-  "date": "2026-09-12",
-  "title": "Fix custom CSS not working in reader view (#1481)",
-  "files": [
-   "bookmarks/templatetags/shared.py"
-  ]
- },
- {
-  "app": "babybuddy",
-  "repo": "babybuddy/babybuddy",
-  "base": "727be416aef800b2b8d1e011acd154ab7a485fca",
-  "head": "6381dcef32ae1998d61ce6640b80c811ceb03e0a",
-  "date": "2026-12-17",
-  "title": "fix(core): measure \"Previous\" from the same child's last entry",
-  "files": [
-   "core/models.py",
-   "core/templatetags/misc.py",
-   "core/utils.py",
-   "core/views.py"
-  ]
- },
- {
-  "app": "babybuddy",
-  "repo": "babybuddy/babybuddy",
-  "base": "1638cfb02e2681c5a0c2f24fdf8d20048fda995a",
-  "head": "59742df47f4083784186aeffc4d7d615323cbbaf",
-  "date": "2026-12-08",
-  "title": "fix: accept a decimal comma in number fields (#1191)",
-  "files": [
-   "core/forms.py"
-  ]
- },
- {
-  "app": "babybuddy",
-  "repo": "babybuddy/babybuddy",
-  "base": "376bb9456c96c37dd1813ad5b9fe86f4cc582dd7",
-  "head": "1638cfb02e2681c5a0c2f24fdf8d20048fda995a",
-  "date": "2026-11-14",
-  "title": "fix(reports): show \"not enough data\" instead of an error when a child has only one diaper change",
-  "files": [
-   "reports/graphs/diaperchange_intervals.py"
-  ]
- },
- {
-  "app": "babybuddy",
-  "repo": "babybuddy/babybuddy",
-  "base": "b0dffd407c883d1787f7af450883b456cc938a7b",
-  "head": "376bb9456c96c37dd1813ad5b9fe86f4cc582dd7",
-  "date": "2026-11-07",
-  "title": "fix(app-data): validate values and handle concurrent update conflicts",
-  "files": [
-   "api/views.py",
-   "core/models.py"
-  ]
- },
- {
-  "app": "babybuddy",
-  "repo": "babybuddy/babybuddy",
-  "base": "b7ee700002f3aabd525d839c643cff36ff296a3c",
-  "head": "fca99a4a586e72f375d9defd2e830792e578e128",
-  "date": "2026-11-07",
-  "title": "feat(api): give API integrations a place for their own data",
-  "files": [
-   "api/filters.py",
-   "api/serializers.py",
-   "api/urls.py",
-   "api/views.py",
-   "core/admin.py",
-   "core/apps.py",
-   "core/models.py",
-   "webhooks/signals.py"
-  ]
- },
- {
-  "app": "bugsink",
-  "repo": "bugsink/bugsink",
-  "base": "6080156050ba8c8595aafa3b9a905b63aab3c586",
-  "head": "b021b0b6683f4d49dc0d2c51345b9a9334f147ec",
-  "date": "2026-12-18",
-  "title": "Hide soft-deleted projects from canonical API direct access",
-  "files": [
-   "bugsink/api_authorization.py",
-   "issues/serializers.py",
-   "releases/serializers.py"
-  ]
- },
- {
-  "app": "bugsink",
-  "repo": "bugsink/bugsink",
-  "base": "8f8bc7b6542d1c8a067e11172e114531cf7e8498",
-  "head": "6080156050ba8c8595aafa3b9a905b63aab3c586",
+  "base": "346886b2311762e58c5979303e5c9423534bd22e",
+  "head": "adabf9194e3964999ec936c04c5f456e57bb3500",
   "date": "2026-12-14",
-  "title": "Require a list or tuple in safe_join",
+  "title": "Split `filter(report_due | report_not_scheduled)` into two queries",
+  "files": [
+   "hc/api/management/commands/sendreports.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "484ecda4c6e0ff5779ee417811d58ccfb72c9803",
+  "head": "346886b2311762e58c5979303e5c9423534bd22e",
+  "date": "2026-12-14",
+  "title": "Add indexes for Profile.next_report_date and Profile.next_nag_date",
+  "files": [
+   "hc/accounts/models.py",
+   "hc/api/management/commands/sendreports.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "86e139f26156dbd7e4b50ef80e39409e8fecfd00",
+  "head": "83a9fc56de855f358260363707b7d6990819b44e",
+  "date": "2026-12-11",
+  "title": "Fix hc.front.views.docs_search to close sqlite3 connection",
+  "files": [
+   "hc/front/views.py"
+  ]
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "3bd8b22634da121b04c50409d8bc00140dfb1b86",
+  "head": "86e139f26156dbd7e4b50ef80e39409e8fecfd00",
+  "date": "2026-12-11",
+  "title": "Fix fido2-related warnings",
+  "files": [
+   "hc/lib/webauthn.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "75b06f01bfc307cff8a4b8d1ec590bc54c001fce",
+  "head": "b7ee700002f3aabd525d839c643cff36ff296a3c",
+  "date": "2026-11-07",
+  "title": "fix(l10n): keep en-GB date formats when forcing a 24-hour clock",
+  "files": [
+   "babybuddy/formats_24/en/formats.py",
+   "babybuddy/formats_24/en_GB/formats.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "9e2f04abc00f5d3937f2c1d3741d2b7f812edf89",
+  "head": "75b06f01bfc307cff8a4b8d1ec590bc54c001fce",
+  "date": "2026-11-07",
+  "title": "Add USE_24_HOUR_TIME_FORMAT setting to force a 24-hour clock",
+  "files": [
+   "babybuddy/formats_24/en/formats.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "6b93ce2659b4cc2b39e7ff989f1275881b23e595",
+  "head": "7f1907652df239fa7db52713ebbaaca882174784",
+  "date": "2026-10-27",
+  "title": "feat(dashboard): link the 'last' cards to the form that edits them",
+  "files": [
+   "dashboard/templatetags/cards.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "395b9492a9627a72c206adee95b621e15d805328",
+  "head": "09629cf633cf3a2059a21ade4cea7ea4d846422f",
+  "date": "2026-10-12",
+  "title": "fix(dashboard): apply the hide-data-age setting to the notes card",
+  "files": [
+   "dashboard/templatetags/cards.py"
+  ]
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "3bcc2a5e7345ebbbfcf42d4455ca5b1e9a5734e1",
+  "head": "d0bdae11f8fd9b35b93e52d53f6d6c9432f0a811",
+  "date": "2026-09-30",
+  "title": "fix(timeline): started activity shown before previously/SAME TIME finished activity",
+  "files": [
+   "core/timeline.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "b5c1820c7b3cb6d2acbdca0a3fc448a6acd4adc1",
+  "head": "6f8e114debf16664fcd69016441a07df5206f2fe",
+  "date": "2026-12-07",
+  "title": "Import Ferrigments from its own namespace",
+  "files": [
+   "bugsink/pygments_extensions.py",
+   "issues/views.py",
+   "theme/templatetags/code.py",
+   "theme/templatetags/issues.py"
+  ]
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "a2d346d2d19220f4e3f7aa1f48bbab87cda1ff5a",
+  "head": "b5c1820c7b3cb6d2acbdca0a3fc448a6acd4adc1",
+  "date": "2026-12-06",
+  "title": "Skip syntax highlighting for lines over 2,000 characters",
   "files": [
    "theme/templatetags/issues.py"
   ]
@@ -212,158 +139,218 @@
  {
   "app": "bugsink",
   "repo": "bugsink/bugsink",
-  "base": "0dd99f63e700426656e7fb51082768b6241d76a9",
-  "head": "8f8bc7b6542d1c8a067e11172e114531cf7e8498",
-  "date": "2026-12-09",
-  "title": "Rename digest_event to digest_event_atomically",
+  "base": "d6b961a1f4449bd75a66ab94e03c4e3fb7a88e78",
+  "head": "a2d346d2d19220f4e3f7aa1f48bbab87cda1ff5a",
+  "date": "2026-12-06",
+  "title": "Use Ferrigments for stack trace highlighting",
   "files": [
-   "ingest/tasks.py"
+   "issues/views.py",
+   "theme/templatetags/issues.py"
   ]
  },
  {
   "app": "bugsink",
   "repo": "bugsink/bugsink",
-  "base": "c73ce71dc3811ed05ecbe15ce9e23a1fe5a3003b",
-  "head": "1a142538405b8ba5e807e6fa4ec29963bffca3ea",
-  "date": "2026-12-09",
-  "title": "Return 429 when the Snappea queue reaches its configured limit",
-  "files": [
-   "ingest/views.py",
-   "snappea/models.py"
-  ]
- },
- {
-  "app": "bugsink",
-  "repo": "bugsink/bugsink",
-  "base": "e1bbdca0dea525c97a33605ae270079816f696d5",
-  "head": "b42e12741f2468895006823ebd19945cdc44daaf",
-  "date": "2026-12-07",
-  "title": "Catch malformed minidumps by exception type",
+  "base": "5e6b18f4f07b53503b5d2a0b70ec81f629e5c1c8",
+  "head": "e1bbdca0dea525c97a33605ae270079816f696d5",
+  "date": "2026-12-06",
+  "title": "Keep events with unreadable minidump attachments",
   "files": [
    "files/minidump.py",
    "ingest/tasks.py",
+   "ingest/views.py",
+   "issues/views.py",
    "sentry/minidump.py"
   ]
  },
  {
-  "app": "mealie",
-  "repo": "mealie-recipes/mealie",
-  "base": "8cf04891089113be49d65aa0e67dc0d83b9164be",
-  "head": "ddf33e22cd84114b29d907d2afc6db6af42d4a3d",
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "d6b961a1f4449bd75a66ab94e03c4e3fb7a88e78",
+  "head": "5e6b18f4f07b53503b5d2a0b70ec81f629e5c1c8",
+  "date": "2026-12-06",
+  "title": "Reject minidumps with an invalid signature",
+  "files": [
+   "ingest/views.py"
+  ]
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "d3021a9b5d1b829c7600ece4d68fa33140606dab",
+  "head": "1c5d6ac3b763d474d2af760051ff0180acd0ccd0",
   "date": "2026-12-09",
-  "title": "fix: invalid iCal file (empty line at end of file) (#9125)",
+  "title": "Added Search Switch",
   "files": [
-   "mealie/services/household_services/mealplan_ical_service.py"
+   "wger/nutrition/api/filtersets.py"
   ]
  },
  {
-  "app": "mealie",
-  "repo": "mealie-recipes/mealie",
-  "base": "fbb355d361a612ca723e53b5f2dc92fe7ff96be4",
-  "head": "40e90111cf75692d92bbc0746ebee4cc7aa0e4ac",
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "b98940261ba0ab378cd9f63753c6047a39eab543",
+  "head": "d3021a9b5d1b829c7600ece4d68fa33140606dab",
+  "date": "2026-12-09",
+  "title": "Keep the usage ranking off by defult",
+  "files": [
+   "wger/nutrition/models/ingredient_stats.py",
+   "wger/nutrition/tasks.py"
+  ]
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "1aab357745d7d8b8999b43a2305b684e174dc56e",
+  "head": "17608e59746e1547b7ffabc43cc1fcf9b5a82d35",
   "date": "2026-12-07",
-  "title": "feat: manually edit or clear last made date (#9403)",
+  "title": "Allow filtering deletion log and exercise videos by more fields",
   "files": [
-   "mealie/schema/recipe/recipe.py",
-   "mealie/services/recipe/recipe_service.py"
+   "wger/exercises/api/views.py"
   ]
  },
  {
-  "app": "mealie",
-  "repo": "mealie-recipes/mealie",
-  "base": "d12d1c1ef86a4ae1ec8eae999e67da0d058762e1",
-  "head": "dd6b46f15635c5438c5f80e30b0cd89a712d1705",
-  "date": "2026-12-07",
-  "title": "fix: don't create \"I made this\" from meal plan if a manual entry exists (#9402)",
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "652e7182396e82236863984cc9f2e233e0872c40",
+  "head": "967932b9eb62bfa7c3ce6931fa46fb1e6dad44fc",
+  "date": "2026-12-03",
+  "title": "Fix several bugs found while testing the management commands",
   "files": [
-   "mealie/services/scheduler/tasks/create_timeline_events.py"
+   "wger/gallery/helpers.py",
+   "wger/gallery/management/commands/check_gallery_images.py",
+   "wger/measurements/generators.py",
+   "wger/measurements/management/commands/dummy-generator-measurements.py",
+   "wger/nutrition/managers.py",
+   "wger/trophies/management/commands/evaluate_trophies.py",
+   "wger/utils/images.py"
   ]
  },
  {
-  "app": "mealie",
-  "repo": "mealie-recipes/mealie",
-  "base": "b8c004d953b9f17bec2dffd8f6d3a2b9a09ceb43",
-  "head": "96a76977f7dcf41c5dfbe0814c398388ba75104a",
-  "date": "2026-12-05",
-  "title": "fix: keep recipe references when an item update omits them (#9370)",
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "8dec35c374f438ee78986d31415a3f204788c91f",
+  "head": "652e7182396e82236863984cc9f2e233e0872c40",
+  "date": "2026-12-03",
+  "title": "Speed up the demo data generation",
   "files": [
-   "mealie/routes/households/controller_shopping_lists.py",
-   "mealie/services/household_services/shopping_lists.py"
+   "wger/core/demo.py",
+   "wger/manager/generators.py"
   ]
  },
  {
-  "app": "mealie",
-  "repo": "mealie-recipes/mealie",
-  "base": "790db13f8588f55f8ed8ea2ffa14e8bda42fb271",
-  "head": "b8c004d953b9f17bec2dffd8f6d3a2b9a09ceb43",
-  "date": "2026-12-05",
-  "title": "fix: convert recipe quantities when shopping list items merge units (#9371)",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "4da33425ee80c4eb9cccfe2070efa7f02d0426c7",
+  "head": "6f69769277c4635fa7cf3986183eb6d2b6caca85",
+  "date": "2026-12-23",
+  "title": "fixed user space update",
   "files": [
-   "mealie/services/household_services/shopping_lists.py"
+   "cookbook/serializer.py"
   ]
  },
  {
-  "app": "lnbits",
-  "repo": "lnbits/lnbits",
-  "base": "5d8df7c4bb45b78f5f167b9f8a28a808e58538de",
-  "head": "115fa7e9c35af16e7d4146e1a36b999cc4f14caa",
-  "date": "2026-12-22",
-  "title": "fix(fiat): allow Stripe connection tokens for users allowed to use the provider (#4474)",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "ba2e2fa9c27687bbc3b56ce98c840a66458d64a5",
+  "head": "4da33425ee80c4eb9cccfe2070efa7f02d0426c7",
+  "date": "2026-12-23",
+  "title": "fixed mealplan shopping creation",
   "files": [
-   "lnbits/core/views/fiat_api.py",
-   "lnbits/fiat/base.py",
-   "lnbits/fiat/stripe.py"
+   "cookbook/helper/shopping_helper.py"
   ]
  },
  {
-  "app": "lnbits",
-  "repo": "lnbits/lnbits",
-  "base": "9ad966b8151072a9d2772490d6c5320fd5f2b4f5",
-  "head": "5d8df7c4bb45b78f5f167b9f8a28a808e58538de",
-  "date": "2026-12-22",
-  "title": "Merge commit from fork",
-  "files": [
-   "lnbits/core/models/payments.py"
-  ]
- },
- {
-  "app": "lnbits",
-  "repo": "lnbits/lnbits",
-  "base": "4b32abc8d08782eddfd8f204afac73784259c6c6",
-  "head": "e40df1459b95ae194436e6f9434dee0fec52bb83",
-  "date": "2026-12-22",
-  "title": "fix(fiat): queue cash payment notifications when cancelled during commit (#4473)",
-  "files": [
-   "lnbits/core/services/fiat_providers.py",
-   "lnbits/db.py"
-  ]
- },
- {
-  "app": "lnbits",
-  "repo": "lnbits/lnbits",
-  "base": "1e19454393f2f3b8479ec2decd1e1ff636c20ea8",
-  "head": "4b32abc8d08782eddfd8f204afac73784259c6c6",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "67645ee40d374fccb3d5ae6260d257937d8d136a",
+  "head": "11dda35a83e8d7a1f5298d87a334371a0d4cd50d",
   "date": "2026-12-21",
-  "title": "feat(wasm): expose cash payments for fiat wallets (#4472)",
+  "title": "fixed AI importer",
   "files": [
-   "lnbits/core/services/fiat_providers.py",
-   "lnbits/core/views/fiat_api.py",
-   "lnbits/core/wasm_ext/api/host.py",
-   "lnbits/core/wasm_ext/api/models.py",
-   "lnbits/db.py"
+   "cookbook/views/api.py"
   ]
  },
  {
-  "app": "lnbits",
-  "repo": "lnbits/lnbits",
-  "base": "19b80723d1bc3a4207b03efc76819c7825fedb83",
-  "head": "1e19454393f2f3b8479ec2decd1e1ff636c20ea8",
-  "date": "2026-12-21",
-  "title": "feat(wasm): expose fee reserve calculation utility (#4471)",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "40f34e2454c46e0a69838cd57d0358da0ecb4694",
+  "head": "846bcd642310915fab850dd0eb14322deb1d97a9",
+  "date": "2026-12-19",
+  "title": "various fixes",
   "files": [
-   "lnbits/core/wasm_ext/api/models.py",
-   "lnbits/core/wasm_ext/api/runtime.py",
-   "lnbits/core/wasm_ext/api/utils.py"
+   "cookbook/helper/permission_helper.py",
+   "cookbook/helper/shopping_helper.py",
+   "cookbook/models.py",
+   "cookbook/serializer.py",
+   "cookbook/views/api.py"
+  ]
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "8b22f0ac564d95e8eead21fcf40846df513deeb8",
+  "head": "da4c05f46736347ee31925e241caabf01332c89b",
+  "date": "2026-12-15",
+  "title": "fix(userspace): return the updated instance from serializer update",
+  "files": [
+   "cookbook/serializer.py"
+  ]
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "30f6ab2ab0699230f6bce3ceb5fd140b19c91d6f",
+  "head": "35c54c16e15e4d036cf92eed1e8d49818f5f0497",
+  "date": "2026-12-05",
+  "title": "fix: make knowledge-base category descriptions optional",
+  "files": [
+   "src/helpdesk/models.py"
+  ]
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "9da8b6c4ab577b42c8877a0df51a3513d6ad7cf1",
+  "head": "eba446adc9e2a3864bc9b2c048cf9ffcef5a85ba",
+  "date": "2026-11-30",
+  "title": "feat: allow editing existing ticket CC permissions (#1552)",
+  "files": [
+   "src/helpdesk/forms.py",
+   "src/helpdesk/urls.py",
+   "src/helpdesk/views/staff.py"
+  ]
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "48914f2bac365ce3c566183f49e9a3b20747c998",
+  "head": "9a1fae3eefa365ced6b7fd23433f7ce479fc6598",
+  "date": "2026-11-28",
+  "title": "fix: handle invalid knowledge base article IDs",
+  "files": [
+   "src/helpdesk/views/kb.py"
+  ]
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "7154322c3b28e56afb1fd89c0354ddb85bef6981",
+  "head": "e9ba3d214e45117eef084b1a542bb9ec0f5dff2c",
+  "date": "2026-11-26",
+  "title": "fix: keep private follow-ups from reaching non-staff CCs",
+  "files": [
+   "src/helpdesk/update_ticket.py"
+  ]
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "649be7b084f888042f79a6a744a279bfd342417a",
+  "head": "f9069b77cbba7f7622b61e04a9d2e6c4c587e267",
+  "date": "2026-11-23",
+  "title": "chore: remove the unused Queue import from the staff views",
+  "files": [
+   "src/helpdesk/views/staff.py"
   ]
  }
 ]

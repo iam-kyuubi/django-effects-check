@@ -2,7 +2,13 @@
 import difflib, json, re, sys
 from collections import Counter, defaultdict
 
-TS = [(re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?([.,]\d+)?(Z|[+-]\d\d:?\d\d)?"), "<time>"),
+IDCOL = re.compile(r"(^|_)(id|uuid|pk|token|secret|hash|password|session_key|session_data|csrf\w*)$|[a-z](Id|Uuid|Token)$|^(code|checking_id|payment_hash|wallet|user|bolt11|payment_request|adminkey|inkey|preimage)$")
+def idm(col, v):
+    """row ids and random keys: keep only whether there is one"""
+    return "<id>" if v not in (None, "") and IDCOL.search(str(col)) else v
+TS = [(re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "<uuid>"), (re.compile(r"\b[0-9a-f]{32,}\b"), "<hex>"),
+      (re.compile(r'(csrf\w*"? *(?:value=|:|=) *")[^"]+', re.I), r"\1<csrf>"),
+      (re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?([.,]\d+)?(Z|[+-]\d\d:?\d\d)?"), "<time>"),
       (re.compile(r"\b1[789]\d{8}(\.\d+)?\b"), "<epoch>"), (re.compile(r"\b1[789]\d{11}\b"), "<epoch>"),
       (re.compile(r"\b\d\d:\d\d:\d\d(\.\d+)?\b"), "<clock>"),
       (re.compile(r"(/tmp|/home|/var)/[\w./+-]+"), "<path>"), (re.compile(r"\bline \d+, in "), "line N, in ")]
@@ -22,7 +28,7 @@ def flat(v, p, out):
         if not v:
             out[p] = "{}"
         for k, x in v.items():
-            flat(x, "%s.%s" % (p, k), out)
+            flat(x if isinstance(x, (dict, list)) else idm(k, x), "%s.%s" % (p, k), out)
     elif isinstance(v, list):
         out[p + ".len"] = len(v)
         for i, x in enumerate(v):
@@ -34,7 +40,7 @@ def flat(v, p, out):
 def leaves(u, schema):
     """-> {(kind, place, path): value}; text bodies are kept as line tuples"""
     o = {}
-    route = u.get("route") or re.sub(r"[0-9a-f]{8}-[0-9a-f-]{27}|\b\d+\b", "#", u["label"])
+    route = re.sub(r"/[A-Za-z0-9_-]{20,}", "/#", u.get("route") or "") or re.sub(r"[0-9a-f]{8}-[0-9a-f-]{27}|\b\d+\b", "#", u["label"])
     r = u.get("resp")
     if r:
         if "raised" in r:
@@ -58,7 +64,7 @@ def leaves(u, schema):
                     for k, v in f.items():
                         o["response", route, k] = v
                 else:
-                    o["response", route, "text"] = tuple(x.strip() for x in norm(b["t"]).splitlines() if x.strip())
+                    o["response", route, "text"] = (tuple(x.strip() for x in norm(b["t"]).splitlines() if x.strip()) if "html" in r["headers"].get("content-type", "") else tuple(norm(b["t"]).split("\n")))
             elif b:
                 o["response", route, "binary"] = b["b"]
     for t, c in u["rows"].items():
@@ -66,14 +72,15 @@ def leaves(u, schema):
             continue
         for op in ("add", "del"):
             o["database", t, op + ".count"] = len(c[op])
-            for i, row in enumerate(c[op]):
+            for i, row in enumerate(sorted(({k: norm(idm(k, v)) for k, v in w.items()} for w in c[op]), key=lambda w: json.dumps(w, sort_keys=True, default=str))):
                 for col, v in row.items():
                     schema[t].add(col)
                     o["database", t, "%s[%d].%s" % (op, i, col)] = norm(v)
-        for x in c["upd"]:
-            for col, v in x["set"].items():
+        o["database", t, "upd.count"] = len(c["upd"])
+        for i, x in enumerate(sorted(({k: norm(idm(k, v)) for k, v in w["set"].items()} for w in c["upd"]), key=lambda w: json.dumps(w, sort_keys=True, default=str))):
+            for col, v in x.items():
                 schema[t].add(col)
-                o["database", t, "upd[%s].%s" % (x["key"], col)] = norm(v)
+                o["database", t, "upd[%d].%s" % (i, col)] = v
     o["email", "mail", "count"] = len(u["mail"])
     for i, m in enumerate(u["mail"]):
         f = {}
@@ -138,9 +145,7 @@ def compare(files):
                     if bad:
                         noise[k[0], k[1], "line"] += 1
                         a, c = (tuple(x for x in y if x not in bad) for y in (a, c))
-                        if a != c and len(a) != len(c):
-                            continue
-                    if a != c:
+                    if Counter(a) != Counter(c):
                         dl = [x for x in difflib.unified_diff(a, c, lineterm="", n=0) if not x.startswith(("---", "+++", "@@"))]
                         cand.append((k, t, q[0], "\n".join(x for x in dl if x[0] == "-")[:900], "\n".join(x for x in dl if x[0] == "+")[:900]))
                     continue

@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 WORK = Path(os.environ.get("GATE_WORK", "/tmp/gate"))
-CAP, CAPV, TMO = 250, 120, 900
+CAP, CAPV, TMO = 250, 120, 1500
 TESTY = re.compile(r"(^|/)(tests?|testing)(/|$)|(^|/)(test_[^/]*|conftest|tests)\.py$|_tests?\.py$")
 
 APPS = {
@@ -13,6 +13,9 @@ APPS = {
     "linkding": dict(kind="django", settings="bookmarks.settings.dev", cwd=".", args=["bookmarks/tests"], pyfiles="test_*.py", env={}, prep="mkdir -p data"),
     "babybuddy": dict(kind="django", settings="babybuddy.settings.test", cwd=".", args=["api", "babybuddy", "core", "dashboard", "reports"], pyfiles="tests*.py test_*.py", env={}, prep="mkdir -p data"),
     "bugsink": dict(kind="django", settings="bugsink.settings.development", cwd=".", args=["."], pyfiles="test*.py", env=dict(SAMPLES_DIR="/tmp/event-samples")),
+    "wger": dict(kind="django", settings="settings.ci", cwd=".", args=["wger"], pyfiles="test*.py", env=dict(DJANGO_MEDIA_ROOT="/tmp/wger-test"), prep="mkdir -p /tmp/wger-test"),
+    "recipes": dict(kind="django", settings="recipes.test_settings", cwd=".", args=["cookbook/tests"], pyfiles="tests.py test_*.py *_tests.py", env=dict(SECRET_KEY="dummy-key")),
+    "django-helpdesk": dict(kind="django", settings="tests.test_settings", cwd=".", args=["tests", "--ignore=tests/e2e"], pyfiles="test*.py", env={}),
     "mealie": dict(kind="sqlalchemy", settings="", cwd=".", args=["tests"], pyfiles="test_*.py", env=dict(PRODUCTION="false")),
     "lnbits": dict(kind="sqlalchemy", settings="", cwd=".", args=["tests/api", "tests/unit"], pyfiles="test_*.py", env=dict(LNBITS_DATA_FOLDER="./tests/data", LNBITS_BACKEND_WALLET_CLASS="FakeWallet", PYTHONUNBUFFERED="1", DEBUG="true")),
 }
@@ -64,7 +67,7 @@ def targets(repo, c):
 def run_tests(app, wt, out, tg, select=None, vary=False, tmo=TMO):
     a = APPS[app]
     env = {**os.environ, **a["env"], "GATE_OUT": str(out), "GATE_TARGETS": str(tg), "GATE_KIND": a["kind"], "GATE_VARY": "1" if vary else "0",
-           "PYTHONPATH": os.pathsep.join([str(HERE), str(wt)]), "PYTHONHASHSEED": "0", "TZ": "UTC"}
+           "PYTHONPATH": os.pathsep.join([str(HERE), str(wt), str(Path(wt) / "src")]), "PYTHONHASHSEED": "0", "TZ": "UTC"}
     if select:
         env["GATE_SELECT"] = str(select)
     if a["settings"]:
@@ -149,9 +152,9 @@ def one(repo, app, i, c, outdir):
             if r["code"] not in (0, 1):
                 res.setdefault("bad_runs", {})[k] = r["tail"][-1200:]
         sys.path.insert(0, str(HERE))
-        import compare
+        import compare, rows
         fs = [od / x for x in ("a1.jsonl", "a2.jsonl", "b1.jsonl", "b2.jsonl")]
-        res["recorded"] = compare.compare(fs)
+        res["recorded"] = rows.compare(fs)
         try:
             res["api_shadow"] = compare.api_shadow(fs)
         except Exception as e:
@@ -159,7 +162,8 @@ def one(repo, app, i, c, outdir):
         if APPS[app]["kind"] == "django":
             for n in (1, 2):
                 pair([((app, old, od / f"va{n}.jsonl", od / "to.json", od / "selv.json", True), {}), ((app, new, od / f"vb{n}.jsonl", od / "tn.json", od / "selv.json", True), {})])
-            res["varied"] = compare.compare([od / x for x in ("va1.jsonl", "va2.jsonl", "vb1.jsonl", "vb2.jsonl")])
+            res["varied"] = rows.compare([od / x for x in ("va1.jsonl", "va2.jsonl", "vb1.jsonl", "vb2.jsonl")])
+        res["responses"] = compare.compare(fs)["groups"]  # information only, not judged
         res["compare_secs"] = round(time.time() - t, 1)
         res["status"] = "compared" if res["recorded"]["tests"] else "new side did not run"
     except Exception as e:

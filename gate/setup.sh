@@ -10,6 +10,9 @@ case $app in
  linkding) get sissbruecker/linkding; V 3.15; uv sync -q --active --no-install-package uwsgi;;
  babybuddy) get babybuddy/babybuddy; V 3.13; I -r requirements.txt pytest pytest-django tblib;;
  bugsink) get bugsink/bugsink; V 3.14; I -r requirements.txt -r requirements.development.txt pytest pytest-django; git clone -q --depth 1 https://github.com/bugsink/event-samples /tmp/event-samples;;
+ wger) get wger-project/wger; V 3.14; uv sync -q --active --frozen --group dev; I pytest-django;;
+ recipes) get TandoorRecipes/recipes; apt libsasl2-dev libldap2-dev libssl-dev libxml2-dev libxmlsec1-dev libxmlsec1-openssl libxslt-dev pkg-config; V 3.12; I -r requirements.txt pytest-django;;
+ django-helpdesk) get django-helpdesk/django-helpdesk; V 3.13; uv sync -q --active --all-extras --all-groups || I -e .; I pytest-django;;
  mealie) get mealie-recipes/mealie; apt libsasl2-dev libldap2-dev libssl-dev; V "$(grep -oP 'python *= *"\K[0-9.]+' mise.toml | head -1)"; UV_FROZEN=1 uv sync -q --active --group dev;;
  lnbits) get lnbits/lnbits; V 3.12; UV_FROZEN=1 uv sync -q --active --group dev || UV_FROZEN=1 uv sync -q --active;;
 esac

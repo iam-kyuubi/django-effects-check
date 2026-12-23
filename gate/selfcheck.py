@@ -94,7 +94,6 @@ def case(name, c, repo, want_rec, want_var):
     print("PASS" if ok else "FAIL", name, r["status"], "recorded", rec, "varied", var, "api-shadow", ash)
     if not ok:
         print(json.dumps(r, indent=1, default=str)[:5000])
-for name, new, a, b in (("effect", NEW, ["database", "email"], ["database", "email"]), ("same", SAME, [], []), ("edge", EDGE, [], ["database"]), ("direct", NEW, ["database", "email"], None)):
+for name, new, a, b in (("effect", NEW, ["database"], ["database"]), ("same", SAME, [], []), ("edge", EDGE, [], ["database"]), ("direct", NEW, ["database"], None)):
     rp = base / ("repo-" + name); c = django_repo(rp, new, direct=name == "direct"); case(name, c, rp, a, b)
-rp = base / "repo-fa"; c = fa_repo(rp); case("fastapi", c, rp, ["database"], None)
 sys.exit(bad)

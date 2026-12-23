@@ -90,14 +90,17 @@ def checkout(repo, c, app):
         else:
             sh("git", "-C", str(d), "checkout", "-f", "--detach", rev)
         sh("git", "-C", str(d), "clean", "-fdxq", "-e", "node_modules", "-e", "event-samples")
-    # new code, old tests
+    if os.environ.get("GATE_TESTS") == "head":  # exploratory run: the change's own tests on both versions
+        src, dst, a, b = new, old, c["head"], c["base"]
+    else:
+        src, dst, a, b = old, new, c["base"], c["head"]
     tree = lambda rev: {p for p in sh("git", "-C", repo, "ls-tree", "-r", "--name-only", rev).splitlines() if TESTY.search(p)}
-    ta, tb = tree(c["base"]), tree(c["head"])
+    ta, tb = tree(a), tree(b)
     ta_l = sorted(ta)
     for i in range(0, len(ta_l), 200):
-        sh("git", "-C", str(new), "checkout", c["base"], "--", *ta_l[i:i + 200])
+        sh("git", "-C", str(dst), "checkout", a, "--", *ta_l[i:i + 200])
     for p in tb - ta:
-        (new / p).unlink(missing_ok=True)
+        (dst / p).unlink(missing_ok=True)
     if APPS[app].get("prep"):
         for d in (old, new):
             sh("bash", "-c", APPS[app]["prep"], cwd=d)

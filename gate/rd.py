@@ -9,30 +9,43 @@ def main():
     repo = os.environ["GATE_REPO"]
     cs = [c for c in json.load(open(run.ROOT / "changes.json", encoding="utf8")) if c["app"] == app]
     for i, c in enumerate(cs):
-        sel = OUT / f"{app}-{i}" / "sel.json"
+        sel = run.ROOT / "sel" / f"{app}-{i}.json"
+        (OUT / f"{app}-{i}").mkdir(parents=True, exist_ok=True)
         if (idx and i not in idx) or not sel.exists():
             continue
         res, t = {"app": app, "i": i}, time.time()
         try:
             a = run.APPS[app]
-            _, new = run.checkout(repo, c, app)
-            g = ["git", "-C", str(new), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
-            run.sh(*g, "add", "-A"); run.sh(*g, "commit", "-q", "--allow-empty", "--no-verify", "-m", "new code, old tests")
-            head = run.sh("git", "-C", str(new), "rev-parse", "HEAD").strip()
+            old, new = run.checkout(repo, c, app)
+            # RealDiff refuses a repository with more than one language marker, so hide the front end's from it
+            def hide(tree):
+                for m in ("package.json", "frontend/package.json", "docs/package.json"):
+                    (tree / m).unlink(missing_ok=True)
+                if not any((tree / m).exists() for m in ("pyproject.toml", "setup.py", "requirements.txt")):
+                    raise RuntimeError("no python marker")
+            def commit(tree, msg):
+                run.sh("git", "-C", str(tree), "-c", "user.name=t", "-c", "user.email=t@example.invalid", "add", "-A", "--", ".")
+                t = run.sh("git", "-C", str(tree), "write-tree").strip()
+                return t
+            hide(old); hide(new)
+            env0 = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+            b = run.sh("git", "-C", repo, *env0, "commit-tree", commit(old, "o"), "-m", "old").strip()
+            head = run.sh("git", "-C", repo, *env0, "commit-tree", commit(new, "n"), "-p", b, "-m", "new code, old tests").strip()
+            for n, x in (("rdbase", b), ("rdhead", head)):
+                run.sh("git", "-C", repo, "branch", "-f", n, x)
             clone = Path("/tmp/rd") / f"{app}-{i}"
             shutil.rmtree(clone, ignore_errors=True)
             run.sh("git", "clone", "-q", "--no-checkout", repo, str(clone))
-            run.sh("git", "-C", str(clone), "fetch", "-q", repo, c["base"]); run.sh("git", "-C", str(clone), "fetch", "-q", str(new), head)
-            run.sh("git", "-C", str(clone), "checkout", "-qf", c["base"])
+            run.sh("git", "-C", str(clone), "checkout", "-qf", b)
             prep = a.get("prep", "true")
             cmd = "bash -c '%s; python -m pytest -q -p realdiff_python.pytest_plugin -p gate_select -p no:cacheprovider -p no:randomly -p no:xdist -o addopts= -o \"python_files=%s\" %s'" % (prep, a["pyfiles"], " ".join(a["args"]))
             (clone / ".realdiff").mkdir(exist_ok=True)
-            (clone / ".realdiff/config.yml").write_text("language: python\ntest: %s\n" % json.dumps(cmd))
+            (clone / ".realdiff/config.yml").write_text("test: %s\n" % json.dumps(cmd))
             env = {**os.environ, **a["env"], "GATE_SELECT": str(sel), "PYTHONPATH": str(run.HERE), "REALDIFF_PYTHON": sys.executable, "PYTHONHASHSEED": "0", "TZ": "UTC"}
             if a["settings"]:
                 env["DJANGO_SETTINGS_MODULE"] = a["settings"]
             fj = OUT / f"{app}-{i}" / "realdiff.json"
-            p = subprocess.run(["/tmp/realdiff/realdiff", str(clone), "--base", c["base"], "--pr", head, "--work", str(clone) + "-w", "--findings", str(fj)],
+            p = subprocess.run(["/tmp/realdiff/realdiff", str(clone), "--base", b, "--pr", head, "--work", str(clone) + "-w", "--findings", str(fj)],
                                env=env, capture_output=True, text=True, errors="replace", timeout=900)
             res.update(exit=p.returncode, tail=(p.stdout + p.stderr)[-3500:])
             if fj.exists():

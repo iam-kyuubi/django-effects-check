@@ -5,6 +5,8 @@ on:
       apps: {description: 'JSON list', default: '["healthchecks"]'}
       idx: {description: 'JSON list of change numbers', default: '[0,1,2,3,4]'}
       realdiff: {description: 'also run RealDiff', type: boolean, default: false}
+      mode: {description: 'compare or realdiff-only', default: compare}
+      tests: {description: 'base or head', default: base}
 permissions: {contents: read}
 jobs:
   selfcheck:
@@ -34,12 +36,14 @@ jobs:
       - name: Setup
         run: bash gate/setup.sh ${{ matrix.app }}
       - name: Compare
+        if: inputs.mode == 'compare'
+        env: {GATE_TESTS: "${{ inputs.tests }}"}
         run: |
           export GATE_REPO=/tmp/src/${{ matrix.app }}
           export PATH=/tmp/env/bin:$PATH
           python gate/run.py ${{ matrix.app }} ${{ matrix.idx }}
       - name: RealDiff
-        if: inputs.realdiff && !cancelled()
+        if: (inputs.realdiff || inputs.mode == 'realdiff-only') && !cancelled()
         run: |
           cd /tmp && curl -fsSLO https://github.com/issacnitin/RealDiff/releases/download/v0.4.0/realdiff-v0.4.0-linux-x64.tar.gz
           curl -fsSL https://github.com/issacnitin/RealDiff/releases/download/v0.4.0/realdiff-v0.4.0-linux-x64.tar.gz.sha256 | awk '{print $1"  realdiff-v0.4.0-linux-x64.tar.gz"}' | sha256sum -c

@@ -38,7 +38,7 @@ def main():
             run.sh("git", "clone", "-q", "--no-checkout", repo, str(clone))
             run.sh("git", "-C", str(clone), "checkout", "-qf", b)
             prep = a.get("prep", "true")
-            cmd = "bash -c '%s; python -m pytest -q -p realdiff_python.pytest_plugin -p gate_select -p no:cacheprovider -p no:randomly -p no:xdist -o addopts= -o \"python_files=%s\" %s'" % (prep, a["pyfiles"], " ".join(a["args"]))
+            cmd = "bash -c '%s; env | grep REALDIFF_ > /tmp/rd-env.txt; python -c \"import sys;print(sys.monitoring.get_tool(5),sys.path[:4])\" >> /tmp/rd-env.txt 2>&1; python -m pytest -q -p realdiff_python.pytest_plugin -p gate_select -p no:cacheprovider -p no:randomly -p no:xdist -o addopts= -o \"python_files=%s\" %s'" % (prep, a["pyfiles"], " ".join(a["args"]))
             (clone / ".realdiff").mkdir(exist_ok=True)
             (clone / ".realdiff/config.yml").write_text("test: %s\n" % json.dumps(cmd))
             env = {**os.environ, **a["env"], "GATE_SELECT": str(sel), "PYTHONPATH": str(run.HERE), "REALDIFF_PYTHON": sys.executable, "PYTHONHASHSEED": "0", "TZ": "UTC"}
@@ -55,6 +55,10 @@ def main():
         except Exception as e:
             res["error"] = repr(e)[-1500:]
         res["secs"] = round(time.time() - t, 1)
+        if os.path.exists("/tmp/rd-env.txt"):
+            res["env"] = open("/tmp/rd-env.txt").read()[-3000:]
+            print(res["env"])
+            os.remove("/tmp/rd-env.txt")
         shutil.rmtree(f"/tmp/rd/{app}-{i}-w", ignore_errors=True)
         (OUT / f"{app}-{i}-realdiff.json").write_text(json.dumps(res, indent=1))
         print("RD", app, i, res.get("exit"), res["secs"], res.get("counts"), res.get("error", ""), "\n".join(res.get("tail", "").splitlines()[-14:])[:1300], flush=True)

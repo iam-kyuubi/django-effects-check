@@ -40,13 +40,15 @@ def main():
             prep = a.get("prep", "true")
             cmd = "bash -c '%s; env | grep REALDIFF_ > /tmp/rd-env.txt; python -c \"import sys;print(sys.monitoring.get_tool(5),sys.path[:4])\" >> /tmp/rd-env.txt 2>&1; python -m pytest -q -p realdiff_python.pytest_plugin -p gate_select -p no:cacheprovider -p no:randomly -p no:xdist -o addopts= -o \"python_files=%s\" %s'" % (prep, a["pyfiles"], " ".join(a["args"]))
             (clone / ".realdiff").mkdir(exist_ok=True)
-            (clone / ".realdiff/config.yml").write_text("test: %s\n" % json.dumps(cmd))
+            # its default scope only matches src/, lib/, app/ or test*/, and records nothing in these repositories
+            tops = sorted({x.split("/")[0] for x in run.sh("git", "-C", str(clone), "ls-files", "*.py").split() if "/" in x})
+            (clone / ".realdiff/config.yml").write_text("test: %s\ninclude_namespaces: %s\n" % (json.dumps(cmd), json.dumps(tops)))
             env = {**os.environ, **a["env"], "GATE_SELECT": str(sel), "PYTHONPATH": str(run.HERE), "REALDIFF_PYTHON": sys.executable, "PYTHONHASHSEED": "0", "TZ": "UTC"}
             if a["settings"]:
                 env["DJANGO_SETTINGS_MODULE"] = a["settings"]
             fj = OUT / f"{app}-{i}" / "realdiff.json"
             p = subprocess.run(["/tmp/realdiff/realdiff", str(clone), "--base", b, "--pr", head, "--work", str(clone) + "-w", "--findings", str(fj)],
-                               env=env, capture_output=True, text=True, errors="replace", timeout=900)
+                               env=env, capture_output=True, text=True, errors="replace", timeout=2400)
             res.update(exit=p.returncode, tail=(p.stdout + p.stderr)[-3500:])
             if fj.exists():
                 d = json.load(open(fj)); res["keys"] = list(d); res["status"] = d.get("status"); res["counts"] = d.get("counts")

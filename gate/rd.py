@@ -38,7 +38,7 @@ def main():
             run.sh("git", "clone", "-q", "--no-checkout", repo, str(clone))
             run.sh("git", "-C", str(clone), "checkout", "-qf", b)
             prep = a.get("prep", "true")
-            cmd = "bash -c '%s; env | grep REALDIFF_ > /tmp/rd-env.txt; python -c \"import sys;print(sys.monitoring.get_tool(5),sys.path[:4])\" >> /tmp/rd-env.txt 2>&1; python -m pytest -q -p realdiff_python.pytest_plugin -p gate_select -p no:cacheprovider -p no:randomly -p no:xdist -o addopts= -o \"python_files=%s\" %s'" % (prep, a["pyfiles"], " ".join(a["args"]))
+            cmd = "bash -c '%s; env | grep REALDIFF_ > /tmp/rd-env.txt; python -c \"import sys;print(sys.monitoring.get_tool(5),sys.path[:4])\" >> /tmp/rd-env.txt 2>&1; python -m pytest -q -p realdiff_python.pytest_plugin -p gate_select -p no:cacheprovider -p no:randomly -p no:xdist -o addopts= -o \"python_files=%s\" %s 2>&1 | tee -a /tmp/rd-py.txt'" % (prep, a["pyfiles"], " ".join(a["args"]))
             (clone / ".realdiff").mkdir(exist_ok=True)
             # its default scope only matches src/, lib/, app/ or test*/, and records nothing in these repositories
             tops = sorted({x.split("/")[0] for x in run.sh("git", "-C", str(clone), "ls-files", "*.py").split() if "/" in x})
@@ -47,6 +47,10 @@ def main():
             if a["settings"]:
                 env["DJANGO_SETTINGS_MODULE"] = a["settings"]
             fj = OUT / f"{app}-{i}" / "realdiff.json"
+            # v0.4.0 crashes on Python 3.13+ (frame.f_locals is no longer a dict); fix that here to give it a fair run
+            rt = Path("/tmp/realdiff/tracers/python/realdiff_python/runtime.py")
+            x = rt.read_text()
+            rt.write_text(x.replace("dict.get(locals_, name, MISSING)", "dict(locals_).get(name, MISSING)").replace('dict.get(frame.f_locals, "self", MISSING)', 'dict(frame.f_locals).get("self", MISSING)'))
             p = subprocess.run(["/tmp/realdiff/realdiff", str(clone), "--base", b, "--pr", head, "--work", str(clone) + "-w", "--findings", str(fj)],
                                env=env, capture_output=True, text=True, errors="replace", timeout=2400)
             res.update(exit=p.returncode, tail=(p.stdout + p.stderr)[-3500:])
@@ -57,6 +61,9 @@ def main():
         except Exception as e:
             res["error"] = repr(e)[-1500:]
         res["secs"] = round(time.time() - t, 1)
+        if os.path.exists("/tmp/rd-py.txt"):
+            res["pytest"] = open("/tmp/rd-py.txt", errors="replace").read()[-6000:]
+            os.remove("/tmp/rd-py.txt")
         if os.path.exists("/tmp/rd-env.txt"):
             res["env"] = open("/tmp/rd-env.txt").read()[-3000:]
             print(res["env"])

@@ -17,6 +17,7 @@ class Probe(TestCase):
             for n in NAMES:
                 call("signature " + n, thumbnails.parse_signature, n)
             call("allowed", thumbnails.allowed_signatures)
+            call("written as", lambda: [thumbnails.format_signature(s) for s in map(thumbnails.parse_signature, NAMES) if s])
             for n in NAMES:
                 if not default_storage.exists("probe/" + n):
                     default_storage.save("probe/" + n, ContentFile(b"x" * 10))

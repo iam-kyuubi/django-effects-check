@@ -1,7 +1,7 @@
 # dir: tests/integration_tests/user_recipe_tests
 import pytest
 from tests.utils import api_routes
-from .test_recipe_suggestions import create_food, create_recipe, create_tool
+from tests.integration_tests.user_recipe_tests.test_recipe_suggestions import create_food, create_recipe, create_tool
 
 
 def _ask(api_client, user, **p):

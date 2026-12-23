@@ -8,7 +8,7 @@ I(){ uv pip install -q "$@"; }
 apt(){ sudo apt-get update -qq; sudo apt-get install -y -qq "$@" >/dev/null; }
 case $app in
  healthchecks) get healthchecks/healthchecks; apt libcurl4-openssl-dev libssl-dev; V 3.14; I -r requirements.txt -r requirements-dev.txt pytest-django;;
- linkding) get sissbruecker/linkding; V 3.15; uv sync -q --active --no-install-package uwsgi;;
+ linkding) get sissbruecker/linkding; V $([ "$PROBE_SET" = v3_set.json ] && echo 3.13 || echo 3.15); uv sync -q --active --no-install-package uwsgi;;
  babybuddy) get babybuddy/babybuddy; V 3.13; I -r requirements.txt pytest pytest-django tblib;;
  bugsink) get bugsink/bugsink; V 3.14; I -r requirements.txt -r requirements.development.txt pytest pytest-django; git clone -q --depth 1 https://github.com/bugsink/event-samples /tmp/event-samples;;
  wger) get wger-project/wger; V 3.14; uv sync -q --active --frozen --group dev; I pytest-django;;

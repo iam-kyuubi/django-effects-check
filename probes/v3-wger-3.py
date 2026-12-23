@@ -32,5 +32,9 @@ class Probe(TestCase):
     def test_wger_in_tests(self):
         self._go(sync.DOWNLOAD_INGREDIENT_WGER)
 
+    def test_testing_flag(self):
+        self._go(sync.DOWNLOAD_INGREDIENT_OFF, True)
+        self._go(sync.DOWNLOAD_INGREDIENT_WGER, True)
+
     def test_off_in_production(self):
         self._go(sync.DOWNLOAD_INGREDIENT_OFF, False)

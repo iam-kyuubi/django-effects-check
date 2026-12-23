@@ -29,6 +29,12 @@ class Probe(TestCase):
         call("demo", create_demo_entries, u)
         call("counts", self._counts, u)
 
+    def test_everyone(self):
+        User.objects.exclude(pk__in=User.objects.values("pk")[:2]).delete()
+        for c in (("dummy-generator-nutrition", "--plans=1"), ("dummy-generator-body-weight", "--nr-entries=2"), ("dummy-generator-measurement-categories", "--nr-categories=1"), ("dummy-generator-measurements", "--nr-measurements=1")):
+            call(c[0], command, *c)
+        call("counts", lambda: [self._counts(u) for u in User.objects.order_by("pk")])
+
     def test_commands(self):
         u = User.objects.create_user("probe-u", "u@example.com", "pw")
         i = "--user-id=%d" % u.id

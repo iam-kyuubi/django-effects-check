@@ -8,7 +8,7 @@ from probe_kit import call
 def _units(user, names, ids):
     s = user.repos.session
     for n, i in zip(names, ids):
-        s.execute(IngredientUnitModel.__table__.insert().values(id=UUID(int=i, version=4), group_id=user.group_id, name=n, description="same", fraction=True, use_abbreviation=False))
+        s.execute(IngredientUnitModel.__table__.insert().values(id=UUID(int=i, version=4), group_id=user.group_id, name=n, description="same", fraction=True, use_abbreviation=False, abbreviation="", plural_abbreviation=""))
     s.commit()
 
 

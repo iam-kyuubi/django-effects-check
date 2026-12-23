@@ -21,6 +21,15 @@ def test_merge_different_units(api_client, unique_user, shopping_list):
     _items(api_client, h, shopping_list, recipe, one, two)
 
 
+def test_merge_larger_unit_first(api_client, unique_user, shopping_list):
+    h = unique_user.token
+    recipe, one, two = _setup(api_client, h, "d")
+    _items(api_client, h, shopping_list, recipe, two, one)
+    for _ in range(2):
+        api_client.post(api_routes.households_shopping_lists_item_id(shopping_list.id) + f"/recipe/{recipe}/delete", json={"recipeDecrementQuantity": 1}, headers=h)
+        api_client.get(api_routes.households_shopping_lists_item_id(shopping_list.id), headers=h)
+
+
 def test_merge_same_unit(api_client, unique_user, shopping_list):
     h = unique_user.token
     recipe, one, two = _setup(api_client, h, "b")

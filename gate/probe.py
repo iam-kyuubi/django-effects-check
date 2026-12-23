@@ -1,5 +1,6 @@
 """Run the probes of one app on both versions and report one finding per probe. usage: probe.py <app> [name ...]
 A probe file is probes/<round>-<app>-<i>.py; its first line is `# dir: <folder of the app's tests it lives in>`."""
+import ast
 import difflib, json, os, re, shutil, subprocess, sys, time, types
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -7,6 +8,7 @@ from pathlib import Path
 import run
 
 HERE, ROOT = run.HERE, run.ROOT
+TICK = True
 REINSTALL = {"bugsink": "requirements.txt"}
 
 
@@ -19,6 +21,17 @@ def executable(path):
         c = todo.pop()
         out |= {l for _, _, l in c.co_lines() if l}
         todo += [x for x in c.co_consts if isinstance(x, types.CodeType)]
+    return out
+
+
+def inside(path):
+    """Lines inside function bodies. The rest runs when the module loads, before any probe, so no probe can reach it."""
+    out = set()
+    if not path.exists():
+        return out
+    for n in ast.walk(ast.parse(path.read_text(encoding="utf8"))):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            out |= set(range(n.body[0].lineno, n.end_lineno + 1))
     return out
 
 
@@ -38,8 +51,8 @@ def changed_lines(repo, c, old, new):
         if m and f:
             a, b, x, y = int(m[1]), int(m[2] or 1), int(m[3]), int(m[4] or 1)
             o.setdefault(f, set()).update(range(a, a + b)); n.setdefault(f, set()).update(range(x, x + y))
-    o = {f: sorted(v & executable(old / f)) for f, v in o.items()}
-    n = {f: sorted(v & executable(new / f)) for f, v in n.items()}
+    o = {f: sorted(v & executable(old / f) & inside(old / f)) for f, v in o.items()}
+    n = {f: sorted(v & executable(new / f) & inside(new / f)) for f, v in n.items()}
     return {f: v for f, v in o.items() if v}, {f: v for f, v in n.items() if v}, other
 
 
@@ -118,13 +131,16 @@ def facts(t):
 TOK = re.compile(r"[A-Za-z0-9]+|[^A-Za-z0-9]")
 
 
+def KEY(f):
+    return re.split(r" = | [|] |\s[{]", f, maxsplit=1)[0]
+
+
 def steady(x, y):
     """Two runs of the same code with different random seeds. Whatever changes between them is random, so it is masked."""
     if x == y:
         return Counter(x), 0
     out, masked = [], 0
-    key = lambda f: re.split(r" = | [|] |\s[{]", f, maxsplit=1)[0]
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [key(f) for f in x], [key(f) for f in y], autojunk=False).get_opcodes():
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [KEY(f) for f in x], [KEY(f) for f in y], autojunk=False).get_opcodes():
         if op != "equal":
             masked += max(i2 - i1, j2 - j1)
             continue
@@ -133,7 +149,7 @@ def steady(x, y):
                 masked += 1
                 a, b = TOK.findall(f), TOK.findall(g)
                 if len(a) != len(b):
-                    f = key(f) + " <varies>"
+                    f = KEY(f) + " <varies>"
                 else:
                     f = "".join(p if p == q else "<varies>" for p, q in zip(a, b))
             out.append(f)
@@ -145,9 +161,18 @@ def tidy(s):
     return re.sub(r"Traceback \(most recent call last\):.*?\n(?=[A-Za-z_.]+(?:Error|Exception|Exit|Warning)?\b[^\n]*(?:\n|$))(?!  )", "Traceback: ", s, flags=re.S) if "Traceback (most" in s else s
 
 
+NOW = re.compile(r"(2026-12-16[T ]10:0[0-4]):\d\d(?:\.\d+)?|(datetime\.datetime\(2026, 12, 16, 10, [0-4])(?:, \d+)*|\b17974152\d\d(?:\.\d+)?\b")
+JWT = re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]+")
+
+
+def clock(s):
+    """Some apps need a clock that moves, so 'now' lands on a slightly different second in every run."""
+    return JWT.sub("<token>", NOW.sub(lambda m: (m[1] or m[2] or "") + "<now>", s))
+
+
 def clean(v):
     if isinstance(v, str):
-        return tidy(v)
+        return clock(tidy(v)) if TICK else tidy(v)
     if isinstance(v, dict):
         return {k: clean(x) for k, x in v.items()}
     return [clean(x) for x in v] if isinstance(v, list) else v
@@ -159,6 +184,26 @@ def load(p):
     return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in open(p, encoding="utf8"))}
 
 
+def cancel(gone, came):
+    """A value found random on one side only is random on the other side too."""
+    left = []
+    for f in gone:
+        for g in came:
+            if "<varies>" in f + g and alike(f, g):
+                came.remove(g)
+                break
+        else:
+            left.append(f)
+    return left, came
+
+
+def alike(f, g):
+    if f.endswith(" <varies>") or g.endswith(" <varies>"):
+        return KEY(f.removesuffix(" <varies>")) == KEY(g.removesuffix(" <varies>"))
+    a, b = (re.findall(r"<varies>|[A-Za-z0-9]+|[^A-Za-z0-9]", x) for x in (f, g))
+    return len(a) == len(b) and all(p == q or "<varies>" in (p, q) for p, q in zip(a, b))
+
+
 def compare(od):
     a1, a2, b1, b2 = (load(od / (x + ".jsonl")) for x in ("o1", "o2", "n1", "n2"))
     out = []
@@ -167,7 +212,7 @@ def compare(od):
             out.append({"probe": name, "state": "did not run everywhere"}); continue
         (A, na), (B, nb) = steady(facts(a1[name]), facts(a2[name])), steady(facts(b1[name]), facts(b2[name]))
         noisy = na + nb
-        gone, came = list((A - B).elements()), list((B - A).elements())
+        gone, came = cancel(list((A - B).elements()), list((B - A).elements()))
         bad = [x[name]["outcome"] != "passed" for x in (a1, b1)]
         state = "probe broken" if all(bad) else ("different" if gone or came else "same")
         out.append({"probe": name, "state": state, "facts": sum(A.values()), "noisy": noisy, "only_old": gone[:40], "only_new": came[:40], "n": len(gone) + len(came), "err": [x[name]["err"] for x in (a1, b1)] if any(bad) else None})
@@ -196,6 +241,8 @@ def one(repo, app, c, src, outdir):
                 runs["o" + n], runs["n" + n] = x.result(), y.result()
         res["secs"] = round(time.time() - t, 1)
         res["bad"] = {k: r["tail"] for k, r in runs.items() if r["code"] not in (0, 1)}
+        global TICK
+        TICK = run.APPS[app]["kind"] != "django"  # only these run with a moving clock
         res["probes"] = compare(od)
         res["not_reached"] = {}
         for side, want in (("o1", lo), ("n1", ln)):
@@ -213,7 +260,7 @@ def main():
     app, only = sys.argv[1], sys.argv[2:]
     repo, outdir = os.environ["GATE_REPO"], ROOT / "out"
     outdir.mkdir(exist_ok=True)
-    for c in json.load(open(ROOT / "dev_set.json", encoding="utf8")):
+    for c in json.load(open(ROOT / os.environ.get("PROBE_SET", "dev_set.json"), encoding="utf8")):
         src = ROOT / "probes" / ("%s-%s.py" % (c["round"], c["name"]))
         if c["app"] != app or not src.exists() or (only and src.stem not in only):
             continue

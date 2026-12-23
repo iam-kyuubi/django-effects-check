@@ -1,7 +1,8 @@
 set -euxo pipefail
+PROBE_SET=${PROBE_SET:-dev_set.json}
 app=$1; mkdir -p /tmp/src
 get(){ git clone -q --no-checkout https://github.com/$1 /tmp/src/$app; cd /tmp/src/$app
-  git checkout -q $(python3 -c "import json;print([c['head'] for c in json.load(open('$GITHUB_WORKSPACE/changes.json'))+json.load(open('$GITHUB_WORKSPACE/round1/changes.json')) if c['app']=='$app'][0])"); }
+  git checkout -q $(python3 -c "import json;print([c['head'] for c in ([] if '$PROBE_SET'=='dev_set.json' else json.load(open('$GITHUB_WORKSPACE/$PROBE_SET')))+json.load(open('$GITHUB_WORKSPACE/changes.json'))+json.load(open('$GITHUB_WORKSPACE/round1/changes.json')) if c['app']=='$app'][0])"); }
 V(){ uv venv -q --python $1 /tmp/env; export VIRTUAL_ENV=/tmp/env; }
 I(){ uv pip install -q "$@"; }
 apt(){ sudo apt-get update -qq; sudo apt-get install -y -qq "$@" >/dev/null; }

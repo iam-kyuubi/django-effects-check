@@ -1,7 +1,7 @@
 set -euxo pipefail
 app=$1; mkdir -p /tmp/src
 get(){ git clone -q --no-checkout https://github.com/$1 /tmp/src/$app; cd /tmp/src/$app
-  git checkout -q $(python3 -c "import json;print([c['head'] for c in json.load(open('$GITHUB_WORKSPACE/changes.json')) if c['app']=='$app'][0])"); }
+  git checkout -q $(python3 -c "import json;print([c['head'] for c in json.load(open('$GITHUB_WORKSPACE/changes.json'))+json.load(open('$GITHUB_WORKSPACE/round1/changes.json')) if c['app']=='$app'][0])"); }
 V(){ uv venv -q --python $1 /tmp/env; export VIRTUAL_ENV=/tmp/env; }
 I(){ uv pip install -q "$@"; }
 apt(){ sudo apt-get update -qq; sudo apt-get install -y -qq "$@" >/dev/null; }
@@ -16,4 +16,4 @@ case $app in
  mealie) get mealie-recipes/mealie; apt libsasl2-dev libldap2-dev libssl-dev; V "$(grep -oP 'python *= *"\K[0-9.]+' mise.toml | head -1)"; UV_FROZEN=1 uv sync -q --active --group dev;;
  lnbits) get lnbits/lnbits; V 3.12; UV_FROZEN=1 uv sync -q --active --group dev || UV_FROZEN=1 uv sync -q --active;;
 esac
-I api-shadow --no-deps; I pytest
+I api-shadow --no-deps; I pytest time-machine

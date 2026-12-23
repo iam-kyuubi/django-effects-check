@@ -1,0 +1,196 @@
+"""Run the probes of one app on both versions and report one finding per probe. usage: probe.py <app> [name ...]
+A probe file is probes/<round>-<app>-<i>.py; its first line is `# dir: <folder of the app's tests it lives in>`."""
+import difflib, json, os, re, shutil, subprocess, sys, time, types
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import run
+
+HERE, ROOT = run.HERE, run.ROOT
+
+
+def executable(path):
+    try:
+        todo, out = [compile(Path(path).read_text(encoding="utf8"), "x", "exec")], set()
+    except (SyntaxError, FileNotFoundError):
+        return set()
+    while todo:
+        c = todo.pop()
+        out |= {l for _, _, l in c.co_lines() if l}
+        todo += [x for x in c.co_consts if isinstance(x, types.CodeType)]
+    return out
+
+
+def changed_lines(repo, c, old, new):
+    """Changed lines that hold code, per side. Template changes have no Python lines and are listed apart."""
+    o, n, other, f = {}, {}, [], None
+    for l in run.sh("git", "-C", repo, "diff", "-U0", c["base"], c["head"]).splitlines():
+        if l.startswith("diff --git"):
+            f = l.split(" b/")[-1]
+            if run.TESTY.search(f) or "/migrations/" in f:
+                f = None
+            elif not f.endswith(".py"):
+                if f.endswith((".html", ".txt")):
+                    other.append(f)
+                f = None
+        m = re.match(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", l)
+        if m and f:
+            a, b, x, y = int(m[1]), int(m[2] or 1), int(m[3]), int(m[4] or 1)
+            o.setdefault(f, set()).update(range(a, a + b)); n.setdefault(f, set()).update(range(x, x + y))
+    o = {f: sorted(v & executable(old / f)) for f, v in o.items()}
+    n = {f: sorted(v & executable(new / f)) for f, v in n.items()}
+    return {f: v for f, v in o.items() if v}, {f: v for f, v in n.items() if v}, other
+
+
+def run_probe(app, wt, od, tag, lines, target):
+    a = run.APPS[app]
+    lp = od / (tag[0] + "-lines.json")
+    lp.write_text(json.dumps(lines))
+    env = {**os.environ, **a["env"], "GATE_OUT": str(od / (tag + ".jsonl")), "GATE_KIND": a["kind"], "PROBE_LINES": str(lp), "PROBE_REACH": str(od / (tag + "-reach.json")),
+           "PYTHONPATH": os.pathsep.join([str(HERE), str(wt), str(wt / "src")]), "PYTHONHASHSEED": "0", "TZ": "UTC"}
+    env.pop("GATE_TARGETS", None)
+    if a["kind"] != "django":
+        env["PROBE_TICK"] = "1"
+    if a["settings"]:
+        env["DJANGO_SETTINGS_MODULE"] = a["settings"]
+    if app == "lnbits":
+        shutil.rmtree(wt / "tests/data", ignore_errors=True)
+    cmd = [sys.executable, "-m", "pytest", "-q", "-p", "gate_plugin", "-p", "probe_plugin", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "--no-header",
+           "--tb=short", "-o", "python_files=test_zz_probe.py", "-o", "addopts=", target]
+    try:
+        r = subprocess.run(cmd, cwd=wt / a["cwd"], env=env, capture_output=True, text=True, errors="replace", timeout=400)
+        return {"code": r.returncode, "tail": (r.stdout + r.stderr)[-3000:]}
+    except subprocess.TimeoutExpired:
+        return {"code": -9, "tail": "TIMEOUT"}
+
+
+def flat(v, path=""):
+    if isinstance(v, dict):
+        for k in sorted(v):
+            yield from flat(v[k], path + "." + str(k))
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            yield from flat(x, "%s[%d]" % (path, i))
+    elif isinstance(v, str) and "\n" in v:
+        for l in v.splitlines():
+            if l.strip():
+                yield path + " | " + l.strip()
+    else:
+        yield "%s = %s" % (path, json.dumps(v, ensure_ascii=False))
+
+
+SKIP = {"django_session", "django_content_type", "django_migrations", "auth_permission"}
+
+
+def facts(t):
+    out = [] if t["outcome"] == "passed" else ["probe itself failed: " + re.sub(r"0x[0-9a-f]+|:\d+:", "", (t["err"] or "")[-300:])]
+    seen = Counter()
+    for u in t["units"]:
+        if u["kind"] == "test":
+            continue
+        seen[u["label"]] += 1
+        p = "%s #%d" % (u["label"], seen[u["label"]])
+        r = dict(u.get("resp") or {})
+        b = r.pop("body", None)
+        if isinstance(b, dict) and "t" in b:
+            try:
+                b = json.loads(b["t"])
+            except ValueError:
+                b = b["t"]
+        h = r.pop("headers", {})
+        r["headers"] = {k: v for k, v in h.items() if k in ("content-type", "location", "retry-after", "allow")}
+        out += list(flat(r, p + " response")) if u.get("resp") else []
+        out += list(flat(b, p + " body")) if b is not None else []
+        for k in ("out", "error"):
+            if u.get(k) is not None:
+                out += list(flat(u[k], p + " " + k))
+        out += [p + " mail " + json.dumps(m, sort_keys=True, ensure_ascii=False)[:3000] for m in u.get("mail", [])]
+        out += [p + " mock " + json.dumps(m, sort_keys=True, ensure_ascii=False)[:3000] for m in u.get("mock", [])]
+        for tb, ch in (u.get("rows") or {}).items():
+            if tb in SKIP or "skipped" in ch:
+                continue
+            for k in ("add", "del", "upd"):
+                out += ["%s db %s %s %s" % (p, tb, k, json.dumps(x, sort_keys=True, ensure_ascii=False)[:3000]) for x in ch.get(k, [])]
+    return out
+
+
+def load(p):
+    if not p.exists():
+        return {}
+    return {x["test"].split("::", 1)[-1]: x for x in map(json.loads, open(p, encoding="utf8"))}
+
+
+def compare(od):
+    a1, a2, b1, b2 = (load(od / (x + ".jsonl")) for x in ("o1", "o2", "n1", "n2"))
+    out = []
+    for name in sorted(set(a1) | set(b1)):
+        if not all(name in x for x in (a1, a2, b1, b2)):
+            out.append({"probe": name, "state": "did not run everywhere"}); continue
+        A1, A2, B1, B2 = (Counter(facts(x[name])) for x in (a1, a2, b1, b2))
+        A, B = A1 & A2, B1 & B2   # anything that differs between two identical runs is not a fact
+        noisy = sum(((A1 - A) + (B1 - B)).values())
+        gone, came = list((A - B).elements()), list((B - A).elements())
+        bad = [x[name]["outcome"] != "passed" for x in (a1, b1)]
+        state = "probe broken" if all(bad) else ("different" if gone or came else "same")
+        out.append({"probe": name, "state": state, "facts": sum(A.values()), "noisy": noisy, "only_old": gone[:40], "only_new": came[:40], "n": len(gone) + len(came), "err": [x[name]["err"] for x in (a1, b1)] if any(bad) else None})
+    return out
+
+
+def one(repo, app, c, src, outdir):
+    res = {k: c[k] for k in ("name", "round", "kind", "app", "base", "head", "title")}
+    od = outdir / src.stem
+    od.mkdir(parents=True, exist_ok=True)
+    try:
+        old, new = run.checkout(repo, c, app)
+        d = re.match(r"# dir: (\S+)", src.read_text(encoding="utf8"))[1]
+        for w in (old, new):
+            (w / d).mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, w / d / "test_zz_probe.py")
+        lo, ln, res["templates"] = changed_lines(repo, c, old, new)
+        t = time.time()
+        target = d + "/test_zz_probe.py"
+        runs = {}
+        for n in "12":
+            with ThreadPoolExecutor(2) as ex:
+                x = ex.submit(run_probe, app, old, od, "o" + n, lo, target); y = ex.submit(run_probe, app, new, od, "n" + n, ln, target)
+                runs["o" + n], runs["n" + n] = x.result(), y.result()
+        res["secs"] = round(time.time() - t, 1)
+        res["bad"] = {k: r["tail"] for k, r in runs.items() if r["code"] not in (0, 1)}
+        res["probes"] = compare(od)
+        res["not_reached"] = {}
+        for side, want in (("o1", lo), ("n1", ln)):
+            p = od / (side + "-reach.json")
+            got = json.loads(p.read_text()) if p.exists() else {}
+            m = {f: sorted(set(v) - set(got.get(f, []))) for f, v in want.items()}
+            res["not_reached"][side[0]] = {f: v for f, v in m.items() if v}
+        res["changed"] = [sum(map(len, lo.values())), sum(map(len, ln.values()))]
+    except Exception as e:
+        res["error"] = repr(e)[-1500:]
+    return res
+
+
+def main():
+    app, only = sys.argv[1], sys.argv[2:]
+    repo, outdir = os.environ["GATE_REPO"], ROOT / "out"
+    outdir.mkdir(exist_ok=True)
+    for c in json.load(open(ROOT / "dev_set.json", encoding="utf8")):
+        src = ROOT / "probes" / ("%s-%s.py" % (c["round"], c["name"]))
+        if c["app"] != app or not src.exists() or (only and src.stem not in only):
+            continue
+        r = one(repo, app, c, src, outdir)
+        (outdir / (src.stem + ".json")).write_text(json.dumps(r, indent=1, ensure_ascii=False))
+        print("\n@@", r["kind"], src.stem, r["title"][:70], "| secs", r.get("secs"), "| changed", r.get("changed"), "| not reached", r.get("not_reached"), r.get("error", ""))
+        for k, v in (r.get("bad") or {}).items():
+            print("  BAD", k, v[-1500:])
+        for p in r.get("probes", []):
+            print("  --", p["probe"], p["state"], "facts", p.get("facts"), "noisy", p.get("noisy"), "n", p.get("n"))
+            for s, k in (("-", "only_old"), ("+", "only_new")):
+                for x in p.get(k, [])[:5]:
+                    print("      ", s, x[:330])
+            if p.get("err"):
+                print("       ERR", str(p["err"])[:900])
+        sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

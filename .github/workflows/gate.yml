@@ -5,7 +5,7 @@ on:
       apps: {description: 'JSON list', default: '["healthchecks"]'}
       idx: {description: 'JSON list of change numbers', default: '[0,1,2,3,4]'}
       realdiff: {description: 'also run RealDiff', type: boolean, default: false}
-      mode: {description: 'compare or realdiff-only', default: compare}
+      mode: {description: 'compare, realdiff-only or probe', default: compare}
       tests: {description: 'base or head', default: base}
 permissions: {contents: read}
 jobs:
@@ -42,6 +42,11 @@ jobs:
           export GATE_REPO=/tmp/src/${{ matrix.app }}
           export PATH=/tmp/env/bin:$PATH
           python gate/run.py ${{ matrix.app }} ${{ matrix.idx }}
+      - name: Probe
+        if: inputs.mode == 'probe'
+        run: |
+          export GATE_REPO=/tmp/src/${{ matrix.app }} PATH=/tmp/env/bin:$PATH
+          python gate/probe.py ${{ matrix.app }}
       - name: RealDiff
         if: (inputs.realdiff || inputs.mode == 'realdiff-only') && !cancelled()
         run: |

@@ -1,0 +1,16 @@
+set -euxo pipefail
+app=$1; mkdir -p /tmp/src
+get(){ git clone -q --no-checkout https://github.com/$1 /tmp/src/$app; cd /tmp/src/$app
+  git checkout -q $(python3 -c "import json;print([c['head'] for c in json.load(open('$GITHUB_WORKSPACE/changes.json')) if c['app']=='$app'][0])"); }
+V(){ uv venv -q --python $1 /tmp/env; export VIRTUAL_ENV=/tmp/env; }
+I(){ uv pip install -q "$@"; }
+apt(){ sudo apt-get update -qq; sudo apt-get install -y -qq "$@" >/dev/null; }
+case $app in
+ healthchecks) get healthchecks/healthchecks; apt libcurl4-openssl-dev libssl-dev; V 3.14; I -r requirements.txt -r requirements-dev.txt pytest-django;;
+ linkding) get sissbruecker/linkding; V 3.15; uv sync -q --active --no-install-package uwsgi;;
+ babybuddy) get babybuddy/babybuddy; V 3.13; I -r requirements.txt pytest pytest-django tblib;;
+ bugsink) get bugsink/bugsink; V 3.14; I -r requirements.txt -r requirements.development.txt pytest pytest-django; git clone -q --depth 1 https://github.com/bugsink/event-samples /tmp/event-samples;;
+ mealie) get mealie-recipes/mealie; apt libsasl2-dev libldap2-dev libssl-dev; V "$(grep -oP 'python *= *"\K[0-9.]+' mise.toml | head -1)"; UV_FROZEN=1 uv sync -q --active --group dev;;
+ lnbits) get lnbits/lnbits; V 3.12; UV_FROZEN=1 uv sync -q --active --all-groups || UV_FROZEN=1 uv sync -q --active;;
+esac
+I api-shadow --no-deps; I pytest

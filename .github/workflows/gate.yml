@@ -1,0 +1,41 @@
+name: gate
+on:
+  workflow_dispatch:
+    inputs:
+      apps: {description: 'JSON list', default: '["healthchecks"]'}
+      idx: {description: 'change numbers, empty = all', default: ''}
+permissions: {contents: read}
+jobs:
+  selfcheck:
+    if: inputs.apps == '["selfcheck"]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q django pytest pytest-django fastapi httpx sqlalchemy api-shadow
+      - run: cd gate && python selfcheck.py
+  app:
+    if: inputs.apps != '["selfcheck"]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {app: "${{ fromJSON(inputs.apps) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: false}
+      - name: Setup
+        run: bash gate/setup.sh ${{ matrix.app }}
+      - name: Compare
+        run: |
+          export GATE_REPO=/tmp/src/${{ matrix.app }}
+          export PATH=/tmp/env/bin:$PATH
+          python gate/run.py ${{ matrix.app }} ${{ inputs.idx }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "out-${{ matrix.app }}-${{ github.run_id }}", path: out, retention-days: 14}

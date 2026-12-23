@@ -16,7 +16,7 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
-      - run: pip install -q django pytest pytest-django fastapi httpx sqlalchemy api-shadow
+      - run: pip install -q django pytest pytest-django fastapi httpx httpx2 sqlalchemy api-shadow
       - run: cd gate && python selfcheck.py
   app:
     if: inputs.apps != '["selfcheck"]'

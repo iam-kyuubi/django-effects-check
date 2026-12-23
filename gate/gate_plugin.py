@@ -22,7 +22,9 @@ def _watch():
         return
     want = {}
     root = os.path.realpath(os.getcwd())
-    for t in json.load(open(path)):
+    with open(path) as f:
+        targets = json.load(f)
+    for t in targets:
         want[os.path.realpath(os.path.join(root, t["file"]))] = t["ranges"]
     mon = sys.monitoring
     mon.use_tool_id(4, "gate")
@@ -320,9 +322,14 @@ def enc(b):
 
 # ---------- FastAPI + SQLAlchemy ----------
 def _install_sqlalchemy():
-    import httpx
+    import importlib
     from sqlalchemy import event
     from sqlalchemy.engine import Engine
+    for lib in ("httpx", "httpx2"):  # newer Starlette test clients use httpx2
+        try:
+            _patch_http(importlib.import_module(lib))
+        except ImportError:
+            pass
 
     def reader_for(path):
         def read(table):
@@ -340,6 +347,15 @@ def _install_sqlalchemy():
         if p and os.path.exists(p):
             on_write(statement, reader_for(os.path.abspath(p)))
 
+    import smtplib
+    def sm(self, from_addr, to_addrs, msg, *a, **k):
+        for u in stack:
+            u.d["mail"].append({"to": [str(to_addrs)], "subject": "", "body": str(msg)[:20000]})
+        return {}
+    smtplib.SMTP.sendmail = sm
+
+
+def _patch_http(httpx):
     def is_app(client):
         t = getattr(client, "_transport", None)
         return type(t).__name__ in ("ASGITransport", "_TestClientTransport", "WSGITransport")
@@ -393,12 +409,18 @@ def _install_sqlalchemy():
             finish(u)
     httpx.AsyncClient.send = asend
 
-    import smtplib
-    def sm(self, from_addr, to_addrs, msg, *a, **k):
-        for u in stack:
-            u.d["mail"].append({"to": [str(to_addrs)], "subject": "", "body": str(msg)[:20000]})
-        return {}
-    smtplib.SMTP.sendmail = sm
+
+def _install_unittest():
+    """A TestCase rolls its database back inside pytest's call phase, so close the unit right after the test method."""
+    import unittest
+    real = unittest.TestCase._callTestMethod
+    def call(self, method):
+        try:
+            return real(self, method)
+        finally:
+            for u in [x for x in stack if x.d["kind"] == "test"]:
+                finish(u)
+    unittest.TestCase._callTestMethod = call
 
 
 def _install_mock():
@@ -423,6 +445,7 @@ def pytest_configure(config):
         return
     _install_seed()
     _install_mock()
+    _install_unittest()
     _watch()
     (_install_django if KIND == "django" else _install_sqlalchemy)()
 

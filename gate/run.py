@@ -9,7 +9,7 @@ CAP, CAPV, TMO = 250, 120, 900
 TESTY = re.compile(r"(^|/)(tests?|testing)(/|$)|(^|/)(test_[^/]*|conftest|tests)\.py$|_tests?\.py$")
 
 APPS = {
-    "healthchecks": dict(kind="django", settings="hc.settings", cwd=".", args=["hc"], pyfiles="test_*.py", env=dict(DB="sqlite", SECRET_KEY="dummy-key", DEBUG="True")),
+    "healthchecks": dict(kind="django", settings="hc.settings", cwd=".", args=["hc"], pyfiles="test_*.py", env=dict(DB="sqlite", SECRET_KEY="dummy-key", GATE_ARGV="test")),
     "linkding": dict(kind="django", settings="bookmarks.settings.dev", cwd=".", args=["bookmarks/tests"], pyfiles="test_*.py", env={}, prep="mkdir -p data"),
     "babybuddy": dict(kind="django", settings="babybuddy.settings.test", cwd=".", args=["api", "babybuddy", "core", "dashboard", "reports"], pyfiles="tests*.py test_*.py", env={}, prep="mkdir -p data"),
     "bugsink": dict(kind="django", settings="bugsink.settings.development", cwd=".", args=["."], pyfiles="test*.py", env=dict(SAMPLES_DIR="/tmp/event-samples")),

@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 TS = [(re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?([.,]\d+)?(Z|[+-]\d\d:?\d\d)?"), "<time>"),
       (re.compile(r"\b1[789]\d{8}(\.\d+)?\b"), "<epoch>"), (re.compile(r"\b1[789]\d{11}\b"), "<epoch>"),
       (re.compile(r"\b\d\d:\d\d:\d\d(\.\d+)?\b"), "<clock>"),
-      (re.compile(r"(/tmp|/home|/var)/[\w./+-]+"), "<path>")]
+      (re.compile(r"(/tmp|/home|/var)/[\w./+-]+"), "<path>"), (re.compile(r"\bline \d+, in "), "line N, in ")]
 NOHDR = {"date", "content-length", "server-timing", "x-process-time", "etag", "set-cookie"}
 
 

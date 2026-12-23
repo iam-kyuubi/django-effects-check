@@ -32,7 +32,7 @@ SAME = 'full = amount == inv.total\n    inv.status = "refunded" if full else "pa
 NEW = 'inv.status = "refunded"'
 EDGE = 'inv.status = "refunded" if amount == inv.total else ("odd" if amount < 0 else "partially_refunded")\n    if amount < inv.total: send_mail("Partial refund", "hi", "a@example.invalid", ["b@example.invalid"])'
 
-def django_repo(r, new):
+def django_repo(r, new, direct=False):
     r.mkdir(parents=True)
     git(r, "init", "-q", "-b", "main")
     w(r / "shop/__init__.py", ""); w(r / "shop/models.py", "from .views import Invoice\n")
@@ -47,7 +47,12 @@ def django_repo(r, new):
                 i = Invoice.objects.create(total="100.00")
                 r = self.client.post(f"/i/{i.pk}/refund", {"amount": "30.00"})
                 self.assertEqual(r.json()["ok"], True)
-    """)
+            def test_direct(self):  # no HTTP request: only the test-level unit can see this
+                from django.test import RequestFactory
+                from shop.views import refund
+                i = Invoice.objects.create(total="100.00")
+                refund(RequestFactory().post("/x", {"amount": "30.00"}), i.pk)
+    """.replace("def test_partial", "def skip_partial" if direct else "def test_partial"))
     w(r / "shop/views.py", DJ_VIEW % OLD); git(r, "add", "."); git(r, "commit", "-qm", "old"); a = git(r, "rev-parse", "HEAD")
     w(r / "shop/views.py", DJ_VIEW % new); git(r, "add", "."); git(r, "commit", "-qm", "new")
     return {"app": "toy", "base": a, "head": git(r, "rev-parse", "HEAD"), "title": "toy", "files": ["shop/views.py"]}
@@ -81,12 +86,15 @@ def case(name, c, repo, want_rec, want_var):
     r = run.one(str(repo), c["app"], 0, c, base / "selfout" / name)
     rec = sorted({g["kind"] for g in r.get("recorded", {}).get("groups", [])}); var = sorted({g["kind"] for g in r.get("varied", {}).get("groups", [])})
     ash = r.get("api_shadow", {}).get("routes")
-    ok = rec == want_rec and (want_var is None or var == want_var) and ash == {}
+    units = r.get("recorded", {}).get("info", {}).get("units", 0)
+    kinds = [s["request"] for g in r.get("recorded", {}).get("groups", []) for s in g["samples"]]
+    fails = r.get("recorded", {}).get("outcomes", {}).get("old", {}).get("failed", 0)
+    ok = (units >= 1 or name == "direct") and not fails and (not want_rec or any(("whole test" if name == "direct" else "refund") in k for k in kinds)) and rec == want_rec and (want_var is None or var == want_var) and ash == {}
     bad += not ok
     print("PASS" if ok else "FAIL", name, r["status"], "recorded", rec, "varied", var, "api-shadow", ash)
     if not ok:
         print(json.dumps(r, indent=1, default=str)[:5000])
-for name, new, a, b in (("effect", NEW, ["database", "email"], ["database", "email"]), ("same", SAME, [], []), ("edge", EDGE, [], ["database"])):
-    rp = base / ("repo-" + name); c = django_repo(rp, new); case(name, c, rp, a, b)
+for name, new, a, b in (("effect", NEW, ["database", "email"], ["database", "email"]), ("same", SAME, [], []), ("edge", EDGE, [], ["database"]), ("direct", NEW, ["database", "email"], None)):
+    rp = base / ("repo-" + name); c = django_repo(rp, new, direct=name == "direct"); case(name, c, rp, a, b)
 rp = base / "repo-fa"; c = fa_repo(rp); case("fastapi", c, rp, ["database"], None)
 sys.exit(bad)

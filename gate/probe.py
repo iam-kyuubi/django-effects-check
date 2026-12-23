@@ -7,6 +7,7 @@ from pathlib import Path
 import run
 
 HERE, ROOT = run.HERE, run.ROOT
+REINSTALL = {"bugsink": "requirements.txt"}
 
 
 def executable(path):
@@ -47,7 +48,7 @@ def run_probe(app, wt, od, tag, lines, target):
     lp = od / (tag[0] + "-lines.json")
     lp.write_text(json.dumps(lines))
     env = {**os.environ, **a["env"], "GATE_OUT": str(od / (tag + ".jsonl")), "GATE_KIND": a["kind"], "PROBE_LINES": str(lp), "PROBE_REACH": str(od / (tag + "-reach.json")),
-           "PYTHONPATH": os.pathsep.join([str(HERE), str(wt), str(wt / "src")]), "PYTHONHASHSEED": "0", "TZ": "UTC"}
+           "PYTHONPATH": os.pathsep.join([str(HERE), str(wt), str(wt / "src")]), "PYTHONHASHSEED": "0", "TZ": "UTC", "GATE_SEED": tag[1]}
     env.pop("GATE_TARGETS", None)
     if a["kind"] != "django":
         env["PROBE_TICK"] = "1"
@@ -114,10 +115,48 @@ def facts(t):
     return out
 
 
+TOK = re.compile(r"[A-Za-z0-9]+|[^A-Za-z0-9]")
+
+
+def steady(x, y):
+    """Two runs of the same code with different random seeds. Whatever changes between them is random, so it is masked."""
+    if x == y:
+        return Counter(x), 0
+    out, masked = [], 0
+    key = lambda f: re.split(r" = | [|] |\s[{]", f, maxsplit=1)[0]
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [key(f) for f in x], [key(f) for f in y], autojunk=False).get_opcodes():
+        if op != "equal":
+            masked += max(i2 - i1, j2 - j1)
+            continue
+        for f, g in zip(x[i1:i2], y[j1:j2]):
+            if f != g:
+                masked += 1
+                a, b = TOK.findall(f), TOK.findall(g)
+                if len(a) != len(b):
+                    f = key(f) + " <varies>"
+                else:
+                    f = "".join(p if p == q else "<varies>" for p, q in zip(a, b))
+            out.append(f)
+    return Counter(out), masked
+
+
+def tidy(s):
+    """A traceback quotes source lines and line numbers, which change with any edit. Keep what was raised."""
+    return re.sub(r"Traceback \(most recent call last\):.*?\n(?=[A-Za-z_.]+(?:Error|Exception|Exit|Warning)?\b[^\n]*(?:\n|$))(?!  )", "Traceback: ", s, flags=re.S) if "Traceback (most" in s else s
+
+
+def clean(v):
+    if isinstance(v, str):
+        return tidy(v)
+    if isinstance(v, dict):
+        return {k: clean(x) for k, x in v.items()}
+    return [clean(x) for x in v] if isinstance(v, list) else v
+
+
 def load(p):
     if not p.exists():
         return {}
-    return {x["test"].split("::", 1)[-1]: x for x in map(json.loads, open(p, encoding="utf8"))}
+    return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in open(p, encoding="utf8"))}
 
 
 def compare(od):
@@ -126,9 +165,8 @@ def compare(od):
     for name in sorted(set(a1) | set(b1)):
         if not all(name in x for x in (a1, a2, b1, b2)):
             out.append({"probe": name, "state": "did not run everywhere"}); continue
-        A1, A2, B1, B2 = (Counter(facts(x[name])) for x in (a1, a2, b1, b2))
-        A, B = A1 & A2, B1 & B2   # anything that differs between two identical runs is not a fact
-        noisy = sum(((A1 - A) + (B1 - B)).values())
+        (A, na), (B, nb) = steady(facts(a1[name]), facts(a2[name])), steady(facts(b1[name]), facts(b2[name]))
+        noisy = na + nb
         gone, came = list((A - B).elements()), list((B - A).elements())
         bad = [x[name]["outcome"] != "passed" for x in (a1, b1)]
         state = "probe broken" if all(bad) else ("different" if gone or came else "same")
@@ -146,6 +184,8 @@ def one(repo, app, c, src, outdir):
         for w in (old, new):
             (w / d).mkdir(parents=True, exist_ok=True)
             shutil.copy(src, w / d / "test_zz_probe.py")
+        if app in REINSTALL:  # this app's dependencies moved between the changes we look at
+            run.sh("uv", "pip", "install", "-q", "--python", sys.executable, "-r", REINSTALL[app], cwd=new)
         lo, ln, res["templates"] = changed_lines(repo, c, old, new)
         t = time.time()
         target = d + "/test_zz_probe.py"

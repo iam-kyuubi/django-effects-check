@@ -47,6 +47,7 @@ _rng = random.Random(0)
 
 
 def _seed(name):
+    name += os.environ.get("GATE_SEED", "")
     _rng.seed(name)
     random.seed(name)
 

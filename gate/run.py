@@ -10,7 +10,7 @@ TESTY = re.compile(r"(^|/)(tests?|testing)(/|$)|(^|/)(test_[^/]*|conftest|tests)
 
 APPS = {
     "healthchecks": dict(kind="django", settings="hc.settings", cwd=".", args=["hc"], pyfiles="test_*.py", env=dict(DB="sqlite", SECRET_KEY="dummy-key", GATE_ARGV="test")),
-    "linkding": dict(kind="django", settings="bookmarks.settings.dev", cwd=".", args=["bookmarks/tests"], pyfiles="test_*.py", env={}, prep="mkdir -p data"),
+    "linkding": dict(kind="django", settings="bookmarks.settings.dev", cwd=".", args=["bookmarks/tests"], pyfiles="test_*.py", env={}, prep="mkdir -p data/assets"),
     "babybuddy": dict(kind="django", settings="babybuddy.settings.test", cwd=".", args=["api", "babybuddy", "core", "dashboard", "reports"], pyfiles="tests*.py test_*.py", env={}, prep="mkdir -p data"),
     "bugsink": dict(kind="django", settings="bugsink.settings.development", cwd=".", args=["."], pyfiles="test*.py", env=dict(SAMPLES_DIR="/tmp/event-samples")),
     "wger": dict(kind="django", settings="settings.ci", cwd=".", args=["wger"], pyfiles="test*.py", env=dict(DJANGO_MEDIA_ROOT="/tmp/wger-test"), prep="mkdir -p /tmp/wger-test"),

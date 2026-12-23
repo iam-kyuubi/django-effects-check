@@ -8,6 +8,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
 from probe_kit import call
+from wger.core.tests.base_testcase import WgerTestCase
 from wger.gallery.helpers import validate_gallery_image
 from wger.gallery.models import Image
 from wger.measurements.generators import generate_body_weight
@@ -31,9 +32,11 @@ def command(name, *a, **k):
 
 
 class Probe(TestCase):
+    fixtures = WgerTestCase.fixtures
+
     def setUp(self):
-        self.u = User.objects.create_user("u", "u@example.com", "pw")
-        self.v = User.objects.create_user("v", "v@example.com", "pw")
+        self.u = User.objects.create_user("probe-u", "u@example.com", "pw")
+        self.v = User.objects.create_user("probe-v", "v@example.com", "pw")
 
     def _image(self, name, data):
         return Image.objects.create(user=self.u, date=timezone.now().date(), image=SimpleUploadedFile(name, data))

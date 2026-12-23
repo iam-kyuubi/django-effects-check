@@ -191,7 +191,7 @@ def one(repo, app, c, src, outdir):
         target = d + "/test_zz_probe.py"
         runs = {}
         for n in "12":
-            with ThreadPoolExecutor(2) as ex:
+            with ThreadPoolExecutor(1) as ex:  # one at a time: both versions may write the same file under /tmp
                 x = ex.submit(run_probe, app, old, od, "o" + n, lo, target); y = ex.submit(run_probe, app, new, od, "n" + n, ln, target)
                 runs["o" + n], runs["n" + n] = x.result(), y.result()
         res["secs"] = round(time.time() - t, 1)

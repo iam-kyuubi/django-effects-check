@@ -2,11 +2,11 @@
 from tests.utils import api_routes
 
 
-def _setup(api_client, h):
-    slug = api_client.post(api_routes.recipes, json={"name": "Probe soup"}, headers=h).json()
+def _setup(api_client, h, tag):
+    slug = api_client.post(api_routes.recipes, json={"name": f"Probe soup {tag}"}, headers=h).json()
     recipe = api_client.get(api_routes.recipes_slug(slug), headers=h).json()["id"]
     unit = lambda name, q: api_client.post(api_routes.units, json={"name": name, "standardQuantity": q, "standardUnit": "cup"}, headers=h).json()["id"]
-    return recipe, unit("probe one", 1), unit("probe two", 2)
+    return recipe, unit(f"probe one {tag}", 1), unit(f"probe two {tag}", 2)
 
 
 def _items(api_client, h, lst, recipe, *units):
@@ -17,19 +17,19 @@ def _items(api_client, h, lst, recipe, *units):
 
 def test_merge_different_units(api_client, unique_user, shopping_list):
     h = unique_user.token
-    recipe, one, two = _setup(api_client, h)
+    recipe, one, two = _setup(api_client, h, "a")
     _items(api_client, h, shopping_list, recipe, one, two)
 
 
 def test_merge_same_unit(api_client, unique_user, shopping_list):
     h = unique_user.token
-    recipe, one, two = _setup(api_client, h)
+    recipe, one, two = _setup(api_client, h, "b")
     _items(api_client, h, shopping_list, recipe, one, one)
 
 
 def test_remove_recipe_after_merge(api_client, unique_user, shopping_list):
     h = unique_user.token
-    recipe, one, two = _setup(api_client, h)
+    recipe, one, two = _setup(api_client, h, "c")
     _items(api_client, h, shopping_list, recipe, one, two)
     for _ in range(2):
         api_client.post(api_routes.households_shopping_lists_item_id(shopping_list.id) + f"/recipe/{recipe}/delete", json={"recipeDecrementQuantity": 1}, headers=h)

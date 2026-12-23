@@ -12,7 +12,7 @@ APPS = {
     "healthchecks": dict(kind="django", settings="hc.settings", cwd=".", args=["hc"], pyfiles="test_*.py", env=dict(DB="sqlite", SECRET_KEY="dummy-key", DEBUG="True")),
     "linkding": dict(kind="django", settings="bookmarks.settings.dev", cwd=".", args=["bookmarks/tests"], pyfiles="test_*.py", env={}, prep="mkdir -p data"),
     "babybuddy": dict(kind="django", settings="babybuddy.settings.test", cwd=".", args=["api", "babybuddy", "core", "dashboard", "reports"], pyfiles="tests*.py test_*.py", env={}, prep="mkdir -p data"),
-    "bugsink": dict(kind="django", settings="bugsink.settings.development", cwd=".", args=["."], pyfiles="test*.py", env={}),
+    "bugsink": dict(kind="django", settings="bugsink.settings.development", cwd=".", args=["."], pyfiles="test*.py", env=dict(SAMPLES_DIR="/tmp/event-samples")),
     "mealie": dict(kind="sqlalchemy", settings="", cwd=".", args=["tests"], pyfiles="test_*.py", env=dict(PRODUCTION="false")),
     "lnbits": dict(kind="sqlalchemy", settings="", cwd=".", args=["tests/api", "tests/unit"], pyfiles="test_*.py", env=dict(LNBITS_DATA_FOLDER="./tests/data", LNBITS_BACKEND_WALLET_CLASS="FakeWallet", PYTHONUNBUFFERED="1", DEBUG="true")),
 }

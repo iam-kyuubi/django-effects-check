@@ -35,3 +35,9 @@ A second pass replays varied copies of recorded requests (Django only; FastAPI h
 - An outgoing call difference is reported but does not count for "New".
 - If an existing test already fails on the new version for the same reason, note it: plain tests would have caught it.
 - Fixes to the runner are allowed until a change runs. After that, changes to filtering apply to all 30 and are listed.
+
+## Changes after a trial run of the first change of each app, before the full run
+
+Runner faults found, none about a specific difference: rows changed by a test without an HTTP request were read after
+the rollback; test clients built on httpx2 were not recorded; healthchecks only turns on test settings under
+`manage.py test`; line numbers in stored tracebacks counted as a difference. All results of the trial were discarded.

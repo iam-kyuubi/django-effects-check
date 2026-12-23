@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       apps: {description: 'JSON list', default: '["healthchecks"]'}
-      idx: {description: 'change numbers, empty = all', default: ''}
+      idx: {description: 'JSON list of change numbers', default: '[0,1,2,3,4]'}
       realdiff: {description: 'also run RealDiff', type: boolean, default: false}
 permissions: {contents: read}
 jobs:
@@ -21,10 +21,11 @@ jobs:
   app:
     if: inputs.apps != '["selfcheck"]'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: {app: "${{ fromJSON(inputs.apps) }}"}
+      max-parallel: 20
+      matrix: {app: "${{ fromJSON(inputs.apps) }}", idx: "${{ fromJSON(inputs.idx) }}"}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -36,7 +37,7 @@ jobs:
         run: |
           export GATE_REPO=/tmp/src/${{ matrix.app }}
           export PATH=/tmp/env/bin:$PATH
-          python gate/run.py ${{ matrix.app }} ${{ inputs.idx }}
+          python gate/run.py ${{ matrix.app }} ${{ matrix.idx }}
       - name: RealDiff
         if: inputs.realdiff && !cancelled()
         run: |
@@ -45,7 +46,7 @@ jobs:
           mkdir -p realdiff && tar -xzf realdiff-v0.4.0-linux-x64.tar.gz -C realdiff
           test -x realdiff/realdiff || mv realdiff/*/* realdiff/
           cd $GITHUB_WORKSPACE; export GATE_REPO=/tmp/src/${{ matrix.app }} PATH=/tmp/env/bin:$PATH
-          python gate/rd.py ${{ matrix.app }} ${{ inputs.idx }}
+          python gate/rd.py ${{ matrix.app }} ${{ matrix.idx }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "out-${{ matrix.app }}-${{ github.run_id }}", path: out, retention-days: 14}
+        with: {name: "out-${{ matrix.app }}-${{ matrix.idx }}-${{ github.run_id }}", path: out, retention-days: 14}

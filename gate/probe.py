@@ -184,6 +184,12 @@ def load(p):
     return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in open(p, encoding="utf8"))}
 
 
+def idle(t):
+    """Every call in the probe raised. "Same" would then only mean that the probe itself is wrong, so say that instead."""
+    c = [u for u in t["units"] if u["kind"] == "call"]
+    return bool(c) and all("raised" in (u.get("out") or {}) for u in c)
+
+
 def cancel(gone, came):
     """A value found random on one side only is random on the other side too."""
     left = []
@@ -214,7 +220,7 @@ def compare(od):
         noisy = na + nb
         gone, came = cancel(list((A - B).elements()), list((B - A).elements()))
         bad = [x[name]["outcome"] != "passed" for x in (a1, b1)]
-        state = "probe broken" if all(bad) else ("different" if gone or came else "same")
+        state = "probe broken" if all(bad) else ("different" if gone or came else ("nothing worked" if idle(a1[name]) and idle(b1[name]) else "same"))
         out.append({"probe": name, "state": state, "facts": sum(A.values()), "noisy": noisy, "only_old": gone[:40], "only_new": came[:40], "n": len(gone) + len(came), "err": [x[name]["err"] for x in (a1, b1)] if any(bad) else None})
     return out
 

@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 WORK = Path(os.environ.get("GATE_WORK", "/tmp/gate"))
 CAP, CAPV, TMO = 250, 120, 1500
-TESTY = re.compile(r"(^|/)(tests?|testing)(/|$)|(^|/)(test_[^/]*|conftest|tests)\.py$|_tests?\.py$")
+TESTY = re.compile(r"(^|/)(tests?|testing|tests?_e2e|e2e)(/|$)|(^|/)(test_[^/]*|conftest|tests)\.py$|_tests?\.py$")
 
 APPS = {
     "healthchecks": dict(kind="django", settings="hc.settings", cwd=".", args=["hc"], pyfiles="test_*.py", env=dict(DB="sqlite", SECRET_KEY="dummy-key", GATE_ARGV="test")),

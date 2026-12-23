@@ -1,0 +1,350 @@
+[
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "e9f1c00c3e5ab14addf48789e37472ed0e24663a",
+  "head": "95611cb3fe45cb1f0c60c0781aa43747fc90fd92",
+  "date": "2026-12-07",
+  "title": "Convert Notification.id to bigint",
+  "files": [
+   "hc/api/models.py"
+  ],
+  "name": "healthchecks-0",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "8315f458d4b9c880ae387dde2b346079930cd845",
+  "head": "878c579c691bfad626689f33668cab3703e6d28b",
+  "date": "2026-12-07",
+  "title": "Convert Flip.id to bigint",
+  "files": [
+   "hc/api/models.py"
+  ],
+  "name": "healthchecks-1",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "f926519fe07549b91dd069fbb837a30f9540178a",
+  "head": "8315f458d4b9c880ae387dde2b346079930cd845",
+  "date": "2026-12-07",
+  "title": "Bump django-stubs to 6.1.3",
+  "files": [
+   "hc/api/views.py",
+   "hc/lib/webauthn.py"
+  ],
+  "name": "healthchecks-2",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac",
+  "head": "f926519fe07549b91dd069fbb837a30f9540178a",
+  "date": "2026-12-04",
+  "title": "Fix control_socket_disable in gunicorn.conf",
+  "files": [
+   "docker/gunicorn.conf.py"
+  ],
+  "name": "healthchecks-3",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "52e8447abd541214853061a23d7e5c530f5b8cc4",
+  "head": "3bcc2a5e7345ebbbfcf42d4455ca5b1e9a5734e1",
+  "date": "2026-09-27",
+  "title": "fix(dashboard): only show weekly body-measurement stats when span is >= 7 days",
+  "files": [
+   "dashboard/templatetags/cards.py"
+  ],
+  "name": "babybuddy-0",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "2bd9bbc59eb21556093da9c94242cb75fd53f81c",
+  "head": "52e8447abd541214853061a23d7e5c530f5b8cc4",
+  "date": "2026-09-27",
+  "title": "feat(dashboard): add total breastfeeding time per side on breastfeeding card (#1155)",
+  "files": [
+   "dashboard/templatetags/cards.py"
+  ],
+  "name": "babybuddy-1",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "c98d076f3a1066a67cf36d5f44b8d876a35d1feb",
+  "head": "743cd235669d0453577d7312f3123076da67ec2e",
+  "date": "2026-09-26",
+  "title": "fix(webhooks): look up endpoints in a savepoint of their own",
+  "files": [
+   "webhooks/signals.py"
+  ],
+  "name": "babybuddy-2",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "c3b6ada3d9f6e5de6bcee2d4c4148a268c53a4c9",
+  "head": "1237cde62d783829085dc08e9e776a17d410bac3",
+  "date": "2026-09-26",
+  "title": "feat(api): create and withdraw caregiver accounts through the API (#1165)",
+  "files": [
+   "api/serializers.py",
+   "api/urls.py",
+   "api/views.py"
+  ],
+  "name": "babybuddy-3",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "be72c8732ce16361a365c0098a9fd21033fddcec",
+  "head": "649be7b084f888042f79a6a744a279bfd342417a",
+  "date": "2026-11-23",
+  "title": "fix: list only the queues the user can access in the RSS feed index",
+  "files": [
+   "src/helpdesk/views/staff.py"
+  ],
+  "name": "django-helpdesk-0",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "597b17c025d1201cd2a0d2dc0852a3439ac89326",
+  "head": "98a15659006ffb215a1e813282756a464378f590",
+  "date": "2026-11-23",
+  "title": "Stored templated follow-up comments unescaped.",
+  "files": [
+   "src/helpdesk/update_ticket.py"
+  ],
+  "name": "django-helpdesk-1",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "cd907fa86afdf82bfc358f850b1073a65cbb500d",
+  "head": "597b17c025d1201cd2a0d2dc0852a3439ac89326",
+  "date": "2026-11-23",
+  "title": "Escaped follow-up comments in the HTML part of e-mail notifications.",
+  "files": [
+   "src/helpdesk/templated_email.py"
+  ],
+  "name": "django-helpdesk-2",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "acacb6d60195baad4fd3987ae3eda51a403a65d9",
+  "head": "cd907fa86afdf82bfc358f850b1073a65cbb500d",
+  "date": "2026-11-23",
+  "title": "Refused attachment names that hide or lack their extension.",
+  "files": [
+   "src/helpdesk/validators.py"
+  ],
+  "name": "django-helpdesk-3",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "65813a75404b1319aca8b09700fadc0b15adabaf",
+  "head": "8c2afb7e2f5a245a842d74c3eb46fa8d2278989a",
+  "date": "2026-09-12",
+  "title": "Only schedule snapshot tasks when there are pending assets (#1480)",
+  "files": [
+   "bookmarks/services/tasks.py"
+  ],
+  "name": "linkding-0",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "b58a7bb0b8fa68fa2e1d634e0f1e9021c91da885",
+  "head": "96c4ef3f330a10f4b84b86cfefd431ae9446d192",
+  "date": "2026-08-18",
+  "title": "Fix tag management not correctly linking to bookmarks page (#1452)",
+  "files": [
+   "bookmarks/tests_e2e/e2e_test_tag_management.py"
+  ],
+  "name": "linkding-1",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "c633db582b58403bd837793e676358ababc101e4",
+  "head": "62091c4f8dffe1dbcce8e9715d3a72d40b6eadb2",
+  "date": "2026-08-07",
+  "title": "Fix missing authentication on background tasks view",
+  "files": [
+   "bookmarks/admin.py"
+  ],
+  "name": "linkding-2",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "linkding",
+  "repo": "sissbruecker/linkding",
+  "base": "e9be9f3667dc69c8f2c2c0ca7a11d1faad982756",
+  "head": "02a0dc0d38716357390b264ba4393a50b3fb20ed",
+  "date": "2026-08-07",
+  "title": "Fix E2E tests",
+  "files": [
+   "bookmarks/tests_e2e/helpers.py"
+  ],
+  "name": "linkding-3",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "ddf2cc787bdfecf703d8d68966d5af85a0c0d7b8",
+  "head": "8dec35c374f438ee78986d31415a3f204788c91f",
+  "date": "2026-12-03",
+  "title": "Move the demo data generators into functions",
+  "files": [
+   "wger/core/demo.py",
+   "wger/manager/generators.py",
+   "wger/manager/management/commands/dummy-generator-routines.py",
+   "wger/manager/management/commands/dummy-generator-workout-diary.py",
+   "wger/measurements/generators.py",
+   "wger/measurements/management/commands/dummy-generator-body-weight.py",
+   "wger/measurements/management/commands/dummy-generator-measurement-categories.py",
+   "wger/measurements/management/commands/dummy-generator-measurements.py",
+   "wger/nutrition/generators.py",
+   "wger/nutrition/management/commands/dummy-generator-nutrition.py"
+  ],
+  "name": "wger-0",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "acc7f4395ba0a3d1a3d2537f73dee205eb8d9fbe",
+  "head": "ddf2cc787bdfecf703d8d68966d5af85a0c0d7b8",
+  "date": "2026-12-03",
+  "title": "Remove the submitted-exercises command",
+  "files": [
+   "wger/exercises/management/commands/submitted-exercises.py"
+  ],
+  "name": "wger-1",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "6ab655e934d0a0dc84bc9716522642f2f70dd056",
+  "head": "acc7f4395ba0a3d1a3d2537f73dee205eb8d9fbe",
+  "date": "2026-12-03",
+  "title": "Keep thumbnails of crop=True aliases in prune-thumbnails",
+  "files": [
+   "wger/core/thumbnails.py"
+  ],
+  "name": "wger-2",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "5a54d0fa7a80b3d5fdfae723fb394f738efdce49",
+  "head": "aa8d5793b78f1aa43ec48e690e242dd3f8f5ac07",
+  "date": "2026-12-03",
+  "title": "Disable ingredient images in the CI settings instead of in the code",
+  "files": [
+   "wger/nutrition/sync.py"
+  ],
+  "name": "wger-3",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "8495c4008ee40d834ea7f71c289541a504501195",
+  "head": "790db13f8588f55f8ed8ea2ffa14e8bda42fb271",
+  "date": "2026-12-05",
+  "title": "fix: keep a stable order for tied rows across pages (#9368)",
+  "files": [
+   "mealie/repos/repository_generic.py"
+  ],
+  "name": "mealie-0",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "d6f31f4b3b5fe650397a646d619d0469fee534a1",
+  "head": "151ff44cbdbd0eea6d1ed834331e4eb1b4b488f1",
+  "date": "2026-12-02",
+  "title": "fix: skip TikTok post audio track in video transcription (#9121)",
+  "files": [
+   "mealie/services/openai/transcription.py"
+  ],
+  "name": "mealie-1",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "cc716aa0452abac74cb3c749a59be752136ee968",
+  "head": "d6f31f4b3b5fe650397a646d619d0469fee534a1",
+  "date": "2026-12-02",
+  "title": "feat: use On Hand foods in the Recipe Finder when you select no food or tool (#8952)",
+  "files": [
+   "mealie/repos/_recipe_suggestions.py"
+  ],
+  "name": "mealie-2",
+  "round": "v3",
+  "kind": "unseen"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "201d7dc0154cc290bf6e01138bf5b41eea47e7da",
+  "head": "1e6272efd4c9a27546a2065d4ec461423a7dc629",
+  "date": "2026-12-01",
+  "title": "fix(deps): update dependency httpx-curl-cffi to v0.1.6 (#9330)",
+  "files": [
+   "mealie/pkgs/safehttp/transport.py"
+  ],
+  "name": "mealie-3",
+  "round": "v3",
+  "kind": "unseen"
+ }
+]

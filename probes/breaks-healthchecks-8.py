@@ -3,6 +3,7 @@ import json
 from datetime import timedelta as td
 from email.message import EmailMessage
 
+from django.test import override_settings
 from django.utils.timezone import now
 from hc.api.models import Channel, Check, Flip, Ping
 from hc.test import BaseTestCase
@@ -12,6 +13,7 @@ def _plain(subject="Backup failed", body="Disk full\n", charset=None, extra=""):
     return "From: a@example.org\nTo: b@example.org\nSubject: %s\n%s\n%s" % (subject, extra, body)
 
 
+@override_settings(EMAIL_HOST="smtp.example.com")
 class Probe(BaseTestCase):
     def _alert(self, body, scheme="email", status="down"):
         check = Check.objects.create(project=self.project, name="Nightly", status=status, last_ping=now() - td(minutes=61))

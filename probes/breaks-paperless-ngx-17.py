@@ -97,3 +97,14 @@ class Probe(DirectoriesMixin, TestCase):
             with mock.patch.object(BarcodePlugin, "asn", new_callable=mock.PropertyMock, return_value=asn), mock.patch.object(BarcodePlugin, "detect"), mock.patch.object(plugin, "settings", create=True) as st:
                 st.barcode_enable_asn, st.barcodes_enabled, st.barcode_enable_tag = True, False, False
                 call("run %s %s" % (asn, skip), lambda: (plugin.run(), o.asn)[1])
+
+    def test_consume(self):
+        from documents.tasks import consume_file
+        for n, asn in enumerate((11, 50, None)):
+            p = self.dirs.scratch_dir / ("c%d.pdf" % n)
+            shutil.copy(SAMPLE if n == 0 else SAMPLE.parent / ("000000%d.pdf" % (n + 2)), p)
+            call("consume %s" % asn, lambda: str(consume_file(ConsumableDocument(source=DocumentSource.ConsumeFolder, original_file=p), DocumentMetadataOverrides(asn=asn, title="c%d" % n))))
+            call("asns %s" % asn, self._asns)
+        a, b = DocumentMetadataOverrides(), DocumentMetadataOverrides()
+        setattr(b, "skip_asn_if_exists" if hasattr(b, "skip_asn_if_exists") else "skip_asn", True)
+        call("update", lambda: a.update(b))

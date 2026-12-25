@@ -59,7 +59,7 @@ def changed_lines(repo, c, old, new):
 def run_probe(app, wt, od, tag, lines, target):
     a = run.APPS[app]
     lp = od / (tag[0] + "-lines.json")
-    lp.write_text(json.dumps(lines))
+    lp.write_text(json.dumps({str(wt / f): v for f, v in lines.items()}))  # absolute: some apps run from src/
     env = {**os.environ, **a["env"], "GATE_OUT": str(od / (tag + ".jsonl")), "GATE_KIND": a["kind"], "PROBE_LINES": str(lp), "PROBE_REACH": str(od / (tag + "-reach.json")),
            "PYTHONPATH": os.pathsep.join([str(HERE), str(wt), str(wt / "src")]), "PYTHONHASHSEED": "0", "TZ": "UTC", "GATE_SEED": tag[1]}
     env.pop("GATE_TARGETS", None)
@@ -254,6 +254,8 @@ def one(repo, app, c, src, outdir):
         for side, want in (("o1", lo), ("n1", ln)):
             p = od / (side + "-reach.json")
             got = json.loads(p.read_text()) if p.exists() else {}
+            root = str(old if side == "o1" else new) + os.sep
+            got = {k.removeprefix(root): v for k, v in got.items()}
             m = {f: sorted(set(v) - set(got.get(f, []))) for f, v in want.items()}
             res["not_reached"][side[0]] = {f: v for f, v in m.items() if v}
         res["changed"] = [sum(map(len, lo.values())), sum(map(len, ln.values()))]

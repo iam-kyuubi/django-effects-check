@@ -36,3 +36,6 @@ projects with large test suites were added to get past ten: pretix, paperless-ng
 
 **Set, frozen before any probe ran.** 15 proven pairs (the four paperless ones are its newest four). Still unproven when frozen: everything else,
 many because an old version would not install or import. `mealie-13` and `mealie-14` are the same diff applied twice, each with its own later fix; both are kept.
+
+**After the first probe run.** Reach was computed wrong for apps that run from `src/` (pretix, paperless): every line looked unreached. Fixed; it
+does not affect which differences are found. Broken probes repaired (healthchecks-8, recipes-7, mealie-9, mealie-11) and unreached lines probed.

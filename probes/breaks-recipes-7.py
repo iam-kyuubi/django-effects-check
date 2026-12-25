@@ -5,7 +5,6 @@ import pytest
 from django.contrib import auth
 from django_scopes import scopes_disabled
 
-from cookbook.helper.scope_middleware import create_space_for_user
 from cookbook.models import Space, UserSpace
 from probe_kit import call
 
@@ -60,6 +59,7 @@ def test_guest_create(g1_s1):
 
 
 def test_for_new_user(u1_s1):
+    from cookbook.helper.scope_middleware import create_space_for_user
     with scopes_disabled():
         user = auth.get_user(u1_s1)
         call("first", create_space_for_user, user, "Own")

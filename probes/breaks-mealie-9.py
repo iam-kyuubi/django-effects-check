@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 from mealie.core import exceptions
-from mealie.lang.providers import local_provider
+from mealie.lang.providers import get_locale_provider
 from mealie.services.recipe.recipe_data_service import RecipeDataService
 from mealie.services.scraper import recipe_scraper, scraper_strategies
 from probe_kit import acall
@@ -74,7 +74,7 @@ def test_bulk_and_test_scrape(api_client, unique_user, mocker):
 
 
 async def test_openai_strategy(mocker):
-    s = scraper_strategies.RecipeScraperOpenAI("https://example.com/o", local_provider("en-US"), raw_html="<html></html>")
+    s = scraper_strategies.RecipeScraperOpenAI("https://example.com/o", get_locale_provider(), raw_html="<html></html>")
     mocker.patch.object(s, "get_html", AsyncMock(return_value=_html(_ld("Ai dish"))))
 
     async def parse():
@@ -84,7 +84,7 @@ async def test_openai_strategy(mocker):
 
 
 async def test_scraper_chain_with_ai(mocker):
-    r = recipe_scraper.RecipeScraper(local_provider("en-US"), scrapers=[scraper_strategies.RecipeScraperOpenAI])
+    r = recipe_scraper.RecipeScraper(get_locale_provider(), scrapers=[scraper_strategies.RecipeScraperOpenAI])
     mocker.patch.object(scraper_strategies.RecipeScraperOpenAI, "can_scrape", lambda self: True)
     mocker.patch.object(scraper_strategies.RecipeScraperOpenAI, "get_html", AsyncMock(return_value=_html(_ld("Ai chain"))))
 

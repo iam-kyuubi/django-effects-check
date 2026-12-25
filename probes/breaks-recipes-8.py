@@ -56,3 +56,23 @@ def test_old_views(a1_s1, space_1, tmp_path):
     if imp:
         a1_s1.post("/api/recipe-import/%s/import_recipe/" % imp.pk)
     a1_s1.post("/api/recipe-import/import_all/")
+
+
+def test_cloud_sync(a1_s1, space_1, mocker):
+    dbx = mocker.patch("cookbook.provider.dropbox.requests.post")
+    mocker.patch("cookbook.provider.nextcloud.Nextcloud.get_client").return_value.list.return_value = ["Pie.pdf", "Cake.pdf"]
+    with scopes_disabled():
+        user = auth.get_user(a1_s1)
+        d = Storage.objects.create(name="d", method=Storage.DROPBOX, token="t", created_by=user, space=space_1)
+        n = Storage.objects.create(name="n", method=Storage.NEXTCLOUD, url="http://x", username="u", password="p", created_by=user, space=space_1)
+        ds, ns = Sync.objects.create(storage=d, path="/a", space=space_1), Sync.objects.create(storage=n, path="/b", space=space_1)
+        one = RecipeImport.objects.create(name="Loaf", storage=d, file_path="/a/loaf.pdf", file_uid="1", space=space_1)
+    dbx.return_value.json.return_value = {"entries": [{"path_lower": "/a/pie.pdf", "name": "pie.pdf", "id": "id:1"}], "has_more": False}
+    a1_s1.post("/api/sync/%s/query_synced_folder/" % ds.pk)
+    a1_s1.post("/api/sync/%s/perform_update/" % ds.pk)
+    a1_s1.post("/api/sync/%s/perform_update/" % ns.pk)
+    a1_s1.post("/api/sync/%s/query_synced_folder/" % ns.pk)
+    a1_s1.post("/api/recipe-import/%s/import_recipe/" % one.pk)
+    dbx.return_value.json.side_effect = ValueError("no json")
+    a1_s1.post("/api/sync/%s/perform_update/" % ds.pk)
+    a1_s1.post("/api/sync/%s/query_synced_folder/" % ds.pk)

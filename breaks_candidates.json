@@ -1127,5 +1127,872 @@
    "wger/urls.py"
   ],
   "id": "wger-2"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "269cb695da027de2ea376a5b59fc8a4e9d4203d4",
+  "head": "82b3f25efed8384ea07c18ad5cae6aa1f40ea0db",
+  "date": "2026-12-01",
+  "title": "fix(idp): reject tokens after password change",
+  "files": [
+   "allauth/idp/oidc/internal/oauthlib/authorization_codes.py",
+   "allauth/idp/oidc/internal/oauthlib/request_validator.py",
+   "allauth/idp/oidc/models.py"
+  ],
+  "id": "django-allauth-0"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "82b3f25efed8384ea07c18ad5cae6aa1f40ea0db",
+  "head": "155da4efa04a0aabe59039e0f82e3544e231bc1f",
+  "date": "2026-12-01",
+  "title": "fix(socialaccount): login recreates a disconnected account (race)",
+  "files": [
+   "allauth/socialaccount/models.py"
+  ],
+  "id": "django-allauth-1"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "1a0bf4394c5cebae424f1dd40494584fd4697f48",
+  "head": "407bdfc23d502f62d2ad3d0b308d841e02beea9a",
+  "date": "2026-09-09",
+  "title": "fix(mfa): claim TOTP codes atomically",
+  "files": [
+   "allauth/mfa/totp/internal/auth.py"
+  ],
+  "id": "django-allauth-2"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "d185b012684acc5b0ace62332c473a97fd1ceeaf",
+  "head": "87b38f4a74738587d1c65e6ba4db209a4904091a",
+  "date": "2026-06-04",
+  "title": "fix(idp): allow app native URLs for post_logout_redirect_uri",
+  "files": [
+   "allauth/idp/oidc/forms.py",
+   "allauth/idp/oidc/internal/clientkit.py",
+   "allauth/idp/oidc/views.py"
+  ],
+  "id": "django-allauth-3"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "7ae645201d0ac7b7bd901be19fe779271f310866",
+  "head": "9eb27dc0cee9f04b1c591d4576c74ed8a6c3d851",
+  "date": "2025-11-25",
+  "title": "feat(idp): JWT access token support",
+  "files": [
+   "allauth/idp/oidc/adapter.py",
+   "allauth/idp/oidc/app_settings.py",
+   "allauth/idp/oidc/internal/oauthlib/server.py"
+  ],
+  "id": "django-allauth-4"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "73fd51e10136327e6489570b1b9c002388a2754a",
+  "head": "050d8f8defdeec82a01cb46c296ee3d9afa783f0",
+  "date": "2025-11-21",
+  "title": "feat(steam): support headless login via redirect",
+  "files": [
+   "allauth/socialaccount/providers/steam/provider.py",
+   "allauth/socialaccount/providers/steam/views.py"
+  ],
+  "id": "django-allauth-5"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "7007d3f27ba66801cde4aa6a6a8d511efedab46e",
+  "head": "b0ca02fb8e42dd776fa1afd3b3ad0b3e3edde527",
+  "date": "2025-10-16",
+  "title": "fix(account): ACCOUNT_CHANGE_EMAIL=True verification flaw",
+  "files": [
+   "allauth/account/managers.py"
+  ],
+  "id": "django-allauth-6"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "0998a135c95bbac997e0af73ee27e4aaa260d350",
+  "head": "46507a957dca0cb3152cc2643128cc3c4929a192",
+  "date": "2025-09-25",
+  "title": "fix(adapter): is_safe_url() did not respect dot prefix",
+  "files": [
+   "allauth/account/adapter.py"
+  ],
+  "id": "django-allauth-7"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "022bd9466cd2ad3a6a8245e22f99f754a6c912f0",
+  "head": "0c9bfa5b47f03782cfa1e2fcf89ac73f4a40d6ab",
+  "date": "2025-06-19",
+  "title": "feat(headless): spec user dynamically",
+  "files": [
+   "allauth/headless/adapter.py",
+   "allauth/headless/spec/internal/openapikit.py",
+   "allauth/headless/spec/internal/schema.py"
+  ],
+  "id": "django-allauth-8"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "099f01d3a569357ba5cff02ca9cf2cb985985d78",
+  "head": "92f4e1b3bc4cec59916cf3f73157b05b7edd1d4c",
+  "date": "2025-05-07",
+  "title": "fix(vk): fixed VK provider & its docs",
+  "files": [
+   "allauth/socialaccount/providers/oauth2/client.py",
+   "allauth/socialaccount/providers/vk/provider.py",
+   "allauth/socialaccount/providers/vk/views.py"
+  ],
+  "id": "django-allauth-9"
+ },
+ {
+  "app": "django-allauth",
+  "repo": "pennersr/django-allauth",
+  "base": "8eb9d816758957a1b14afddcc6062078b840fbba",
+  "head": "461f98a9cf0d8a13e284fa441cad27b986298719",
+  "date": "2025-03-01",
+  "title": "feat(headless): login by phone",
+  "files": [
+   "allauth/headless/account/inputs.py",
+   "allauth/headless/adapter.py"
+  ],
+  "id": "django-allauth-10"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "5ea1bd92c07a8aab42a13f057a91b5dc6d54e0f5",
+  "head": "b0dea5a07df5369b85e26ba0990c37418cdba848",
+  "date": "2026-11-26",
+  "title": "Fix: clarify corrupted search index log tells user to run reindex (#14876)",
+  "files": [
+   "src/documents/search/_schema.py"
+  ],
+  "id": "paperless-ngx-0"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "28bb63824f795e8b4dc61e60c3b9919e36ff6855",
+  "head": "de75249e51764869efab6bcaa90234c8bb2234ab",
+  "date": "2026-11-17",
+  "title": "Chorehancement: move all bulk operations to async hand-off (#14773)",
+  "files": [
+   "src/documents/bulk_edit.py",
+   "src/documents/bulk_operations.py",
+   "src/documents/serialisers.py",
+   "src/documents/signals/handlers.py",
+   "src/documents/tasks.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-1"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "474c630aa45d32c1555d355f6904025b022a6d27",
+  "head": "a35bd6e2384f6cf0e88d7eb89f46b872dfd49298",
+  "date": "2026-10-08",
+  "title": "Fix: consistently use root doc for version action permissions (#14384)",
+  "files": [
+   "src/documents/permissions.py",
+   "src/documents/serialisers.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-2"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "73de6b17bfc581c3661fa142e7acc403bd67944e",
+  "head": "683f2ac250d4db33f829fe6bc6d40fa8c4e89a93",
+  "date": "2026-09-15",
+  "title": "Fix: validate legacy bulk_edit owner/rotate/split parameters (#14120)",
+  "files": [
+   "src/documents/serialisers.py"
+  ],
+  "id": "paperless-ngx-3"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "b192a419fd3a4458abfdf558d99de45efb6da148",
+  "head": "fc242bb570c6013738b28d8a789ed369a67e735a",
+  "date": "2026-08-08",
+  "title": "Performance: unify permission-filtering backends, fixes Correspondent/Tag list slowness (#13601)",
+  "files": [
+   "src/documents/filters.py",
+   "src/documents/permissions.py",
+   "src/documents/views.py",
+   "src/paperless_mail/views.py"
+  ],
+  "id": "paperless-ngx-4"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "68a769b40ce52f9bac3714dee699f1956541b80f",
+  "head": "e35452beeb4589ba15d54fbc88223a715005e80a",
+  "date": "2026-08-01",
+  "title": "Perf/fix: stop building a full-library IN filter for unrestricted RAG context (#13441)",
+  "files": [
+   "src/paperless_ai/ai_classifier.py",
+   "src/paperless_ai/indexing.py",
+   "src/paperless_ai/vector_store.py"
+  ],
+  "id": "paperless-ngx-5"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "adf1dd4e05a4ab4a7cd2a98a21629925901bfabf",
+  "head": "486b4babac37dcfba057423757f3d9081dce9aee",
+  "date": "2026-07-31",
+  "title": "Performance: sqlite-vec point-delete for document chunks (#13438)",
+  "files": [
+   "src/documents/management/commands/document_llmindex.py",
+   "src/paperless_ai/indexing.py",
+   "src/paperless_ai/vector_store.py"
+  ],
+  "id": "paperless-ngx-6"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "eda79603fe64b4a3296a09bb33e4d81de18efc07",
+  "head": "0c0faf7f80a6732894d1a4ada2251bd5f3dccef6",
+  "date": "2026-07-27",
+  "title": "Fixhancement: pass LLM output language to chat if specified (#13340)",
+  "files": [
+   "src/documents/views.py",
+   "src/paperless_ai/chat.py"
+  ],
+  "id": "paperless-ngx-7"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "f4fa9165791b0bb0a2858b6978e4a9db565f8e72",
+  "head": "ad1b54ce88cfb12a32eff288a84d431b71a0ed82",
+  "date": "2026-06-15",
+  "title": "Fix (beta): Catch consumer files created during watcher re-creations (#13013)",
+  "files": [
+   "src/documents/management/commands/document_consumer.py"
+  ],
+  "id": "paperless-ngx-8"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "f6c865bf47b876dc168b18d9400f895ef512db2e",
+  "head": "27426c04b09d1f4f584690356c9f113d2e6874ce",
+  "date": "2026-06-01",
+  "title": "Enhancement: try to respect language for AI suggestions (#12894)",
+  "files": [
+   "src/documents/views.py",
+   "src/paperless_ai/ai_classifier.py"
+  ],
+  "id": "paperless-ngx-9"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "88824f94e5160ad6c09b0e55610e41a7b736c231",
+  "head": "493d28205922ca96b579e2df6390553106ec311e",
+  "date": "2026-04-29",
+  "title": "Chore: Upgrades tantivy-py to the latest release (#12605)",
+  "files": [
+   "src/documents/search/_backend.py",
+   "src/documents/search/_query.py",
+   "src/documents/search/_schema.py"
+  ],
+  "id": "paperless-ngx-10"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "814fdf5892cac9a9d9a6273fcd140f0dbf46810f",
+  "head": "f784a74eba58f78defa7469112ddf005022bec46",
+  "date": "2026-04-20",
+  "title": "Enhancement: add highlighting to title + content searches (#12593)",
+  "files": [
+   "src/documents/search/_backend.py",
+   "src/documents/search/_query.py"
+  ],
+  "id": "paperless-ngx-11"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "501cdd92d276451384cec4f944a878d1289aa4ea",
+  "head": "2f5bcdf66e47f1c52e10de9b05b51a89c01f4278",
+  "date": "2026-04-02",
+  "title": "Fix: dont defer tag change application in workflows (#12478)",
+  "files": [
+   "src/documents/signals/handlers.py",
+   "src/documents/workflows/mutations.py"
+  ],
+  "id": "paperless-ngx-12"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "7dbf8bdd4aff6ceb4eedd8a4aba7652978d1dc74",
+  "head": "f84e0097e5b3a5383c662759ae0a780f5d63d416",
+  "date": "2026-03-21",
+  "title": "Fix validate document link targets",
+  "files": [
+   "src/documents/serialisers.py"
+  ],
+  "id": "paperless-ngx-13"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "87ebd13abcc8f041e3df1c8116e3c054ad8dffc4",
+  "head": "b6501b0c47a1d106fe38504f3b8f1bed6e6fba8e",
+  "date": "2026-03-18",
+  "title": "Fix: avoid moving files if already moved (#12389)",
+  "files": [
+   "src/documents/signals/handlers.py"
+  ],
+  "id": "paperless-ngx-14"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "91ddda925675a58e52cfc9b3b2026893ff011f77",
+  "head": "f5c0c21922b4711a8cb89a62178b5969d41b59e7",
+  "date": "2026-03-07",
+  "title": "Chore: Lazy imports of the heavy AI modules (#12275)",
+  "files": [
+   "src/paperless_ai/base_model.py",
+   "src/paperless_ai/chat.py",
+   "src/paperless_ai/client.py",
+   "src/paperless_ai/embedding.py",
+   "src/paperless_ai/indexing.py"
+  ],
+  "id": "paperless-ngx-15"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "5b45b89d357cec26cd650091bc8f2b7f2b36da74",
+  "head": "afaf39e43aebf5fa810fe3c620dfb116085f6e11",
+  "date": "2026-02-16",
+  "title": "Fix/GHSA-x395-6h48-wr8v",
+  "files": [
+   "src/documents/serialisers.py",
+   "src/documents/templating/filepath.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-16"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "b9b90ec9f7a12a140de8489860cb623f27ffad96",
+  "head": "6192915be7cc013a64edcf384c20f6a90d62f965",
+  "date": "2026-02-06",
+  "title": "Fixhancement: improve ASN handling with PDF operations (#11689)",
+  "files": [
+   "src/documents/barcodes.py",
+   "src/documents/bulk_edit.py",
+   "src/documents/consumer.py",
+   "src/documents/data_models.py"
+  ],
+  "id": "paperless-ngx-17"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "5b9bb147cfa73b935914606c7ecf5371aff07acf",
+  "head": "5b45b89d357cec26cd650091bc8f2b7f2b36da74",
+  "date": "2026-02-05",
+  "title": "Performance fix: use subqueries to improve object retrieval in large installs (#11950)",
+  "files": [
+   "src/documents/permissions.py",
+   "src/documents/serialisers.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-18"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "6913f9d79c64bca5114401c650cf88f896ed03d5",
+  "head": "e4b861d76f2da302136cd2b10c26fcf2f213b974",
+  "date": "2026-01-29",
+  "title": "Fix: prevent note deletion outside doc",
+  "files": [
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-19"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "72e8b73108dcdd5a586e6f03014405d4b4629d17",
+  "head": "2312314aa739a3c12dd83ccf42dec22f06db2dd0",
+  "date": "2026-01-25",
+  "title": "Performance: improve treenode inefficiencies (#11606)",
+  "files": [
+   "src/documents/serialisers.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-20"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "39c429bb87f2897a5c13c9f2826784f17201a24f",
+  "head": "340754d86538381d0bb9926a402d4721486dede0",
+  "date": "2025-10-15",
+  "title": "Enhancement: use friendly file names when emailing documents (#11055)",
+  "files": [
+   "src/documents/mail.py",
+   "src/documents/signals/handlers.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-21"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "495159f0b25e9f8cc518b4469b34e6a82972aaab",
+  "head": "f0d1c75facaa0508209c27b37c5f4ae0513b982d",
+  "date": "2025-10-13",
+  "title": "Feature: add support for emailing multiple documents (#10666)",
+  "files": [
+   "src/documents/mail.py",
+   "src/documents/serialisers.py",
+   "src/documents/signals/handlers.py",
+   "src/documents/views.py"
+  ],
+  "id": "paperless-ngx-22"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "cc621cf729b04acfaed395b372f8426c519cdb37",
+  "head": "d2064a2535d5b195ca652686891b7ba91cbccda8",
+  "date": "2025-09-03",
+  "title": "Chore: switch from os.path to pathlib.Path (#10539)",
+  "files": [
+   "src/documents/management/commands/document_consumer.py",
+   "src/documents/parsers.py"
+  ],
+  "id": "paperless-ngx-23"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "42bdbc1b2d76c3e41dcdb624813f8a1c68bbfd55",
+  "head": "b1c406680f345f4aeec0989424dbcc839c75e438",
+  "date": "2025-08-16",
+  "title": "Merge commit from fork",
+  "files": [
+   "src/documents/views.py",
+   "src/paperless/serialisers.py",
+   "src/paperless/urls.py",
+   "src/paperless/validators.py"
+  ],
+  "id": "paperless-ngx-24"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "71bc483eec9020555f809409555784d6b8aa8feb",
+  "head": "1fe166e014ebde9a6fb6861819efa7e705175cd6",
+  "date": "2025-05-19",
+  "title": "Chore(deps): Bump the small-changes group across 1 directory with 6 updates (#9921)",
+  "files": [
+   "src/documents/management/commands/document_fuzzy_match.py",
+   "src/paperless/auth.py"
+  ],
+  "id": "paperless-ngx-25"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "73f0f1212dad5ba4c10cd89a351326d0f7971535",
+  "head": "344cc70cd564ee96e5910eb27122a14c286acd6c",
+  "date": "2025-05-11",
+  "title": "Enhancement: support negative offset in scheduled workflows (#9746)",
+  "files": [
+   "src/documents/models.py",
+   "src/documents/tasks.py"
+  ],
+  "id": "paperless-ngx-26"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "d364436817ca678fc23d6b0589b7c2fd7774af3a",
+  "head": "61cb5103ed96dbe6a4f44129f92616b4c0d99b45",
+  "date": "2025-02-25",
+  "title": "Fix: prune invalid custom fields (#9224)",
+  "files": [
+   "src/documents/serialisers.py"
+  ],
+  "id": "paperless-ngx-27"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "c2a9ac332a5c036d997102479cbc02ff6ba9fbad",
+  "head": "e0ea4a462565dad644a3563123d30bff407af889",
+  "date": "2025-01-31",
+  "title": "Fix: reflect doc links in bulk modify custom fields (#8962)",
+  "files": [
+   "src/documents/bulk_edit.py",
+   "src/documents/serialisers.py"
+  ],
+  "id": "paperless-ngx-28"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "f56974f158f9087cde6576ad5656d7a91c452515",
+  "head": "5b8c9ef5fcbac3013aa5a563b916fe587a1a7a4c",
+  "date": "2025-01-30",
+  "title": "Fix: reflect doc links in bulk modify custom fields (#8962)",
+  "files": [
+   "src/documents/bulk_edit.py",
+   "src/documents/serialisers.py"
+  ],
+  "id": "paperless-ngx-29"
+ },
+ {
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "cd50f20a208e050161347144116f04eeafb11b65",
+  "head": "ed1775e6896e4cc0857d81c6f2dc3b6bbc9ee40d",
+  "date": "2025-01-18",
+  "title": "Enhancement: allow specifying JSON encoding for webhooks (#8799)",
+  "files": [
+   "src/documents/models.py",
+   "src/documents/serialisers.py",
+   "src/documents/signals/handlers.py"
+  ],
+  "id": "paperless-ngx-30"
+ },
+ {
+  "app": "pretix",
+  "repo": "pretix/pretix",
+  "base": "ceff9de5eed7738606a022eb4fc2255bd6e825d9",
+  "head": "61063c9b46ac9d94d1020ff59031e6e89c908c63",
+  "date": "2026-11-17",
+  "title": "[SECURITY] Scheduled exports: Do not allow to increase scope of export beyond own permissions (CVE-2026-127174)",
+  "files": [
+   "src/pretix/api/serializers/exporters.py",
+   "src/pretix/api/views/exporters.py",
+   "src/pretix/control/views/organizer.py"
+  ],
+  "id": "pretix-0"
+ },
+ {
+  "app": "pretix",
+  "repo": "pretix/pretix",
+  "base": "1ee1c604cfb7301ff7face6fb24981adbe300fac",
+  "head": "005b3864b15e5284580f020caeb09fee21ef4e38",
+  "date": "2026-07-08",
+  "title": "Update redis requirement from ==7.4.* to ==8.0.* (#6226)",
+  "files": [
+   "src/pretix/base/services/quotas.py",
+   "src/pretix/control/views/auth.py",
+   "src/pretix/presale/views/user.py"
+  ],
+  "id": "pretix-1"
+ },
+ {
+  "app": "pretix",
+  "repo": "pretix/pretix",
+  "base": "6b65cb4e33e6fb51723f1e5059912c67c14fc504",
+  "head": "de9045afcfbc27655c8e1db4c5952aea3875be95",
+  "date": "2026-01-16",
+  "title": "Allow to combine language variant with region (fixes #3947, Z#23220951) (#5814)",
+  "files": [
+   "src/pretix/base/i18n.py",
+   "src/pretix/base/middleware.py",
+   "src/pretix/base/templatetags/money.py",
+   "src/pretix/presale/views/__init__.py"
+  ],
+  "id": "pretix-2"
+ },
+ {
+  "app": "pretix",
+  "repo": "pretix/pretix",
+  "base": "fdd34f387ad2e65a59650eefe3768913fc9a963d",
+  "head": "9f263fbe4f7162a9be3c0d325491221e48d1419e",
+  "date": "2025-11-27",
+  "title": "Hotfix linkified placeholders (#5663)",
+  "files": [
+   "src/pretix/base/email.py",
+   "src/pretix/helpers/format.py"
+  ],
+  "id": "pretix-3"
+ },
+ {
+  "app": "pretix",
+  "repo": "pretix/pretix",
+  "base": "943193e8e0bbc6c44ef69b3cc11fcac9fc441f24",
+  "head": "7afe2e66d78fbc227d3c9683339d09df9a3eeb92",
+  "date": "2025-02-12",
+  "title": "API: Validate input locales (Z#23182219) (#4833)",
+  "files": [
+   "src/pretix/api/serializers/order.py",
+   "src/pretix/api/serializers/organizer.py",
+   "src/pretix/api/serializers/waitinglist.py",
+   "src/pretix/base/shredder.py"
+  ],
+  "id": "pretix-4"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "64140c479207ef8762b5684c4484d1a719bd5672",
+  "head": "e9c790cce59e1938bc78dd45af1af776e618bf66",
+  "date": "2026-12-07",
+  "title": "Check permissions on descendant pages when recursively copying for translation",
+  "files": [
+   "wagtail/actions/copy_for_translation.py",
+   "wagtail/contrib/simple_translation/forms.py",
+   "wagtail/contrib/simple_translation/views.py"
+  ],
+  "id": "wagtail-0"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "aeb11166c3fa10a636e34c8c242a2a15d5d6072a",
+  "head": "89ad0176b43ea80583bc45852c5710d5a6031539",
+  "date": "2026-10-09",
+  "title": "Prevent duplicate meta schemas for models used in foreign keys",
+  "files": [
+   "wagtail/api/v3/schemas/generators/read.py"
+  ],
+  "id": "wagtail-1"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "1ea9f336f631c2206f4547c001c2f00075744e2e",
+  "head": "38bf8179efdf16c3637d57a671db92e96f19bfff",
+  "date": "2026-08-12",
+  "title": "v3 API: rich_text_format output option for rich text fields",
+  "files": [
+   "wagtail/api/v3/apps.py",
+   "wagtail/api/v3/errors.py",
+   "wagtail/api/v3/routers/pages.py",
+   "wagtail/api/v3/schemas/generators/read.py"
+  ],
+  "id": "wagtail-2"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "ba4417bc99f621944bd8b27a1a4705c33d18fb0c",
+  "head": "4eeba657010e96c29bfd1e8c8e05666232fd6968",
+  "date": "2026-08-10",
+  "title": "Raise 422 when relative page filters don't exist",
+  "files": [
+   "wagtail/api/v3/routers/pages.py"
+  ],
+  "id": "wagtail-3"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "f31ee9d380f08f740d4d13f1017a7f9821c7327c",
+  "head": "200806ed3f7f25421c675468137a5926730ea471",
+  "date": "2026-08-10",
+  "title": "Add actions endpoints for snippets",
+  "files": [
+   "wagtail/actions/__init__.py",
+   "wagtail/snippets/api/router.py"
+  ],
+  "id": "wagtail-4"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "02a4f05721e28d036e82afa4d834095a98031b17",
+  "head": "154ad9035fba8889b3b39d409e9b638ba36644b4",
+  "date": "2026-08-04",
+  "title": "Implement /find/ endpoint in API v3 pages router",
+  "files": [
+   "wagtail/api/v3/routers/pages.py"
+  ],
+  "id": "wagtail-5"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "75f6b842789a2e60f26124a98e4afd098d7cec2a",
+  "head": "f232438aa26d095db09417b13673a61088de2874",
+  "date": "2026-08-04",
+  "title": "Add locale filter to pages list API v3 router",
+  "files": [
+   "wagtail/api/v3/routers/pages.py"
+  ],
+  "id": "wagtail-6"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "3bbf1bb2b0609fd96b5efe9b4f3eb22bed3fd150",
+  "head": "caeefc98248ef85f36fabe75069d6f870f7228a5",
+  "date": "2026-07-24",
+  "title": "Initial support for patch update page in APIv3",
+  "files": [
+   "wagtail/api/conf.py",
+   "wagtail/api/v3/form_data.py",
+   "wagtail/api/v3/registry.py",
+   "wagtail/api/v3/routers/pages.py",
+   "wagtail/api/v3/schemas/__init__.py",
+   "wagtail/api/v3/schemas/generators/__init__.py",
+   "wagtail/api/v3/schemas/generators/create.py",
+   "wagtail/api/v3/schemas/pages.py"
+  ],
+  "id": "wagtail-7"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "5a55e6310aa1a9f3a68572f871dc5a1c2bcb2ace",
+  "head": "b4322ef99a3a85a792ddf8039e20240032eb7177",
+  "date": "2026-07-24",
+  "title": "Make create schema generator generic",
+  "files": [
+   "wagtail/api/v3/registry.py",
+   "wagtail/api/v3/schemas/__init__.py",
+   "wagtail/api/v3/schemas/generators/__init__.py",
+   "wagtail/api/v3/schemas/generators/create.py",
+   "wagtail/api/v3/schemas/pages.py"
+  ],
+  "id": "wagtail-8"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "a7054d6c024da7175563a12fa91ce5bbcf0a1410",
+  "head": "d63aa1dab2d592a1e9ca65d0f13ea5cbdcc01af2",
+  "date": "2026-05-05",
+  "title": "Fix permission handling on page copy",
+  "files": [
+   "wagtail/actions/copy_page.py",
+   "wagtail/admin/forms/pages.py",
+   "wagtail/admin/views/pages/copy.py",
+   "wagtail/models/pages.py"
+  ],
+  "id": "wagtail-9"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "ae299f3b105e3463ee28445fc11e77b8a1283d15",
+  "head": "c124f7a795e315f5837bb78e22603867d50b89b9",
+  "date": "2026-03-30",
+  "title": "Convert FormState.object_key to generic FK and parent_object_id",
+  "files": [
+   "wagtail/admin/models.py",
+   "wagtail/admin/views/generic/preview.py",
+   "wagtail/admin/views/pages/preview.py",
+   "wagtail/models/revisions.py"
+  ],
+  "id": "wagtail-10"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "c118839bbd68beb380d17720f07486d060e81f89",
+  "head": "af053cdf0dabb1779d790ed2742ea0d287fa6858",
+  "date": "2025-10-03",
+  "title": "Fall back to WAGTAILADMIN_BASE_URL when building URLs in the userbar if request not in context",
+  "files": [
+   "wagtail/admin/templatetags/wagtailadmin_tags.py"
+  ],
+  "id": "wagtail-11"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "79d379cbeb9f5e598ca9a7da925a418f33cce21a",
+  "head": "d69e679878fd3b9ee70fd06a6c7f8fc3712d2578",
+  "date": "2025-07-23",
+  "title": "Standardise on an opts dict as the one parameter to panel class constructors",
+  "files": [
+   "wagtail/admin/panels/base.py",
+   "wagtail/admin/panels/field_panel.py",
+   "wagtail/admin/panels/group.py",
+   "wagtail/admin/panels/inline_panel.py",
+   "wagtail/admin/panels/multiple_chooser_panel.py"
+  ],
+  "id": "wagtail-12"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "aa7b1d58ef31e1454075351e02d8d714ead0a1be",
+  "head": "bcf9f55b96d70bf49aaf64f011990b194e0c96e6",
+  "date": "2025-02-19",
+  "title": "Fix 'exact' lookup with an implicit subquery on Elasticsearch",
+  "files": [
+   "wagtail/search/backends/elasticsearch7.py"
+  ],
+  "id": "wagtail-13"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "5a0ecb9b3085f6d302c6a4887005174921103fb3",
+  "head": "0da3c731a52434d9d8ca768403264ef99586952a",
+  "date": "2025-01-17",
+  "title": "Move updating search index to task",
+  "files": [
+   "wagtail/search/signal_handlers.py",
+   "wagtail/search/tasks.py"
+  ],
+  "id": "wagtail-14"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "79d129f8c253e3191b43209b6bfe0fb042cfcc12",
+  "head": "78cd283b9e1c89ec6888be7c20d5ea8984ed7f0a",
+  "date": "2025-01-17",
+  "title": "Move updating reference index to task",
+  "files": [
+   "wagtail/signal_handlers.py",
+   "wagtail/tasks.py"
+  ],
+  "id": "wagtail-15"
+ },
+ {
+  "app": "wagtail",
+  "repo": "wagtail/wagtail",
+  "base": "216b80111b59583f5b1afd82934bc7e7686783f4",
+  "head": "d8d75bddf0d64781799e2c50890049b3efcf57ad",
+  "date": "2025-01-07",
+  "title": "Fix crash when loading the dashboard with only the \"unlock\" page permission",
+  "files": [
+   "wagtail/permission_policies/pages.py"
+  ],
+  "id": "wagtail-16"
  }
 ]

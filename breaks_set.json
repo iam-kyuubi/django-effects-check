@@ -1,0 +1,260 @@
+[
+ {
+  "round": "breaks",
+  "name": "django-helpdesk-5",
+  "id": "django-helpdesk-5",
+  "kind": "breaks",
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "23b13942c5088ea91b4e70582ea7784024608802",
+  "head": "c42ef77d14a1fa84232e8027768533c3f763b03f",
+  "title": "Improve knowledge base urls syntax",
+  "claim": "Improve knowledge base urls syntax",
+  "files": [
+   "src/helpdesk/urls.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "healthchecks-8",
+  "id": "healthchecks-8",
+  "kind": "breaks",
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "013118d0da5e2724654ce08f54efbd0c454b3811",
+  "head": "f07e1847bad1315c68a5871ba4862dd8e1ff382d",
+  "title": "Update the email integration to attach email pings as .eml attachments",
+  "claim": "Update the email integration to attach email pings as .eml attachments",
+  "files": [
+   "hc/integrations/email/transport.py",
+   "hc/lib/emails.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "lnbits-9",
+  "id": "lnbits-9",
+  "kind": "breaks",
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "b98515df14f14d8d615442fcaed305cd34ecb7e8",
+  "head": "564edfc4470b500ef101b84ea1e9e1c078f5dd41",
+  "title": "fix: do not hit sso provider on user missmatch (#3995)",
+  "claim": "fix: do not hit sso provider on user missmatch (#3995)",
+  "files": [
+   "lnbits/core/views/auth_api.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "mealie-11",
+  "id": "mealie-11",
+  "kind": "breaks",
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "ff42964537ca0b68b2ddac2a28d5d93c6d3c6b84",
+  "head": "60d929486185b988a9128b11c19b122035af7106",
+  "title": "feat: Add recipe as ingredient (#4800)",
+  "claim": "feat: Add recipe as ingredient (#4800)\n\nCo-authored-by: Michael Genson <71845777+michael-genson@users.noreply.github.com>",
+  "files": [
+   "mealie/core/exceptions.py",
+   "mealie/db/models/recipe/ingredient.py",
+   "mealie/db/models/recipe/recipe.py",
+   "mealie/routes/recipe/recipe_crud_routes.py",
+   "mealie/schema/recipe/recipe_ingredient.py",
+   "mealie/services/household_services/shopping_lists.py",
+   "mealie/services/recipe/recipe_service.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "mealie-13",
+  "id": "mealie-13",
+  "kind": "breaks",
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "9e47ade475da66c873d7141fdd09a858b6e94439",
+  "head": "72668e288103363d1503e973d71da0c3afad6c4b",
+  "title": "feat: Update seeding to use new foods list format - round 2 (#5189)",
+  "claim": "feat: Update seeding to use new foods list format - round 2 (#5189)",
+  "files": [
+   "mealie/repos/seed/seeders.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "mealie-14",
+  "id": "mealie-14",
+  "kind": "breaks",
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "ba26378abcf09f64fef5cb75c748b882238228f9",
+  "head": "fb08a11ffeff3b9f157777dd60f9354c44d7d365",
+  "title": "feat: Add new labels and foods for en-US language",
+  "claim": "feat: Add new labels and foods for en-US language\n\nUpdate all locale seeding files and seeding logic to parse the new format Only add new labels, units, and foods during seeding (checking against existing names)",
+  "files": [
+   "mealie/repos/seed/seeders.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "mealie-9",
+  "id": "mealie-9",
+  "kind": "breaks",
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "04dd514e6a4ef063528fb781fb6f7f665b2003f3",
+  "head": "c4fdab4e05089e92779153cffc33951e58de6e0b",
+  "title": "feat: Recipe import progress (#7252)",
+  "claim": "feat: Recipe import progress (#7252)",
+  "files": [
+   "mealie/routes/_base/routers.py",
+   "mealie/routes/recipe/recipe_crud_routes.py",
+   "mealie/schema/response/__init__.py",
+   "mealie/schema/response/responses.py",
+   "mealie/services/scraper/recipe_scraper.py",
+   "mealie/services/scraper/scraper.py",
+   "mealie/services/scraper/scraper_strategies.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "paperless-ngx-16",
+  "id": "paperless-ngx-16",
+  "kind": "breaks",
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "5b45b89d357cec26cd650091bc8f2b7f2b36da74",
+  "head": "afaf39e43aebf5fa810fe3c620dfb116085f6e11",
+  "title": "Fix/GHSA-x395-6h48-wr8v",
+  "claim": "Fix/GHSA-x395-6h48-wr8v",
+  "files": [
+   "src/documents/serialisers.py",
+   "src/documents/templating/filepath.py",
+   "src/documents/views.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "paperless-ngx-17",
+  "id": "paperless-ngx-17",
+  "kind": "breaks",
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "b9b90ec9f7a12a140de8489860cb623f27ffad96",
+  "head": "6192915be7cc013a64edcf384c20f6a90d62f965",
+  "title": "Fixhancement: improve ASN handling with PDF operations (#11689)",
+  "claim": "Fixhancement: improve ASN handling with PDF operations (#11689)",
+  "files": [
+   "src/documents/barcodes.py",
+   "src/documents/bulk_edit.py",
+   "src/documents/consumer.py",
+   "src/documents/data_models.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "paperless-ngx-21",
+  "id": "paperless-ngx-21",
+  "kind": "breaks",
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "39c429bb87f2897a5c13c9f2826784f17201a24f",
+  "head": "340754d86538381d0bb9926a402d4721486dede0",
+  "title": "Enhancement: use friendly file names when emailing documents (#11055)",
+  "claim": "Enhancement: use friendly file names when emailing documents (#11055)",
+  "files": [
+   "src/documents/mail.py",
+   "src/documents/signals/handlers.py",
+   "src/documents/views.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "paperless-ngx-24",
+  "id": "paperless-ngx-24",
+  "kind": "breaks",
+  "app": "paperless-ngx",
+  "repo": "paperless-ngx/paperless-ngx",
+  "base": "42bdbc1b2d76c3e41dcdb624813f8a1c68bbfd55",
+  "head": "b1c406680f345f4aeec0989424dbcc839c75e438",
+  "title": "Merge commit from fork",
+  "claim": "Merge commit from fork\n\n* Security: prevent XSS with storage path template rendering\n\n* Security: prevent XSS svg uploads\n\n* Security: force attachment disposition for logo\n\n* Add suggestions from code review\n\n* Improve SVG validation with allowlist for tags and attributes",
+  "files": [
+   "src/documents/views.py",
+   "src/paperless/serialisers.py",
+   "src/paperless/urls.py",
+   "src/paperless/validators.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "pretix-1",
+  "id": "pretix-1",
+  "kind": "breaks",
+  "app": "pretix",
+  "repo": "pretix/pretix",
+  "base": "1ee1c604cfb7301ff7face6fb24981adbe300fac",
+  "head": "005b3864b15e5284580f020caeb09fee21ef4e38",
+  "title": "Update redis requirement from ==7.4.* to ==8.0.* (#6226)",
+  "claim": "Update redis requirement from ==7.4.* to ==8.0.* (#6226)\n\n* Update redis requirement from ==7.4.* to ==8.0.*\n\nUpdates the requirements on [redis](https://github.com/redis/redis-py) to permit the latest version.\n- [Release notes](https://github.com/redis/redis-py/releases)\n- [Changelog](https://github.com/redis/redis-py/blob/master/CHANGES)\n- [Commits](https://github.com/redis/redis-py/compare/v7.4.0...v8.0.0)\n\n---\nupdated-dependencies:\n- dependency-name: redis\n  dependency-version: 8.0.0\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* Remove setex calls\n\n* Update src/pretix/presale/views/user.py\n\nCo-authored-by: luelista <weller@rami.io>\n\n* Fix tests\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Raphael Michel <michel@pretix.eu>\nCo-authored-by: Raphael Michel <michel@rami.io>\nCo-authored-by: luelista <weller@rami.io>",
+  "files": [
+   "src/pretix/base/services/quotas.py",
+   "src/pretix/control/views/auth.py",
+   "src/pretix/presale/views/user.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "recipes-0",
+  "id": "recipes-0",
+  "kind": "breaks",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "a6a591c4e3643270f112278f186a80079794b06b",
+  "head": "a4f91e5abc99cb93979d4188a55b388d1ce59d62",
+  "title": "change import log permission and fix shopping sub endpoint ingredient filter",
+  "claim": "change import log permission and fix shopping sub endpoint ingredient filter",
+  "files": [
+   "cookbook/views/api.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "recipes-7",
+  "id": "recipes-7",
+  "kind": "breaks",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "04bab7072c15b7e8525a1063d1b8e51120f01961",
+  "head": "ad4b1393dd7c8072ac5dbbf0ceab344292930698",
+  "title": "various improvements",
+  "claim": "various improvements",
+  "files": [
+   "cookbook/helper/scope_middleware.py",
+   "cookbook/serializer.py",
+   "cookbook/views/api.py"
+  ]
+ },
+ {
+  "round": "breaks",
+  "name": "recipes-8",
+  "id": "recipes-8",
+  "kind": "breaks",
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "cd707d20a1b3bcab6c4890af6b4382799fbd83c0",
+  "head": "63069dd71630b45d868450c37bffa174a9beed29",
+  "title": "added support for external recipes to new frontend",
+  "claim": "added support for external recipes to new frontend",
+  "files": [
+   "cookbook/models.py",
+   "cookbook/provider/dropbox.py",
+   "cookbook/provider/local.py",
+   "cookbook/provider/nextcloud.py",
+   "cookbook/serializer.py",
+   "cookbook/urls.py",
+   "cookbook/views/api.py"
+  ]
+ }
+]

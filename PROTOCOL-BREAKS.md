@@ -33,3 +33,6 @@ If fewer than 10 breaks are proven, the result is reported as a small sample, no
 **Amendment 1** (before any change was read). The first proof run proved 7 of 80. Many runs were empty because the fix needed packages the
 change did not have, or because older versions keep their settings elsewhere. The runner was repaired and the empty ones run again. Four more Django
 projects with large test suites were added to get past ten: pretix, paperless-ngx, django-allauth, wagtail. The rules did not change.
+
+**Set, frozen before any probe ran.** 15 proven pairs (the four paperless ones are its newest four). Still unproven when frozen: everything else,
+many because an old version would not install or import. `mealie-13` and `mealie-14` are the same diff applied twice, each with its own later fix; both are kept.

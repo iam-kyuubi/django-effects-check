@@ -239,7 +239,7 @@ def one(repo, app, c, src, outdir):
             run.sh("uv", "pip", "install", "-q", "--python", sys.executable, "-r", REINSTALL[app], cwd=new)
         lo, ln, res["templates"] = changed_lines(repo, c, old, new)
         t = time.time()
-        target = d + "/test_zz_probe.py"
+        target = os.path.relpath(d, run.APPS[app]["cwd"]) + "/test_zz_probe.py"  # some apps run pytest from src/
         runs = {}
         for n in "12":
             with ThreadPoolExecutor(1) as ex:  # one at a time: both versions may write the same file under /tmp

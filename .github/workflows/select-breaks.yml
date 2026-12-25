@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: {app: [healthchecks, linkding, babybuddy, bugsink, wger, recipes, django-helpdesk, mealie, lnbits]}
+      matrix: {app: [pretix, paperless-ngx, django-allauth, wagtail]}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}

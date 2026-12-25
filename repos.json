@@ -7,5 +7,9 @@
  "recipes": "TandoorRecipes/recipes",
  "django-helpdesk": "django-helpdesk/django-helpdesk",
  "mealie": "mealie-recipes/mealie",
- "lnbits": "lnbits/lnbits"
+ "lnbits": "lnbits/lnbits",
+ "pretix": "pretix/pretix",
+ "paperless-ngx": "paperless-ngx/paperless-ngx",
+ "django-allauth": "pennersr/django-allauth",
+ "wagtail": "wagtail/wagtail"
 }

@@ -29,3 +29,7 @@ with one sentence saying what differs. Labels are committed before F is opened.
 - Findings not caused by the change: on at most 2 changes in 24 (same share for fewer).
 
 If fewer than 10 breaks are proven, the result is reported as a small sample, not as a pass.
+
+**Amendment 1** (before any change was read). The first proof run proved 7 of 80. Many runs were empty because the fix needed packages the
+change did not have, or because older versions keep their settings elsewhere. The runner was repaired and the empty ones run again. Four more Django
+projects with large test suites were added to get past ten: pretix, paperless-ngx, django-allauth, wagtail. The rules did not change.

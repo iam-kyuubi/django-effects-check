@@ -66,7 +66,7 @@ def run_probe(app, wt, od, tag, lines, target):
     if a["kind"] != "django":
         env["PROBE_TICK"] = "1"
     if a["settings"]:
-        env["DJANGO_SETTINGS_MODULE"] = a["settings"]
+        env["DJANGO_SETTINGS_MODULE"] = run.settings(app, wt)
     if app == "lnbits":
         shutil.rmtree(wt / "tests/data", ignore_errors=True)
     cmd = [sys.executable, "-m", "pytest", "-q", "-p", "gate_plugin", "-p", "probe_plugin", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "--no-header",

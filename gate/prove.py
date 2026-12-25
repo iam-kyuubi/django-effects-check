@@ -22,11 +22,12 @@ for tag, rev in (("before", c["base"]), ("change", c["head"]), ("fix", s["fix"])
         run.sh("bash", "-c", a["prep"], cwd=wt)
     env = {**os.environ, **a["env"], "PYTHONPATH": os.pathsep.join([str(run.HERE), str(wt), str(wt / "src")]), "TZ": "UTC"}
     if a["settings"]:
-        env["DJANGO_SETTINGS_MODULE"] = a["settings"]
+        env["DJANGO_SETTINGS_MODULE"] = run.settings(c["app"], wt)
     x = Path("/tmp/prove") / (tag + ".xml")
     try:
-        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "-o", "addopts=", "-o", "python_files=*.py",
-                            "--junitxml", str(x), *s["tests"]], cwd=wt / a["cwd"], env=env, capture_output=True, text=True, errors="replace", timeout=500)
+        py = "/tmp/env-fix/bin/python" if tag == "fix" and Path("/tmp/env-fix").exists() else sys.executable
+        r = subprocess.run([py, "-m", "pytest", "-q", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "-o", "addopts=", "-o", "python_files=*.py",
+                            "--junitxml", str(x), *[str(wt / t) for t in s["tests"]]], cwd=wt / a["cwd"], env=env, capture_output=True, text=True, errors="replace", timeout=500)
         open("/tmp/prove/log", "a").write(r.stdout[-3000:])
         if not x.exists() or r.returncode not in (0, 1):
             print(tag, "exit", r.returncode, why(r.stdout + r.stderr))

@@ -13,12 +13,22 @@ APPS = {
     "linkding": dict(kind="django", settings="bookmarks.settings.dev", cwd=".", args=["bookmarks/tests"], pyfiles="test_*.py", env={}, prep="mkdir -p data/assets"),
     "babybuddy": dict(kind="django", settings="babybuddy.settings.test", cwd=".", args=["api", "babybuddy", "core", "dashboard", "reports"], pyfiles="tests*.py test_*.py", env={}, prep="mkdir -p data"),
     "bugsink": dict(kind="django", settings="bugsink.settings.development", cwd=".", args=["."], pyfiles="test*.py", env=dict(SAMPLES_DIR="/tmp/event-samples")),
-    "wger": dict(kind="django", settings="settings.ci", cwd=".", args=["wger"], pyfiles="test*.py", env=dict(DJANGO_MEDIA_ROOT="/tmp/wger-test"), prep="mkdir -p /tmp/wger-test"),
+    "wger": dict(kind="django", settings="settings.ci old_settings", cwd=".", args=["wger"], pyfiles="test*.py", env=dict(DJANGO_MEDIA_ROOT="/tmp/wger-test"), prep="mkdir -p /tmp/wger-test"),
     "recipes": dict(kind="django", settings="recipes.test_settings", cwd=".", args=["cookbook/tests"], pyfiles="tests.py test_*.py *_tests.py", env=dict(SECRET_KEY="dummy-key")),
-    "django-helpdesk": dict(kind="django", settings="tests.test_settings", cwd=".", args=["tests", "--ignore=tests/e2e"], pyfiles="test*.py", env={}),
+    "django-helpdesk": dict(kind="django", settings="tests.test_settings old_settings", cwd=".", args=["tests", "--ignore=tests/e2e"], pyfiles="test*.py", env={}),
     "mealie": dict(kind="sqlalchemy", settings="", cwd=".", args=["tests"], pyfiles="test_*.py", env=dict(PRODUCTION="false")),
+    "pretix": dict(kind="django", settings="pretix.testutils.settings", cwd="src", args=[], pyfiles="test_*.py", env={}),
+    "paperless-ngx": dict(kind="django", settings="paperless.settings", cwd="src", args=[], pyfiles="test_*.py", env=dict(PAPERLESS_DISABLE_DBHANDLER="true", PAPERLESS_CACHE_BACKEND="django.core.cache.backends.locmem.LocMemCache", PAPERLESS_CHANNELS_BACKEND="channels.layers.InMemoryChannelLayer", PAPERLESS_SECRET_KEY="dummy-key"), prep="mkdir -p data media consume static src/static"),
+    "django-allauth": dict(kind="django", settings="tests.regular.settings tests.settings", cwd=".", args=[], pyfiles="test_*.py", env={}),
+    "wagtail": dict(kind="django", settings="wagtail.test.settings", cwd=".", args=[], pyfiles="test*.py", env=dict(DATABASE_ENGINE="django.db.backends.sqlite3")),
     "lnbits": dict(kind="sqlalchemy", settings="", cwd=".", args=["tests/api", "tests/unit"], pyfiles="test_*.py", env=dict(LNBITS_DATA_FOLDER="./tests/data", LNBITS_BACKEND_WALLET_CLASS="FakeWallet", PYTHONUNBUFFERED="1", DEBUG="true")),
 }
+
+
+def settings(app, wt):
+    """The first settings module this version has. Old versions kept them elsewhere; gate/old_settings.py covers those."""
+    names = APPS[app]["settings"].split()
+    return next((n for n in names if any((Path(wt) / r / (n.replace(".", "/") + e)).exists() for r in ("", "src") for e in (".py", "/__init__.py"))), names[-1] if names else "")
 
 
 def sh(*a, cwd=None, check=True, **k):
@@ -71,7 +81,7 @@ def run_tests(app, wt, out, tg, select=None, vary=False, tmo=TMO):
     if select:
         env["GATE_SELECT"] = str(select)
     if a["settings"]:
-        env["DJANGO_SETTINGS_MODULE"] = a["settings"]
+        env["DJANGO_SETTINGS_MODULE"] = settings(app, wt)
     if app == "lnbits":
         shutil.rmtree(Path(wt) / "tests/data", ignore_errors=True)
     cmd = [sys.executable, "-m", "pytest", "-q", "-x" if False else "-q", "-p", "gate_plugin", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist",

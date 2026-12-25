@@ -9,8 +9,7 @@ ns = {}
 src = open("select_changes.py", encoding="utf8").read()
 exec(src[:src.index("out=[]")].replace("SRC=sys.argv[1]", "SRC=''"), ns)
 SKIP, shape = ns["SKIP"], ns["shape"]
-FULL = {"healthchecks": "healthchecks/healthchecks", "linkding": "sissbruecker/linkding", "babybuddy": "babybuddy/babybuddy", "bugsink": "bugsink/bugsink", "wger": "wger-project/wger",
-        "recipes": "TandoorRecipes/recipes", "django-helpdesk": "django-helpdesk/django-helpdesk", "mealie": "mealie-recipes/mealie", "lnbits": "lnbits/lnbits"}
+FULL = json.load(open("repos.json"))
 FIX = re.compile(r"\b(fix(es|ed)?|regression|revert)\b", re.I)
 TEST = re.compile(r"(^|/)(tests?)(/|$).*\.py$|(^|/)test_[^/]*\.py$|_tests?\.py$|(^|/)tests\.py$")
 E2E = re.compile(r"e2e")

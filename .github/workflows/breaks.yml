@@ -23,7 +23,8 @@ jobs:
         run: |
           app=$(echo $CID | sed 's/-[0-9]*$//')
           export CAND_HEAD=$(python3 -c "import json;print(next(c['head'] for c in json.load(open('breaks_candidates.json')) if c['id']=='$CID'))")
-          bash gate/setup.sh $app > /tmp/setup.log 2>&1 || { mkdir -p out; tail -c 3000 /tmp/setup.log > out/setup-$CID.txt; echo "SETUP FAILED"; tail -c 1500 /tmp/setup.log; exit 1; }
+          if [ $MODE = prove ]; then export CAND_FIX=$(python3 -c "import json;print(json.load(open('breaks_sealed.json'))['$CID']['fix'])"); fi
+          bash gate/setup.sh $app > /tmp/setup.log 2>&1 || { mkdir -p out; echo "SETUP FAILED"; grep -v "checkout\|CAND_FIX" /tmp/setup.log | tail -c 1500; exit 1; }
           export GATE_REPO=/tmp/src/$app PATH=/tmp/env/bin:$PATH
           if [ $MODE = prove ]; then python gate/prove.py $CID; else PROBE_SET=breaks_set.json python gate/probe.py $app breaks-$CID; fi
       - uses: actions/upload-artifact@v4

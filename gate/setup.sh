@@ -9,7 +9,7 @@ I(){ uv pip install -q "$@"; }
 apt(){ sudo apt-get update -qq; sudo apt-get install -y -qq "$@" >/dev/null; }
 # one old version at a time (breaks.yml): projects changed how they install over the two years
 deps(){ # deps <env folder>, run inside the checkout
- case $app in recipes|mealie|lnbits|paperless-ngx|django-allauth) py=3.12;; *) py=3.13;; esac
+ case $app in recipes|mealie|lnbits|paperless-ngx|django-allauth|django-helpdesk) py=3.12;; *) py=3.13;; esac
  r=$(grep -oP 'requires-python *= *"[>=~ ]*\K3\.[0-9]+' pyproject.toml 2>/dev/null | head -1 || true)
  if [ -n "$r" ] && [ ${r#3.} -gt ${py#3.} ]; then py=$r; fi
  uv venv -q --python $py $1; export VIRTUAL_ENV=$1

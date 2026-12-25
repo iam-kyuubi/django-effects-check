@@ -6,6 +6,7 @@ from django.contrib import auth
 from django_scopes import scopes_disabled
 
 from cookbook.models import Space, UserSpace
+from cookbook.views import api  # noqa: F401  import order of a running server
 from probe_kit import call
 
 

@@ -39,3 +39,6 @@ many because an old version would not install or import. `mealie-13` and `mealie
 
 **After the first probe run.** Reach was computed wrong for apps that run from `src/` (pretix, paperless): every line looked unreached. Fixed; it
 does not affect which differences are found. Broken probes repaired (healthchecks-8, recipes-7, mealie-9, mealie-11) and unreached lines probed.
+
+**Third and last run.** Probes only. healthchecks-8 recorded nothing (it called the code outside a request, and the engine's mail record has
+no attachments), mealie-9 and recipes-8 used a fixture those projects do not ship, recipes-7 imported in an order a server does not.

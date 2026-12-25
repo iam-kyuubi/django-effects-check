@@ -1,12 +1,38 @@
 # dir: cookbook/tests/api
 import json
 
+import pytest
 from django.contrib import auth
 from django_scopes import scopes_disabled
 
 from cookbook.models import ConnectorConfig, RecipeImport, Storage, Sync, SyncLog
 
 J = "application/json"
+
+
+@pytest.fixture
+def mocker():
+    """These projects ship no pytest-mock."""
+    from unittest import mock
+    started = []
+
+    def start(p):
+        started.append(p)
+        return p.start()
+
+    class Patch:
+        def __call__(self, *a, **k):
+            return start(mock.patch(*a, **k))
+
+        def object(self, *a, **k):
+            return start(mock.patch.object(*a, **k))
+
+    class Mocker:
+        patch = Patch()
+
+    yield Mocker()
+    for p in reversed(started):
+        p.stop()
 
 
 def _setup(c, space, tmp):

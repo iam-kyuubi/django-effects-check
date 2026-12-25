@@ -100,6 +100,9 @@ class Probe(DirectoriesMixin, TestCase):
 
     def test_consume(self):
         from documents.tasks import consume_file
+        patcher = mock.patch("documents.tasks.ProgressManager")
+        patcher.start()
+        self.addCleanup(patcher.stop)
         for n, asn in enumerate((11, 50, None)):
             p = self.dirs.scratch_dir / ("c%d.pdf" % n)
             shutil.copy(SAMPLE if n == 0 else SAMPLE.parent / ("000000%d.pdf" % (n + 2)), p)

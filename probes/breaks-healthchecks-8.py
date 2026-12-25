@@ -1,12 +1,15 @@
 # dir: hc/integrations/email/tests
 import json
+import time
 from datetime import timedelta as td
 from email.message import EmailMessage
 
+from django.core import mail
 from django.test import override_settings
 from django.utils.timezone import now
 from hc.api.models import Channel, Check, Flip, Ping
 from hc.test import BaseTestCase
+from probe_kit import call
 
 
 def _plain(subject="Backup failed", body="Disk full\n", charset=None, extra=""):
@@ -24,7 +27,12 @@ class Probe(BaseTestCase):
         ch = Channel.objects.create(project=self.project, kind="email", value=json.dumps({"value": "a@example.org", "up": True, "down": True}), email_verified=True)
         ch.checks.add(check)
         flip = Flip.objects.create(owner=check, created=now(), old_status="up", new_status=status)
-        ch.notify(flip)
+        call("notify", ch.notify, flip)
+
+        def sent():
+            time.sleep(1)  # mail leaves on a thread
+            return [{"to": m.to, "subject": m.subject, "files": [(a[0], a[2], str(a[1])[:600]) for a in m.attachments], "size_ok": bool(m.message().as_bytes())} for m in mail.outbox]
+        call("sent", sent)
 
     def test_plain(self):
         self._alert(_plain())

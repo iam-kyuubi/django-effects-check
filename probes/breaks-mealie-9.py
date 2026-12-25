@@ -3,11 +3,38 @@ import json
 from unittest.mock import AsyncMock
 from uuid import uuid4
 
+import pytest
+
 from mealie.core import exceptions
 from mealie.lang.providers import get_locale_provider
 from mealie.services.recipe.recipe_data_service import RecipeDataService
 from mealie.services.scraper import recipe_scraper, scraper_strategies
 from probe_kit import acall
+
+
+@pytest.fixture
+def mocker():
+    """These projects ship no pytest-mock."""
+    from unittest import mock
+    started = []
+
+    def start(p):
+        started.append(p)
+        return p.start()
+
+    class Patch:
+        def __call__(self, *a, **k):
+            return start(mock.patch(*a, **k))
+
+        def object(self, *a, **k):
+            return start(mock.patch.object(*a, **k))
+
+    class Mocker:
+        patch = Patch()
+
+    yield Mocker()
+    for p in reversed(started):
+        p.stop()
 
 
 def _ld(name, image=None):

@@ -1,0 +1,1131 @@
+[
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "8b75a3a5a5e34921700827af201b6646002819a9",
+  "head": "6a70c94e59d829c5af5af8a00a340b67d1c0a06e",
+  "date": "2026-09-24",
+  "title": "fix: say what the signature does and does not stop",
+  "files": [
+   "webhooks/delivery.py",
+   "webhooks/models.py",
+   "webhooks/signals.py"
+  ],
+  "id": "babybuddy-0"
+ },
+ {
+  "app": "babybuddy",
+  "repo": "babybuddy/babybuddy",
+  "base": "4839c2a69b48d98c99be78116b16fcd4221f5ebb",
+  "head": "2400ccf978ec397b172774b2140b235f627723ac",
+  "date": "2026-09-21",
+  "title": "feat: plot growth percentiles by corrected age for preterm children",
+  "files": [
+   "api/serializers.py",
+   "core/forms.py",
+   "core/models.py",
+   "reports/graphs/height_change.py",
+   "reports/graphs/weight_change.py",
+   "reports/views.py"
+  ],
+  "id": "babybuddy-1"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "a9c56ef200a5b98fec0dcc1c7350c2234553eb81",
+  "head": "e41d22b20c35673be629d18d20f817674563b5bb",
+  "date": "2026-12-01",
+  "title": "defer_commit_hooks: clarify what \"requested\" means",
+  "files": [
+   "bugsink/transaction.py"
+  ],
+  "id": "bugsink-0"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "0858a83166246fba3554fdf7cdbd8f9729655969",
+  "head": "858d70032b80e03b7968f3bf2cca5a256eeddf70",
+  "date": "2026-11-17",
+  "title": "Return a relative url from the chunk-upload settings",
+  "files": [
+   "files/views.py"
+  ],
+  "id": "bugsink-1"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "af77881f2b0266a2a12909ab1f68c6cb89301bc4",
+  "head": "83e5981b48f4fd59aef4278911fd6b67e4b76f60",
+  "date": "2026-09-08",
+  "title": "Capability-based API tokens: modeling",
+  "files": [
+   "bsmain/admin.py",
+   "bsmain/management/commands/create_auth_token.py",
+   "bsmain/models.py",
+   "bsmain/views.py",
+   "bugsink/api_capabilities.py",
+   "bugsink/authentication.py",
+   "files/views.py"
+  ],
+  "id": "bugsink-2"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "8bb6970d6e6fd9b91cdfb12007af6f3cccdee05c",
+  "head": "8ef85716688109c5df3813e123bac6c80cefc4aa",
+  "date": "2026-07-17",
+  "title": "Support invite links without email delivery",
+  "files": [
+   "bugsink/utils.py",
+   "projects/views.py",
+   "teams/views.py"
+  ],
+  "id": "bugsink-3"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "7d0faef93f895a7499762cf66ee8a0a7d9b04162",
+  "head": "2321b37c6100041ca55af8c25df8eeaddccd0a32",
+  "date": "2026-05-21",
+  "title": "Scope minidump debug files to projects",
+  "files": [
+   "files/minidump.py",
+   "files/views.py",
+   "ingest/views.py",
+   "sentry/minidump.py"
+  ],
+  "id": "bugsink-4"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "9d4c322b629a85f08cab5096b69f5833ca59bfb0",
+  "head": "a761c6d912ee39de137083d0b3b54abbc86bd826",
+  "date": "2026-05-21",
+  "title": "Scope sourcemap metadata to projects",
+  "files": [
+   "events/markdown_stacktrace.py",
+   "events/utils.py",
+   "files/admin.py",
+   "files/management/commands/delete_legacy_sourcemaps.py",
+   "files/models.py",
+   "files/tasks.py",
+   "files/views.py",
+   "issues/views.py"
+  ],
+  "id": "bugsink-5"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "e350aa8a4e5a6b42253a78d9ea88732e083cdab5",
+  "head": "49360ae6c8bb540666397e0bcf178c02ea344219",
+  "date": "2026-02-06",
+  "title": "Ability to update the authtoken description",
+  "files": [
+   "bsmain/admin.py",
+   "bsmain/views.py"
+  ],
+  "id": "bugsink-6"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "774866ce388e0c0ea2ee8eeff184a05c0ca04900",
+  "head": "ee52ef50eb24f663239525d15db8d1dabe5a3046",
+  "date": "2026-01-12",
+  "title": "Fix broken 'lookup by issue-id and digest_order' in URL bar",
+  "files": [
+   "issues/views.py"
+  ],
+  "id": "bugsink-7"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "66b9b63c1eb00ff381332479e445c5c1ba3d8bb8",
+  "head": "4564131ff53291ca56bdde90d3297b48f9de393b",
+  "date": "2025-12-06",
+  "title": "Fix for pygements mishandling a weird case w/ ruby",
+  "files": [
+   "theme/templatetags/issues.py"
+  ],
+  "id": "bugsink-8"
+ },
+ {
+  "app": "bugsink",
+  "repo": "bugsink/bugsink",
+  "base": "aa4aba7edf33c1f3e4043186c740af387f30aebb",
+  "head": "5559fba7542c32f78aa65dd54f6edfedd31ce963",
+  "date": "2025-02-12",
+  "title": "Introduce FileEventStorage",
+  "files": [
+   "bugsink/app_settings.py",
+   "events/models.py",
+   "events/retention.py",
+   "events/storage.py",
+   "events/storage_registry.py"
+  ],
+  "id": "bugsink-9"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "1b955c6b7b1e730936ba245366ee3504aa7f85d4",
+  "head": "e758afebcd1c089da0fc557abdfdd05f522f74a6",
+  "date": "2026-10-08",
+  "title": "feat: make the statuses reopened by an e-mail reply configurable",
+  "files": [
+   "src/helpdesk/email.py"
+  ],
+  "id": "django-helpdesk-0"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "144a442e9b89edb19a533d1e1564d6ee54389241",
+  "head": "1d01fbd2409442b36d6d747ee753751ae2068804",
+  "date": "2026-09-14",
+  "title": "fix: apply the queue boundary to every path that resolves an object by id",
+  "files": [
+   "src/helpdesk/forms.py",
+   "src/helpdesk/query.py",
+   "src/helpdesk/user.py",
+   "src/helpdesk/views/api.py",
+   "src/helpdesk/views/feeds.py",
+   "src/helpdesk/views/staff.py"
+  ],
+  "id": "django-helpdesk-1"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "7eecded7d2f2616f351d1dcd1b5e9f870f0db34f",
+  "head": "a488fcbeb171dd863960e0692f69e7aada47eaca",
+  "date": "2026-08-31",
+  "title": "fix: filter through can_access_queue rather than get_queues",
+  "files": [
+   "src/helpdesk/views/api.py"
+  ],
+  "id": "django-helpdesk-2"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "95c153bf23ac92a1cdf3c1abf3ce72a6898ea4fc",
+  "head": "033c31f060826e204482fbc812115beb6fd9c5f7",
+  "date": "2026-08-31",
+  "title": "fix: apply the per-queue permission model to the REST API",
+  "files": [
+   "src/helpdesk/views/api.py"
+  ],
+  "id": "django-helpdesk-3"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "b993146a549c0e64fef7cbd4dda6f40edd93950d",
+  "head": "af7a9a974f5511ab47562a71f79b873e0611fcec",
+  "date": "2026-08-02",
+  "title": "Improve KB category and KB item models",
+  "files": [
+   "src/helpdesk/models.py"
+  ],
+  "id": "django-helpdesk-4"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "23b13942c5088ea91b4e70582ea7784024608802",
+  "head": "c42ef77d14a1fa84232e8027768533c3f763b03f",
+  "date": "2026-08-01",
+  "title": "Improve knowledge base urls syntax",
+  "files": [
+   "src/helpdesk/urls.py"
+  ],
+  "id": "django-helpdesk-5"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "679503cd8722b8144bc9bf7ea6462be85c404c3c",
+  "head": "23b13942c5088ea91b4e70582ea7784024608802",
+  "date": "2026-08-01",
+  "title": "Improve voting logic for kb items",
+  "files": [
+   "src/helpdesk/views/kb.py"
+  ],
+  "id": "django-helpdesk-6"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "185dc4823203ad539f744f56296c8cd683134c62",
+  "head": "326cf226ddd2e7e0f49d223f244089ed6797ebff",
+  "date": "2025-05-16",
+  "title": "Fix get_markdown function",
+  "files": [
+   "helpdesk/models.py"
+  ],
+  "id": "django-helpdesk-7"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "9da65f05eb4bea3772ed6702b2711d31cd0055f4",
+  "head": "1757166638606433998809987d7d5f3c5e8c76ef",
+  "date": "2025-05-09",
+  "title": "Unit test multiple user IDs associated with the same email address.",
+  "files": [
+   "helpdesk/email.py"
+  ],
+  "id": "django-helpdesk-8"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "821ac919e8c0672a51d84a26ca5f22ff950c819a",
+  "head": "f22f1e7daab2f1bedc360d36dd6238b938009d52",
+  "date": "2025-04-08",
+  "title": "Add UpdateTicketView class to support ticket updates as class based view.",
+  "files": [
+   "helpdesk/views/staff.py"
+  ],
+  "id": "django-helpdesk-9"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "c5e79cd254bbd4abb8eebdee28935f03dbf708be",
+  "head": "2ab22ca3cc0faf7fe1d3c0f7c589cf0f021df258",
+  "date": "2025-04-08",
+  "title": "Fix formatting",
+  "files": [
+   "helpdesk/forms.py",
+   "helpdesk/views/staff.py"
+  ],
+  "id": "django-helpdesk-10"
+ },
+ {
+  "app": "django-helpdesk",
+  "repo": "django-helpdesk/django-helpdesk",
+  "base": "797f285f4890c4398052526fcc8a9cb166afff1b",
+  "head": "6c43d4c685b15f8cb5e385e65f7bb382838a9459",
+  "date": "2025-03-29",
+  "title": "Fix error when preventing creating  ticket from email when setting is True.",
+  "files": [
+   "helpdesk/email.py"
+  ],
+  "id": "django-helpdesk-11"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "236f6a559a2efb8d678f720c77d8498cc8de5f70",
+  "head": "3e9e4f940e7a61ee22bf3d4152b4ac4a0605c70f",
+  "date": "2026-11-13",
+  "title": "Fix type warning",
+  "files": [
+   "hc/integrations/email/transport.py"
+  ],
+  "id": "healthchecks-0"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "255075ce65ee0997fd9d3b8dd04e4829a87fad5d",
+  "head": "236f6a559a2efb8d678f720c77d8498cc8de5f70",
+  "date": "2026-11-13",
+  "title": "Fix handling of ping bodies that contains emails with invalid charset",
+  "files": [
+   "hc/integrations/email/transport.py"
+  ],
+  "id": "healthchecks-1"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "99fd6b6a80dfe5bb5b8bcbf2e964fc0543c72497",
+  "head": "8bae8607d360a5c80c342a16dbb116fddf459c2d",
+  "date": "2026-10-05",
+  "title": "Fix log cleanup",
+  "files": [
+   "hc/logs/management/commands/sendlogs.py"
+  ],
+  "id": "healthchecks-2"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "0a9bff9c9290060577977122b943377035e88b2c",
+  "head": "99fd6b6a80dfe5bb5b8bcbf2e964fc0543c72497",
+  "date": "2026-10-05",
+  "title": "Update `sendlogs` to also remove logs older than a week",
+  "files": [
+   "hc/logs/management/commands/sendlogs.py"
+  ],
+  "id": "healthchecks-3"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "d996abf6c7a06435533d1c4d7aa4a78b4f82dfa5",
+  "head": "2f79af0c232ae99aa66edabd7d42be7d52add601",
+  "date": "2026-07-22",
+  "title": "Fix the email integration to sanitize long lines in .eml attachments",
+  "files": [
+   "hc/integrations/email/transport.py"
+  ],
+  "id": "healthchecks-4"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "924ad4685559f7e8794617039685c218cd7da301",
+  "head": "7ed59c4d3e079e0bcbede143b99b32b7bd0fab5b",
+  "date": "2026-06-13",
+  "title": "Allow gotify integration to set priorities for both down and up events",
+  "files": [
+   "hc/api/models.py",
+   "hc/integrations/gotify/forms.py",
+   "hc/integrations/gotify/transport.py",
+   "hc/integrations/gotify/views.py"
+  ],
+  "id": "healthchecks-5"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "b039b043a018eb7e769aaa18bba92b19f0210b7b",
+  "head": "96343b09b1ac6889b11bef31784ed81257ab04fd",
+  "date": "2026-04-29",
+  "title": "Improve the \"Monthly Phone Call Limit Reached\" sending logic",
+  "files": [
+   "hc/accounts/models.py",
+   "hc/api/models.py",
+   "hc/integrations/call/transport.py",
+   "hc/lib/emails.py"
+  ],
+  "id": "healthchecks-6"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "a5708269858d6fcd7b9934161aaceba13250d176",
+  "head": "3a7ee98d681c474a42f1530355fe6b8f528cd893",
+  "date": "2026-04-25",
+  "title": "Fix mypy warning and add a test for attachment scrubbing",
+  "files": [
+   "hc/integrations/email/transport.py"
+  ],
+  "id": "healthchecks-7"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "013118d0da5e2724654ce08f54efbd0c454b3811",
+  "head": "f07e1847bad1315c68a5871ba4862dd8e1ff382d",
+  "date": "2026-04-10",
+  "title": "Update the email integration to attach email pings as .eml attachments",
+  "files": [
+   "hc/integrations/email/transport.py",
+   "hc/lib/emails.py"
+  ],
+  "id": "healthchecks-8"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "ba86cef51006f652ffe89c32397fc82edddbe633",
+  "head": "115e65dc2f2bfc54b69bdab030ef78a30901ad1a",
+  "date": "2025-12-17",
+  "title": "Move duration calculation to hc.api.models.prepare_durations",
+  "files": [
+   "hc/api/models.py",
+   "hc/api/views.py",
+   "hc/front/views.py"
+  ],
+  "id": "healthchecks-9"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "34aff73b41a6fac175ac0498e136a1901f17e10b",
+  "head": "c4738fb2c71f18874174e0db589dca094d108d1c",
+  "date": "2025-10-12",
+  "title": "Move prometheus views, tests, and template to hc.integrations aswell",
+  "files": [
+   "hc/front/urls.py",
+   "hc/front/views.py",
+   "hc/integrations/prometheus/__init__.py",
+   "hc/integrations/prometheus/urls.py",
+   "hc/integrations/prometheus/views.py",
+   "hc/urls.py"
+  ],
+  "id": "healthchecks-10"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "74e16759eaa2522d17aceb297b1fd86a5f9fe852",
+  "head": "5a8a15d1ea4a72de57767002e2ffda456ae1ffb5",
+  "date": "2025-10-10",
+  "title": "Move email onboarding views to hc.integrations",
+  "files": [
+   "hc/front/forms.py",
+   "hc/front/urls.py",
+   "hc/front/views.py",
+   "hc/integrations/email/forms.py",
+   "hc/integrations/email/urls.py",
+   "hc/integrations/email/views.py",
+   "hc/urls.py"
+  ],
+  "id": "healthchecks-11"
+ },
+ {
+  "app": "healthchecks",
+  "repo": "healthchecks/healthchecks",
+  "base": "957c8304ba82916a672d44c638b88056c5419348",
+  "head": "4c714bf6d591c64b7363b75251e2fbef657bd0f3",
+  "date": "2025-07-31",
+  "title": "Update createsuperuser command to accept --email and --pass arguments (#1189)",
+  "files": [
+   "hc/accounts/management/commands/createsuperuser.py"
+  ],
+  "id": "healthchecks-12"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "1e19454393f2f3b8479ec2decd1e1ff636c20ea8",
+  "head": "4b32abc8d08782eddfd8f204afac73784259c6c6",
+  "date": "2026-12-21",
+  "title": "feat(wasm): expose cash payments for fiat wallets (#4472)",
+  "files": [
+   "lnbits/core/services/fiat_providers.py",
+   "lnbits/core/views/fiat_api.py",
+   "lnbits/core/wasm_ext/api/host.py",
+   "lnbits/core/wasm_ext/api/models.py",
+   "lnbits/db.py"
+  ],
+  "id": "lnbits-0"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "a148e93ea910a5b6e1b67a1e0df33e98d1e9e62f",
+  "head": "82845aec6fa5637ab4bc240f5406c8d2554dbba7",
+  "date": "2026-12-04",
+  "title": "Make the extension archive download limit configurable in MB (#4403)",
+  "files": [
+   "lnbits/core/models/extensions.py",
+   "lnbits/core/views/extension_api.py",
+   "lnbits/helpers.py"
+  ],
+  "id": "lnbits-1"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "45a25b2443feef5ca9be4540cdfe4c6f00869d25",
+  "head": "3ed81415809789860bda83bb135a801fee4963fd",
+  "date": "2026-11-10",
+  "title": "fix: bind WASM payment events to trusted invoice ownership (#4322)",
+  "files": [
+   "lnbits/core/crud/payments.py",
+   "lnbits/core/models/payments.py",
+   "lnbits/core/services/payments.py",
+   "lnbits/core/wasm_ext/api/host.py",
+   "lnbits/core/wasm_ext/storage/crud.py",
+   "lnbits/core/wasm_ext/wasm/events.py"
+  ],
+  "id": "lnbits-2"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "4746657e5803af95fdcd476d5d1c18b4cf5653ef",
+  "head": "231326b98b044704b4c8ea714893a1086d412992",
+  "date": "2026-10-15",
+  "title": "fix: fiat wallet type (#4165)",
+  "files": [
+   "lnbits/core/crud/payments.py",
+   "lnbits/core/crud/users.py",
+   "lnbits/core/crud/wallets.py",
+   "lnbits/core/models/users.py",
+   "lnbits/core/models/wallets.py",
+   "lnbits/core/services/payments.py",
+   "lnbits/core/views/fiat_api.py",
+   "lnbits/core/views/wallet_api.py"
+  ],
+  "id": "lnbits-3"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "bcbfa79391c810fc47f391742b9fc5b67bfa8d56",
+  "head": "9349da153c223b008f7d80453b53a54e09c8ed3d",
+  "date": "2026-09-18",
+  "title": "fix: posgres export (#4187) (#4191)",
+  "files": [
+   "lnbits/core/views/admin_api.py"
+  ],
+  "id": "lnbits-4"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "8e72ac3c3a15a10defc63d474ee29f54dd6e0ebb",
+  "head": "afb343de0d4dc790f2b3abf27075845aac095265",
+  "date": "2026-09-11",
+  "title": "fix: fiat wallet type (#4165)",
+  "files": [
+   "lnbits/core/crud/payments.py",
+   "lnbits/core/crud/users.py",
+   "lnbits/core/crud/wallets.py",
+   "lnbits/core/models/users.py",
+   "lnbits/core/models/wallets.py",
+   "lnbits/core/services/payments.py",
+   "lnbits/core/views/fiat_api.py",
+   "lnbits/core/views/wallet_api.py"
+  ],
+  "id": "lnbits-5"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "8b0413fa1653036742061ecd55115f33c278553f",
+  "head": "bae9e1bf80e2a061e5f5660b08dcc90bcd0c5d2f",
+  "date": "2026-07-28",
+  "title": "fix: extension metadata from non-github sources (#4109)",
+  "files": [
+   "lnbits/core/models/extensions.py"
+  ],
+  "id": "lnbits-6"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "c0806ca59c90464e424f881a92efd8033fd9bd2b",
+  "head": "8723d327fe481102c39e74d4ea353e6de17c78b5",
+  "date": "2026-07-24",
+  "title": "feat: add wasm manifest (#4089)",
+  "files": [
+   "lnbits/core/models/extensions.py",
+   "lnbits/core/views/extension_api.py"
+  ],
+  "id": "lnbits-7"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "1e0fc845861341d9965ab5f1e44ee517f2ebbee4",
+  "head": "b98515df14f14d8d615442fcaed305cd34ecb7e8",
+  "date": "2026-06-03",
+  "title": "chore: update pyright to latest and fix new issues (#3978)",
+  "files": [
+   "lnbits/fiat/base.py",
+   "lnbits/wallets/base.py",
+   "lnbits/wallets/blink.py",
+   "lnbits/wallets/breez.py",
+   "lnbits/wallets/breez_liquid.py",
+   "lnbits/wallets/fake.py",
+   "lnbits/wallets/lndgrpc.py"
+  ],
+  "id": "lnbits-8"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "b98515df14f14d8d615442fcaed305cd34ecb7e8",
+  "head": "564edfc4470b500ef101b84ea1e9e1c078f5dd41",
+  "date": "2026-06-03",
+  "title": "fix: do not hit sso provider on user missmatch (#3995)",
+  "files": [
+   "lnbits/core/views/auth_api.py"
+  ],
+  "id": "lnbits-9"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "048aff3db453ffe1c4304bc866999782a79d6809",
+  "head": "a3619d40c65c00c2c78b6a52b9ef7bd3b26c92c4",
+  "date": "2025-02-27",
+  "title": "fix: paying an invoice does not send a webhook. #2472 (#2999)",
+  "files": [
+   "lnbits/core/services/__init__.py",
+   "lnbits/core/services/notifications.py",
+   "lnbits/core/services/payments.py",
+   "lnbits/core/tasks.py",
+   "lnbits/tasks.py"
+  ],
+  "id": "lnbits-10"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "b76d8b5458ccdadb63188e802e713e68624b41ad",
+  "head": "bfa23568e3c84e863df14be25eb6f3f1b7cb2fc2",
+  "date": "2025-02-13",
+  "title": "[fix] callback url validation (#2959)",
+  "files": [
+   "lnbits/core/services/lnurl.py",
+   "lnbits/core/tasks.py",
+   "lnbits/core/views/admin_api.py",
+   "lnbits/core/views/api.py",
+   "lnbits/core/views/generic.py",
+   "lnbits/core/views/payment_api.py",
+   "lnbits/helpers.py"
+  ],
+  "id": "lnbits-11"
+ },
+ {
+  "app": "lnbits",
+  "repo": "lnbits/lnbits",
+  "base": "c1d26bb274099a6f47ea1d9df64f6576a91356d1",
+  "head": "34a959f0bc9f8e34ceb10b2300e50b52f1bfa0fa",
+  "date": "2025-02-06",
+  "title": "Add a payments page for admin (#2910)",
+  "files": [
+   "lnbits/core/crud/payments.py",
+   "lnbits/core/models/__init__.py",
+   "lnbits/core/models/payments.py",
+   "lnbits/core/services/payments.py",
+   "lnbits/core/views/generic.py",
+   "lnbits/core/views/payment_api.py",
+   "lnbits/db.py"
+  ],
+  "id": "lnbits-12"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "00c2b6b41651c4845bee15e1c05b71bee3c560f1",
+  "head": "bf16ca15cf0270891fa11af595ec74833e22d8fc",
+  "date": "2026-10-16",
+  "title": "feat: Subscribe to the meal plan as an iCal calendar feed (#8461)",
+  "files": [
+   "mealie/db/models/household/preferences.py",
+   "mealie/routes/households/__init__.py",
+   "mealie/routes/households/controller_mealplan_ical.py",
+   "mealie/schema/meal_plan/__init__.py",
+   "mealie/schema/meal_plan/mealplan_ical.py",
+   "mealie/services/household_services/mealplan_ical_service.py"
+  ],
+  "id": "mealie-0"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "552ad0b3e9bbc8f86fde57ef1f46cf4fd1e072e7",
+  "head": "a0bdca405f9595a40ed59e60c16c78fe3cb44a54",
+  "date": "2026-09-25",
+  "title": "fix: preserve identity fields and fix slug when saving JSON-edited recipes (#7785)",
+  "files": [
+   "mealie/repos/repository_recipes.py",
+   "mealie/routes/recipe/recipe_crud_routes.py",
+   "mealie/schema/recipe/recipe.py"
+  ],
+  "id": "mealie-1"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "6a42f7a027e6554e67c6f50016a6523b32dd12e5",
+  "head": "5530edebe3a1ca9ac3638133e2b3af3aa624b180",
+  "date": "2026-09-15",
+  "title": "feat: add connectivity test for AI providers (#8123)",
+  "files": [
+   "mealie/routes/admin/admin_debug.py",
+   "mealie/routes/groups/controller_group_ai_providers.py",
+   "mealie/schema/group/__init__.py",
+   "mealie/schema/group/ai_providers.py",
+   "mealie/services/openai/openai.py"
+  ],
+  "id": "mealie-2"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "cbcd7f374414cc2039b7da009507650a2e085012",
+  "head": "bad9a0cc053b0c0ce8fc25d113f2022f3db7e014",
+  "date": "2026-09-11",
+  "title": "fix: rescue markdown-fenced responses when a provider ignores strict schema output (#8133)",
+  "files": [
+   "mealie/schema/openai/_base.py",
+   "mealie/services/openai/openai.py"
+  ],
+  "id": "mealie-3"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "1e9c9bc4ece876733ba0cd9a0565ef5d587f0864",
+  "head": "f7d75eeebb1b058064348c1ca61a423fe8c875ad",
+  "date": "2026-09-06",
+  "title": "fix: substitution recipe ref handling (#8311)",
+  "files": [
+   "mealie/db/models/recipe/ingredient.py",
+   "mealie/repos/repository_foods.py",
+   "mealie/repos/repository_recipes.py"
+  ],
+  "id": "mealie-4"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "cb32b6249f0e46138bfbda2479e313715c4a1946",
+  "head": "fb221afa258c8dd2c4ac95b1996c33ef9db3f477",
+  "date": "2026-09-04",
+  "title": "fix: harden server-initiated HTTP against SSRF and DNS rebinding (#7914)",
+  "files": [
+   "mealie/core/security/providers/openid_provider.py",
+   "mealie/pkgs/safehttp/__init__.py",
+   "mealie/pkgs/safehttp/fetch.py",
+   "mealie/pkgs/safehttp/transport.py",
+   "mealie/routes/households/controller_group_recipe_actions.py",
+   "mealie/services/event_bus_service/publisher.py"
+  ],
+  "id": "mealie-5"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "074ec7aab2cdaee7cf03190024061ee39724c2ff",
+  "head": "1cebfd56abc825e68f26f0a967eccfe98405bbfd",
+  "date": "2026-05-14",
+  "title": "fix: use locale for Recipe Created timeline event (#4497) (#7623)",
+  "files": [
+   "mealie/routes/recipe/timeline_events.py",
+   "mealie/services/recipe/recipe_service.py"
+  ],
+  "id": "mealie-6"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "1cebfd56abc825e68f26f0a967eccfe98405bbfd",
+  "head": "eddb0c30e0290c5945b36431876a66d91197c0eb",
+  "date": "2026-05-14",
+  "title": "fix: block scriptable asset extensions and force Content-Disposition: attachment (GHSA-gfwc-pjx4-mg9p) (#7626)",
+  "files": [
+   "mealie/routes/media/media_recipe.py",
+   "mealie/routes/recipe/recipe_crud_routes.py"
+  ],
+  "id": "mealie-7"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "c533da1c219c3a97fd019f08d8f1825fc063fede",
+  "head": "26924ab054bbf4ab26487556eee199c371ebc58c",
+  "date": "2026-03-18",
+  "title": "fix: #6802 prevent 500 internal server error when patching recipe tags (#6803)",
+  "files": [
+   "mealie/db/models/recipe/api_extras.py",
+   "mealie/repos/repository_recipes.py"
+  ],
+  "id": "mealie-8"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "04dd514e6a4ef063528fb781fb6f7f665b2003f3",
+  "head": "c4fdab4e05089e92779153cffc33951e58de6e0b",
+  "date": "2026-03-15",
+  "title": "feat: Recipe import progress (#7252)",
+  "files": [
+   "mealie/routes/_base/routers.py",
+   "mealie/routes/recipe/recipe_crud_routes.py",
+   "mealie/schema/response/__init__.py",
+   "mealie/schema/response/responses.py",
+   "mealie/services/scraper/recipe_scraper.py",
+   "mealie/services/scraper/scraper.py",
+   "mealie/services/scraper/scraper_strategies.py"
+  ],
+  "id": "mealie-9"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "9030c7e6b9e7aa1255b04cb0d42563d5fed504cd",
+  "head": "719bd89eb1c2b038fc0aa8c2dfb048186df9873b",
+  "date": "2026-01-31",
+  "title": "feat: Improve recipe assets preview (#6602)",
+  "files": [
+   "mealie/routes/media/media_recipe.py"
+  ],
+  "id": "mealie-10"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "ff42964537ca0b68b2ddac2a28d5d93c6d3c6b84",
+  "head": "60d929486185b988a9128b11c19b122035af7106",
+  "date": "2025-11-03",
+  "title": "feat: Add recipe as ingredient (#4800)",
+  "files": [
+   "mealie/core/exceptions.py",
+   "mealie/db/models/recipe/ingredient.py",
+   "mealie/db/models/recipe/recipe.py",
+   "mealie/routes/recipe/recipe_crud_routes.py",
+   "mealie/schema/recipe/recipe_ingredient.py",
+   "mealie/services/household_services/shopping_lists.py",
+   "mealie/services/recipe/recipe_service.py"
+  ],
+  "id": "mealie-11"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "ac984a2d049f6792c98aa2d85035fad0d9d76a30",
+  "head": "78b55c0b981572841547563f2142dfb84175d0e8",
+  "date": "2025-06-18",
+  "title": "feat: add the selected recipe servings and yields in the content of the recipe post action (#5340)",
+  "files": [
+   "mealie/routes/households/controller_group_recipe_actions.py",
+   "mealie/schema/household/group_recipe_action.py"
+  ],
+  "id": "mealie-12"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "9e47ade475da66c873d7141fdd09a858b6e94439",
+  "head": "72668e288103363d1503e973d71da0c3afad6c4b",
+  "date": "2025-03-13",
+  "title": "feat: Update seeding to use new foods list format - round 2 (#5189)",
+  "files": [
+   "mealie/repos/seed/seeders.py"
+  ],
+  "id": "mealie-13"
+ },
+ {
+  "app": "mealie",
+  "repo": "mealie-recipes/mealie",
+  "base": "ba26378abcf09f64fef5cb75c748b882238228f9",
+  "head": "fb08a11ffeff3b9f157777dd60f9354c44d7d365",
+  "date": "2025-02-01",
+  "title": "feat: Add new labels and foods for en-US language",
+  "files": [
+   "mealie/repos/seed/seeders.py"
+  ],
+  "id": "mealie-14"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "a6a591c4e3643270f112278f186a80079794b06b",
+  "head": "a4f91e5abc99cb93979d4188a55b388d1ce59d62",
+  "date": "2026-11-15",
+  "title": "change import log permission and fix shopping sub endpoint ingredient filter",
+  "files": [
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-0"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "a5179f8a76fd865182df1b62ea212914027e4069",
+  "head": "e683186b576e9ff294b0c037ac2191732dc3e060",
+  "date": "2026-09-25",
+  "title": "fix(ai): strip markdown fences from all AI JSON responses",
+  "files": [
+   "cookbook/helper/ai_helper.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-1"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "4afe2e6f68325c25279549737f4a3ee9770533c9",
+  "head": "322696f618997e98f2d4c15ec64b9480735589f0",
+  "date": "2026-06-21",
+  "title": "fixed order field injection",
+  "files": [
+   "cookbook/helper/recipe_search.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-2"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "6d0bc7f4a11b24a43c7e71729e962e833cb62dfd",
+  "head": "b2a6e1bdfa60f735082ebb1262614a6aebcf73e4",
+  "date": "2026-05-26",
+  "title": "fix(ai-import): lowercase media_type + strip markdown fences",
+  "files": [
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-3"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "529d7eb66b463bb890eccfdcc8c70a2c82e382f6",
+  "head": "c6920f4394395be4594968946910cbf436e79d18",
+  "date": "2026-03-18",
+  "title": "fix: review cleanup — security, performance, and doc accuracy",
+  "files": [
+   "cookbook/helper/social_adapter.py",
+   "cookbook/views/views.py"
+  ],
+  "id": "recipes-4"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "73e41beaca201490727edc8846942c641bc353d1",
+  "head": "7bd48b5737131af474559d9baaa5364bf801c791",
+  "date": "2026-02-01",
+  "title": "fix: resolve N+1 queries in ingredient API",
+  "files": [
+   "cookbook/helper/unit_conversion_helper.py",
+   "cookbook/serializer.py",
+   "cookbook/signals.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-5"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "ebee1ccd4b512832f9342dd40fad89a720d6f973",
+  "head": "a81bc335cc09a5a4c0d27e0e7bb14a9aed6af7da",
+  "date": "2025-09-22",
+  "title": "added AI properties import",
+  "files": [
+   "cookbook/models.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-6"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "04bab7072c15b7e8525a1063d1b8e51120f01961",
+  "head": "ad4b1393dd7c8072ac5dbbf0ceab344292930698",
+  "date": "2025-09-11",
+  "title": "various improvements",
+  "files": [
+   "cookbook/helper/scope_middleware.py",
+   "cookbook/serializer.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-7"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "cd707d20a1b3bcab6c4890af6b4382799fbd83c0",
+  "head": "63069dd71630b45d868450c37bffa174a9beed29",
+  "date": "2025-06-04",
+  "title": "added support for external recipes to new frontend",
+  "files": [
+   "cookbook/models.py",
+   "cookbook/provider/dropbox.py",
+   "cookbook/provider/local.py",
+   "cookbook/provider/nextcloud.py",
+   "cookbook/serializer.py",
+   "cookbook/urls.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-8"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "db8d35e33218e00fa2599c3a690828a70119c355",
+  "head": "bad5ad1f1ff808f65a0f154ccb1f94d8757f20b1",
+  "date": "2025-06-02",
+  "title": "added recipe export",
+  "files": [
+   "cookbook/serializer.py",
+   "cookbook/urls.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-9"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "dd1975817e814f5e0b2732f7bfbb6e577c362c63",
+  "head": "22aa0d2cb7065a76b560118acd122a6dc85394e2",
+  "date": "2025-03-30",
+  "title": "WIP search date based filters",
+  "files": [
+   "cookbook/helper/recipe_search.py",
+   "cookbook/views/api.py"
+  ],
+  "id": "recipes-10"
+ },
+ {
+  "app": "recipes",
+  "repo": "TandoorRecipes/recipes",
+  "base": "3a031bbbaf6e00381a1088a0b2cc156e89d3b9d2",
+  "head": "cd8f8bb90c063c38456cf4b6ce977a4ded880cd2",
+  "date": "2025-01-14",
+  "title": "fixed manifest and added v3 redirect",
+  "files": [
+   "cookbook/urls.py",
+   "cookbook/views/views.py"
+  ],
+  "id": "recipes-11"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "60dc22c774a2847b99441218ff79ff33de1a8163",
+  "head": "777c3b928df2e8bcb6401667da0dd04ee69f6fe0",
+  "date": "2026-05-18",
+  "title": "feat(auth): add Google, GitHub and Facebook OAuth support",
+  "files": [
+   "wger/core/api/views.py",
+   "wger/core/management/commands/setup_google_oauth.py",
+   "wger/core/management/commands/setup_social_oauth.py",
+   "wger/urls.py",
+   "wger/utils/context_processor.py"
+  ],
+  "id": "wger-0"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "c57d71193e03703ce9886f357f6203684763f03b",
+  "head": "ee16fb31b1c489ff57a8d00c11fb1c0c99079ee8",
+  "date": "2026-03-22",
+  "title": "introduce milliliter and other types of serving sizes, and add backend tests. Also able to calculate the macro's per special serving size",
+  "files": [
+   "wger/nutrition/api/serializers.py",
+   "wger/nutrition/api/views.py",
+   "wger/nutrition/extract_info/off.py",
+   "wger/nutrition/forms.py",
+   "wger/nutrition/models/ingredient.py",
+   "wger/nutrition/views/ingredient.py"
+  ],
+  "id": "wger-1"
+ },
+ {
+  "app": "wger",
+  "repo": "wger-project/wger",
+  "base": "944335614e39f3972a6b224894bf85f2154de7d9",
+  "head": "207773d8d339b11f9c7d97e5152029445e1a2992",
+  "date": "2025-09-17",
+  "title": "Add a new exercise submission API endpoint and related serializers",
+  "files": [
+   "wger/exercises/api/serializers.py",
+   "wger/exercises/api/views.py",
+   "wger/urls.py"
+  ],
+  "id": "wger-2"
+ }
+]

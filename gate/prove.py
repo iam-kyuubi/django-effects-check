@@ -6,6 +6,12 @@ import run
 cid = sys.argv[1]
 c = next(x for x in json.load(open(run.ROOT / "breaks_candidates.json", encoding="utf8")) if x["id"] == cid)
 s = json.load(open(run.ROOT / "breaks_sealed.json"))[cid]
+def why(t):
+    """Why nothing ran, without naming tests or application code: missing packages and the first error class only."""
+    m = re.findall(r"No module named '(\w+)|unrecognized arguments: (\S+)|((?:[A-Z]\w+)(?:Error|Exception|Configured))\b", t)
+    return sorted({"".join(x) for x in m})[:6] + [re.sub(r"\S*test\S*", "T", l)[:160] for l in t.splitlines() if l.startswith(("ERROR:", "ImportError: Error", "E   ModuleNotFound", "E   django.core"))][:3]
+
+
 repo, a = os.environ["GATE_REPO"], run.APPS[c["app"]]
 res = {}
 for tag, rev in (("before", c["base"]), ("change", c["head"]), ("fix", s["fix"])):
@@ -22,8 +28,10 @@ for tag, rev in (("before", c["base"]), ("change", c["head"]), ("fix", s["fix"])
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "-o", "addopts=", "-o", "python_files=*.py",
                             "--junitxml", str(x), *s["tests"]], cwd=wt / a["cwd"], env=env, capture_output=True, text=True, errors="replace", timeout=500)
         open("/tmp/prove/log", "a").write(r.stdout[-3000:])
+        if not x.exists() or r.returncode not in (0, 1):
+            print(tag, "exit", r.returncode, why(r.stdout + r.stderr))
     except subprocess.TimeoutExpired:
-        pass
+        print(tag, "timeout")
     got = {}
     if x.exists():
         import xml.etree.ElementTree as ET

@@ -1,0 +1,19 @@
+name: select-breaks
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: {app: [healthchecks, linkding, babybuddy, bugsink, wger, recipes, django-helpdesk, mealie, lnbits]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: |
+          mkdir /tmp/c && git clone -q --bare --single-branch --shallow-since=2025-01-01 https://github.com/$(python3 -c "import json;print(json.load(open('repos.json'))['${{ matrix.app }}'])") /tmp/c/${{ matrix.app }}
+          python3 select_breaks.py /tmp/c ${{ matrix.app }}
+          mkdir out && mv breaks_*.json out/
+      - uses: actions/upload-artifact@v4
+        with: {name: "sel-${{ matrix.app }}", path: out, retention-days: 14}

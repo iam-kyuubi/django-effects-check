@@ -1,0 +1,31 @@
+name: breaks
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'prove or probe', default: prove}
+      ids: {description: 'JSON list of candidate ids'}
+permissions: {contents: read}
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {id: "${{ fromJSON(inputs.ids) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: false}
+      - name: Run
+        env: {CID: "${{ matrix.id }}", MODE: "${{ inputs.mode }}"}
+        run: |
+          app=$(echo $CID | sed 's/-[0-9]*$//')
+          export CAND_HEAD=$(python3 -c "import json;print(next(c['head'] for c in json.load(open('breaks_candidates.json')) if c['id']=='$CID'))")
+          bash gate/setup.sh $app > /tmp/setup.log 2>&1 || { mkdir -p out; tail -c 3000 /tmp/setup.log > out/setup-$CID.txt; echo "SETUP FAILED"; tail -c 1500 /tmp/setup.log; exit 1; }
+          export GATE_REPO=/tmp/src/$app PATH=/tmp/env/bin:$PATH
+          if [ $MODE = prove ]; then python gate/prove.py $CID; else PROBE_SET=breaks_set.json python gate/probe.py $app breaks-$CID; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "out-${{ matrix.id }}-${{ github.run_id }}", path: out, retention-days: 14}

@@ -1,0 +1,11 @@
+{
+ "healthchecks": "healthchecks/healthchecks",
+ "linkding": "sissbruecker/linkding",
+ "babybuddy": "babybuddy/babybuddy",
+ "bugsink": "bugsink/bugsink",
+ "wger": "wger-project/wger",
+ "recipes": "TandoorRecipes/recipes",
+ "django-helpdesk": "django-helpdesk/django-helpdesk",
+ "mealie": "mealie-recipes/mealie",
+ "lnbits": "lnbits/lnbits"
+}

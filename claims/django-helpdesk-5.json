@@ -1,0 +1,14 @@
+{
+ "test_vote[down]": [
+  "not mentioned",
+  "Voting up or down on a knowledge base item no longer errors with 500; it now records the vote"
+ ],
+ "test_vote[sideways]": [
+  "not mentioned",
+  "An unknown vote direction is now accepted on POST (302) instead of 404"
+ ],
+ "test_vote[up]": [
+  "not mentioned",
+  "Voting up or down on a knowledge base item no longer errors with 500; it now records the vote"
+ ]
+}

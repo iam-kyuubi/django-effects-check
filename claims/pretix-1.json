@@ -1,0 +1,14 @@
+{
+ "test_forgot": [
+  "announced",
+  "Password reset, resend and quota caching work with the new redis (they raised on the deprecated call before)"
+ ],
+ "test_quota_cache": [
+  "announced",
+  "Password reset, resend and quota caching work with the new redis (they raised on the deprecated call before)"
+ ],
+ "test_resend": [
+  "announced",
+  "Password reset, resend and quota caching work with the new redis (they raised on the deprecated call before)"
+ ]
+}

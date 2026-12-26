@@ -1,0 +1,30 @@
+{
+ "Probe::test_odd_titles": [
+  "announced",
+  "Emailed attachments now get friendly file names"
+ ],
+ "Probe::test_one": [
+  "announced",
+  "Emailed attachments now get friendly file names"
+ ],
+ "Probe::test_originals": [
+  "announced",
+  "Emailed attachments now get friendly file names"
+ ],
+ "Probe::test_same_title": [
+  "announced",
+  "Emailed attachments now get friendly file names"
+ ],
+ "Probe::test_workflow_added_from_file": [
+  "not mentioned",
+  "A workflow email now attaches a different file content than before"
+ ],
+ "Probe::test_workflow_consumption": [
+  "not mentioned",
+  "The email a workflow sent during consumption is no longer sent"
+ ],
+ "Probe::test_workflow_updated": [
+  "announced",
+  "Emailed attachments now get friendly file names"
+ ]
+}

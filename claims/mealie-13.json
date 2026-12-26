@@ -1,0 +1,18 @@
+{
+ "test_existing_names": [
+  "announced",
+  "Seeding uses the new food and label lists"
+ ],
+ "test_foods_only": [
+  "announced",
+  "Seeding uses the new food and label lists"
+ ],
+ "test_labels_then_foods_twice": [
+  "announced",
+  "Seeding uses the new food and label lists"
+ ],
+ "test_other_locales": [
+  "announced",
+  "Seeding uses the new food and label lists"
+ ]
+}

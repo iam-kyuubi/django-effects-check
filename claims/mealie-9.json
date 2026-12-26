@@ -1,0 +1,14 @@
+{
+ "test_no_recipe": [
+  "not mentioned",
+  "Import errors now come back with different status and messages (timeout 408 became 400, BAD_RECIPE_DATA became an exception name)"
+ ],
+ "test_timeout": [
+  "not mentioned",
+  "Import errors now come back with different status and messages (timeout 408 became 400, BAD_RECIPE_DATA became an exception name)"
+ ],
+ "test_url": [
+  "not mentioned",
+  "Import errors now come back with different status and messages (timeout 408 became 400, BAD_RECIPE_DATA became an exception name)"
+ ]
+}

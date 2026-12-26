@@ -1,0 +1,58 @@
+{
+ "Probe::test_bad_address": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_bad_date": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_encoded_newline_subject": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_long_line": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_long_subject": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_multipart": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_no_headers": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_non_ascii": [
+  "not mentioned",
+  "A ping with non-ASCII characters now raises UnicodeEncodeError and no notification leaves"
+ ],
+ "Probe::test_plain": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_rfc822_inside": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_truncated_multipart": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_unknown_charset": [
+  "not mentioned",
+  "A ping with non-ASCII characters now raises UnicodeEncodeError and no notification leaves"
+ ],
+ "Probe::test_up": [
+  "announced",
+  "Email pings are now attached as last-ping.eml"
+ ],
+ "Probe::test_utf8_header": [
+  "not mentioned",
+  "A ping with non-ASCII characters now raises UnicodeEncodeError and no notification leaves"
+ ]
+}

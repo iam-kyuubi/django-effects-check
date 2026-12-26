@@ -1,0 +1,18 @@
+{
+ "test_link_anonymous": [
+  "announced",
+  "A user_id that does not match is refused before reaching the provider"
+ ],
+ "test_link_other": [
+  "announced",
+  "A user_id that does not match is refused before reaching the provider"
+ ],
+ "test_login_without_user": [
+  "not mentioned",
+  "Starting a login without user_id now fails with 400 instead of redirecting to the provider"
+ ],
+ "test_unknown_provider": [
+  "not mentioned",
+  "An unknown provider now answers 400 about user_id instead of 403 not allowed"
+ ]
+}

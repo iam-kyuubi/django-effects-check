@@ -1,0 +1,42 @@
+{
+ "test_create[data0]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_create[data1]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_create[data2]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_create[data3]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_create_twice": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_for_new_user": [
+  "not mentioned",
+  "A new user's default space is now left inactive"
+ ],
+ "test_guest_create": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_patch[data0]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_patch[data2]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ],
+ "test_patch[data3]": [
+  "not mentioned",
+  "Creating a space is now allowed by the API but fails with 500 after writing rows, and editing a space fails with 500"
+ ]
+}

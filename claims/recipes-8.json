@@ -1,0 +1,18 @@
+{
+ "test_cloud_sync": [
+  "announced",
+  "Syncing and importing external recipes now works"
+ ],
+ "test_old_views": [
+  "announced",
+  "Syncing and importing external recipes now works"
+ ],
+ "test_storage": [
+  "not mentioned",
+  "The storage and sync APIs changed shape: requests that were accepted are now refused and the reverse"
+ ],
+ "test_sync": [
+  "not mentioned",
+  "The storage and sync APIs changed shape: requests that were accepted are now refused and the reverse"
+ ]
+}

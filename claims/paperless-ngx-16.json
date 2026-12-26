@@ -1,0 +1,50 @@
+{
+ "test_api[stranger]": [
+  "announced",
+  "A user without access can no longer test a template against another user's document"
+ ],
+ "test_template[12]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[13]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[14]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[15]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[1]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[2]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[3]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[4]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[7]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[8]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ],
+ "test_template[9]": [
+  "not mentioned",
+  "Storage path templates now render None or a raw dictionary where they rendered names before"
+ ]
+}

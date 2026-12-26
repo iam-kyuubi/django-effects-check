@@ -1,0 +1,46 @@
+{
+ "Probe::test_barcode": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_consume": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_edit_delete_fail": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_edit_delete_one": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_edit_delete_two": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_merge_delete": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_merge_delete_fail": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_merge_delete_metadata_from": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_merge_keep": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_split_delete": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_split_delete_fail": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
+ ]
+}

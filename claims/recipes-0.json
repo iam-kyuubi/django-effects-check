@@ -1,0 +1,42 @@
+{
+ "test_import_log[admin]": [
+  "announced",
+  "Who may read and change import logs is different (guests can now list them)"
+ ],
+ "test_import_log[guest]": [
+  "announced",
+  "Who may read and change import logs is different (guests can now list them)"
+ ],
+ "test_import_log[other]": [
+  "announced",
+  "Who may read and change import logs is different (guests can now list them)"
+ ],
+ "test_private[owner]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ],
+ "test_private[shared]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ],
+ "test_shopping[absent]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ],
+ "test_shopping[all]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ],
+ "test_shopping[null]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ],
+ "test_shopping[servings]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ],
+ "test_shopping[some]": [
+  "not mentioned",
+  "Adding a recipe to the shopping list now fails with 500"
+ ]
+}

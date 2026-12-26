@@ -1,0 +1,22 @@
+{
+ "test_delete_referenced": [
+  "announced",
+  "Ingredients can reference a recipe; a referencedRecipe field appears (row ids also shift)"
+ ],
+ "test_missing_reference": [
+  "announced",
+  "Ingredients can reference a recipe; a referencedRecipe field appears (row ids also shift)"
+ ],
+ "test_plain_update_and_copy": [
+  "announced",
+  "Ingredients can reference a recipe; a referencedRecipe field appears (row ids also shift)"
+ ],
+ "test_self_reference": [
+  "announced",
+  "Ingredients can reference a recipe; a referencedRecipe field appears (row ids also shift)"
+ ],
+ "test_sub_recipe": [
+  "announced",
+  "Ingredients can reference a recipe; a referencedRecipe field appears (row ids also shift)"
+ ]
+}

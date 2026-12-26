@@ -1,0 +1,54 @@
+{
+ "Probe::test_missing": [
+  "not mentioned",
+  "A missing logo now redirects to login instead of 404"
+ ],
+ "Probe::test_png": [
+  "not mentioned",
+  "Serving a PNG logo now fails with 500"
+ ],
+ "Probe::test_svg_broken": [
+  "announced",
+  "SVG logos with scripts or event handlers are now refused"
+ ],
+ "Probe::test_svg_comment": [
+  "not mentioned",
+  "Ordinary SVG logos are now refused too (for example for the viewBox attribute)"
+ ],
+ "Probe::test_svg_gradient": [
+  "not mentioned",
+  "Ordinary SVG logos are now refused too (for example for the viewBox attribute)"
+ ],
+ "Probe::test_svg_inkscape": [
+  "not mentioned",
+  "Ordinary SVG logos are now refused too (for example for the viewBox attribute)"
+ ],
+ "Probe::test_svg_jslink": [
+  "announced",
+  "SVG logos with scripts or event handlers are now refused"
+ ],
+ "Probe::test_svg_metadata": [
+  "not mentioned",
+  "Ordinary SVG logos are now refused too (for example for the viewBox attribute)"
+ ],
+ "Probe::test_svg_onload": [
+  "announced",
+  "SVG logos with scripts or event handlers are now refused"
+ ],
+ "Probe::test_svg_plain": [
+  "not mentioned",
+  "Ordinary SVG logos are now refused too (for example for the viewBox attribute)"
+ ],
+ "Probe::test_svg_script": [
+  "announced",
+  "SVG logos with scripts or event handlers are now refused"
+ ],
+ "Probe::test_svg_style": [
+  "announced",
+  "SVG logos with scripts or event handlers are now refused"
+ ],
+ "Probe::test_svg_version": [
+  "not mentioned",
+  "Ordinary SVG logos are now refused too (for example for the viewBox attribute)"
+ ]
+}

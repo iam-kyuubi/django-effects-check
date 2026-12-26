@@ -1,7 +1,7 @@
 """Run the probes of one app on both versions and report one finding per probe. usage: probe.py <app> [name ...]
 A probe file is probes/<round>-<app>-<i>.py; its first line is `# dir: <folder of the app's tests it lives in>`."""
 import ast
-import difflib, json, os, re, shutil, subprocess, sys, time, types
+import difflib, functools, json, os, re, shutil, subprocess, sys, time, types
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -96,6 +96,15 @@ def flat(v, path=""):
 SKIP = {"django_session", "django_content_type", "django_migrations", "auth_permission"}
 
 
+def squeeze(v):
+    """A mail client shows any run of spaces and new lines as one, so a re-indented template is not a change."""
+    if isinstance(v, str):
+        return re.sub(r"\s+", " ", v)
+    if isinstance(v, dict):
+        return {k: squeeze(x) for k, x in v.items()}
+    return [squeeze(x) for x in v] if isinstance(v, list) else v
+
+
 def facts(t):
     out = [] if t["outcome"] == "passed" else ["probe itself failed: " + re.sub(r"0x[0-9a-f]+|:\d+:", "", (t["err"] or "")[-300:])]
     seen = Counter()
@@ -118,7 +127,7 @@ def facts(t):
         for k in ("out", "error"):
             if u.get(k) is not None:
                 out += list(flat(u[k], p + " " + k))
-        out += [p + " mail " + json.dumps(m, sort_keys=True, ensure_ascii=False)[:3000] for m in u.get("mail", [])]
+        out += [p + " mail " + json.dumps(squeeze(m), sort_keys=True, ensure_ascii=False)[:3000] for m in u.get("mail", [])]
         out += [p + " mock " + json.dumps(m, sort_keys=True, ensure_ascii=False)[:3000] for m in u.get("mock", [])]
         for tb, ch in (u.get("rows") or {}).items():
             if tb in SKIP or "skipped" in ch:
@@ -135,6 +144,18 @@ def KEY(f):
     return re.split(r" = | [|] |\s[{]", f, maxsplit=1)[0]
 
 
+def mask(f, g):
+    """Hide the parts that differ and keep the rest of the line: a random value must not take a real field down with it."""
+    a, b = TOK.findall(f), TOK.findall(g)
+    if len(a) == len(b):  # the usual case, and far cheaper than aligning
+        return "".join(p if p == q else "<varies>" for p, q in zip(a, b))
+    m = difflib.SequenceMatcher(None, a, b, autojunk=False) if len(a) + len(b) < 4000 else None  # aligning is quadratic
+    if not m or m.ratio() < 0.5:
+        return KEY(f) + " <varies>"
+    out = "".join("".join(a[i1:i2]) if op == "equal" else "<varies>" for op, i1, i2, j1, j2 in m.get_opcodes())
+    return re.sub(r"<varies>(?:[_-]?<varies>)+", "<varies>", out)
+
+
 def steady(x, y):
     """Two runs of the same code with different random seeds. Whatever changes between them is random, so it is masked."""
     if x == y:
@@ -147,11 +168,7 @@ def steady(x, y):
         for f, g in zip(x[i1:i2], y[j1:j2]):
             if f != g:
                 masked += 1
-                a, b = TOK.findall(f), TOK.findall(g)
-                if len(a) != len(b):
-                    f = KEY(f) + " <varies>"
-                else:
-                    f = "".join(p if p == q else "<varies>" for p, q in zip(a, b))
+                f = mask(f, g)
             out.append(f)
     return Counter(out), masked
 
@@ -162,6 +179,7 @@ def tidy(s):
 
 
 NOW = re.compile(r"(2026-12-16[T ]10:0[0-4]):\d\d(?:\.\d+)?|(datetime\.datetime\(2026, 12, 16, 10, [0-4])(?:, \d+)*|\b17974152\d\d(?:\.\d+)?\b")
+TEMP = re.compile(r"(?<=/)tmp[a-z0-9_]{8}(?![a-z0-9_])")  # tempfile names: random, sometimes with "_" inside
 JWT = re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]+")
 
 
@@ -172,6 +190,7 @@ def clock(s):
 
 def clean(v):
     if isinstance(v, str):
+        v = TEMP.sub("tmp<random>", v)
         return clock(tidy(v)) if TICK else tidy(v)
     if isinstance(v, dict):
         return {k: clean(x) for k, x in v.items()}
@@ -205,11 +224,24 @@ def cancel(gone, came):
     return left, came
 
 
+@functools.lru_cache(maxsize=None)
+def pieces(x):
+    return tuple(re.findall(r"<varies>|[A-Za-z0-9]+|[^A-Za-z0-9]", x))
+
+
 def alike(f, g):
     if f.endswith(" <varies>") or g.endswith(" <varies>"):
         return KEY(f.removesuffix(" <varies>")) == KEY(g.removesuffix(" <varies>"))
-    a, b = (re.findall(r"<varies>|[A-Za-z0-9]+|[^A-Za-z0-9]", x) for x in (f, g))
-    return len(a) == len(b) and all(p == q or "<varies>" in (p, q) for p, q in zip(a, b))
+    a, b = pieces(f), pieces(g)
+    if len(a) == len(b) and all(p == q or "<varies>" in (p, q) for p, q in zip(a, b)):
+        return True
+    return any(covers(x, y) for x, y in ((f, g), (g, f)))
+
+
+def covers(x, y):
+    """Does y read as x, with something short in each masked place? The ends are checked first: most pairs fail there."""
+    parts = x.split("<varies>")
+    return len(y) < 4000 and y.startswith(parts[0]) and y.endswith(parts[-1]) and bool(re.fullmatch("[^,{}]*?".join(map(re.escape, parts)), y))
 
 
 FIRST = [re.compile(x) for x in (r"^probe itself failed| error = | error \| |\.raised = ", r" response\.status = ", r" (mail|mock) \{", r" db \w+ (add|del|upd) ")]

@@ -42,5 +42,9 @@
  "Probe::test_split_delete_fail": [
   "announced",
   "Archive serial numbers are now carried over or released during PDF operations"
+ ],
+ "Probe::test_split_keep": [
+  "announced",
+  "Archive serial numbers are now carried over or released during PDF operations"
  ]
 }

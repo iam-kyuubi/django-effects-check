@@ -39,13 +39,21 @@ broken probes and probing unreached lines.
 
 ## What went wrong in the tool
 
-- **A finding shows at most 40 lines a side.** On `recipes-8` this cut off the 500 itself; I labelled that finding from the visible lines and
-  described it wrongly. Errors and status changes must come first.
-- **The checkout path is not masked.** On `recipes-8` an error message containing `/tmp/gate/old/...` differs from `.../new/...` for that reason
-  only. That is the false finding.
-- Big data changes (`mealie-13`) give hundreds of lines; row ids that shift show up as differences.
+- A finding showed the first 40 lines a side. On `recipes-8` this cut off the 500 itself; I labelled that finding from the visible lines and
+  described it wrongly.
+- The checkout path was not masked. On `recipes-8` an error quoting `/tmp/gate/old/...` differed from `.../new/...` for that reason only. That
+  is the false finding.
+- Big data changes (`mealie-13`) gave hundreds of alike lines.
 - Many first-round probes did not run at all (missing fixtures, import order, mail settings). An agent in a real loop would see that and retry;
   here there were three rounds at most.
+
+## Fixed afterwards
+
+The first three: errors and statuses come first, the checkout path is masked, and a run of alike lines is shown three times and then counted.
+The same probes were run again on GitHub. The score above is from before the fixes and was not recomputed as a new attempt: the same probes
+gave findings in the same places, except one more on `paperless-ngx-17` (`test_split_keep`, a renamed field). It is caused by the change, so
+the earlier run missed it: **the same probe can miss a difference in one run and show it in the next.** Not yet explained. On `recipes-8` the
+500 is now the first thing listed, and the lines that differed only by path are gone.
 
 ## Limits
 

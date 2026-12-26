@@ -11,7 +11,7 @@ index 640d278..5e9fb31 100644
  ### Bug Fixes
  - Fix the rate limiting of logins where the email address contains multiple "@" symbols
 diff --git a/hc/api/views.py b/hc/api/views.py
-index 1f4091c..4156e8a 100644
+index 1f4091c..08211b3 100644
 --- a/hc/api/views.py
 +++ b/hc/api/views.py
 @@ -1,13 +1,14 @@
@@ -46,7 +46,7 @@ index 1f4091c..4156e8a 100644
  from pydantic_core import PydanticCustomError
  
  from hc.accounts.models import Profile, Project
-@@ -58,6 +66,30 @@ def guess_kind(schedule: str) -> str:
+@@ -58,6 +66,32 @@ def guess_kind(schedule: str) -> str:
      return "oncalendar"
  
  
@@ -71,31 +71,33 @@ index 1f4091c..4156e8a 100644
 +    return v
 +
 +
-+Duration = Annotated[td, BeforeValidator(parse_duration)]
++# The order matters: the range limits must come before BeforeValidator,
++# otherwise pydantic cannot apply them to the timedelta
++Duration = Annotated[td, Field(ge=60, le=31536000), BeforeValidator(parse_duration)]
 +
 +
  class Spec(BaseModel):
      channels: str | None = None
      desc: str | None = Field(None, max_length=10000)
-@@ -66,7 +98,7 @@ class Spec(BaseModel):
+@@ -66,7 +100,7 @@ class Spec(BaseModel):
      filter_body: bool | None = None
      filter_http_body: bool | None = None
      filter_default_fail: bool | None = None
 -    grace: td | None = Field(None, ge=60, le=31536000)
-+    grace: Duration | None = Field(None, ge=60, le=31536000)
++    grace: Duration | None = None
      manual_resume: bool | None = None
      methods: Literal["", "POST"] | None = None
      name: str | None = Field(None, max_length=100)
-@@ -77,7 +109,7 @@ class Spec(BaseModel):
+@@ -77,7 +111,7 @@ class Spec(BaseModel):
      subject_fail: str | None = Field(None, max_length=200)
      success_kw: str | None = Field(None, max_length=200)
      tags: str | None = Field(None, max_length=500)
 -    timeout: td | None = Field(None, ge=60, le=31536000)
-+    timeout: Duration | None = Field(None, ge=60, le=31536000)
++    timeout: Duration | None = None
      tz: str | None = None
      unique: list[Literal["name", "slug", "tags", "timeout", "grace"]] | None = None
  
-@@ -92,13 +124,6 @@ class Spec(BaseModel):
+@@ -92,13 +126,6 @@ class Spec(BaseModel):
                  data[k] = 0.0
          return data
  
@@ -109,7 +111,7 @@ index 1f4091c..4156e8a 100644
      @field_validator("tz")
      @classmethod
      def check_tz(cls, v: str) -> str:
-@@ -131,15 +156,6 @@ class Spec(BaseModel):
+@@ -131,15 +158,6 @@ class Spec(BaseModel):
  
          return v
  
@@ -125,7 +127,7 @@ index 1f4091c..4156e8a 100644
      @field_validator(
          "desc",
          "failure_kw",
-@@ -156,6 +172,15 @@ class Spec(BaseModel):
+@@ -156,6 +174,15 @@ class Spec(BaseModel):
              raise PydanticCustomError("nul", "null characters are not allowed")
          return v
  

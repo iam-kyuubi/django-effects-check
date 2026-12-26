@@ -1,5 +1,6 @@
 # dir: hc/api/tests
 import json
+from uuid import UUID
 
 import pytest
 
@@ -45,7 +46,8 @@ def test_huge_int_timeout(client, project):
 
 @pytest.mark.django_db
 def test_update_values(client, project):
-    check = Check.objects.create(project=project, name="a")
+    code = UUID("11111111-1111-1111-1111-111111111111")
+    check = Check.objects.create(project=project, name="a", code=code)
     url = f"/api/v3/checks/{check.code}"
     for data in [
         {"timeout": "5m", "grace": "2h"},

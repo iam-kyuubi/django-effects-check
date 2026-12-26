@@ -303,7 +303,8 @@ def one(repo, app, c, src, outdir):
     od.mkdir(parents=True, exist_ok=True)
     try:
         old, new = run.checkout(repo, c, app)
-        d = re.match(r"# dir: (\S+)", src.read_text(encoding="utf8"))[1]
+        m = re.match(r"# dir: (\S+)", src.read_text(encoding="utf8"))
+        d = m[1] if m else "."
         for w in (old, new):
             (w / d).mkdir(parents=True, exist_ok=True)
             shutil.copy(src, w / d / "test_zz_probe.py")

@@ -103,6 +103,8 @@ def checkout(repo, c, app):
         else:
             sh("git", "-C", str(d), "checkout", "-f", "--detach", rev)
         sh("git", "-C", str(d), "clean", "-fdxq", "-e", "node_modules", "-e", "event-samples")
+        for f in APPS[app].get("copy", []):  # ignored files the settings need
+            shutil.copy(Path(APPS[app]["source"]) / f, d / f)
     if os.environ.get("GATE_TESTS") == "head":  # exploratory run: the change's own tests on both versions
         src, dst, a, b = new, old, c["head"], c["base"]
     else:

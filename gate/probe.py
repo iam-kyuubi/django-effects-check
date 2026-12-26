@@ -202,7 +202,8 @@ def load(p, root=None):
     """The two versions sit in different folders. A message that quotes the folder is not a difference."""
     if not p.exists():
         return {}
-    lines = (l.replace(str(root), "<repo>") if root else l for l in open(p, encoding="utf8"))
+    forms = {str(root), Path(str(root)).as_posix(), json.dumps(str(root))[1:-1]} if root else ()  # Windows writes a path three ways
+    lines = (functools.reduce(lambda l, f: l.replace(f, "<repo>"), sorted(forms, key=len, reverse=True), l) for l in open(p, encoding="utf8"))
     return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in lines)}
 
 

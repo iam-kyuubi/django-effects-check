@@ -310,7 +310,7 @@ def one(repo, app, c, src, outdir):
             p = od / (side + "-reach.json")
             got = json.loads(p.read_text()) if p.exists() else {}
             root = str(old if side == "o1" else new) + os.sep
-            got = {k.removeprefix(root): v for k, v in got.items()}
+            got = {k.removeprefix(root).replace(os.sep, "/"): v for k, v in got.items()}
             m = {f: sorted(set(v) - set(got.get(f, []))) for f, v in want.items()}
             res["not_reached"][side[0]] = {f: v for f, v in m.items() if v}
         res["changed"] = [sum(map(len, lo.values())), sum(map(len, ln.values()))]

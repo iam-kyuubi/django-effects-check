@@ -180,6 +180,7 @@ def tidy(s):
 
 NOW = re.compile(r"(2026-12-16[T ]10:0[0-4]):\d\d(?:\.\d+)?|(datetime\.datetime\(2026, 12, 16, 10, [0-4])(?:, \d+)*|\b17974152\d\d(?:\.\d+)?\b")
 TEMP = re.compile(r"(?<=/)tmp[a-z0-9_]{8}(?![a-z0-9_])")  # tempfile names: random, sometimes with "_" inside
+BCRYPT = re.compile(r"(\$2[aby]\$\d\d\$)[./A-Za-z0-9]{53}")  # random salt; the algorithm and cost stay comparable
 JWT = re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]+")
 
 
@@ -190,7 +191,7 @@ def clock(s):
 
 def clean(v):
     if isinstance(v, str):
-        v = TEMP.sub("tmp<random>", v)
+        v = BCRYPT.sub(r"\1<random>", TEMP.sub("tmp<random>", v))
         return clock(tidy(v)) if TICK else tidy(v)
     if isinstance(v, dict):
         return {k: clean(x) for k, x in v.items()}

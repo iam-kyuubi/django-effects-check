@@ -51,9 +51,14 @@ broken probes and probing unreached lines.
 
 The first three: errors and statuses come first, the checkout path is masked, and a run of alike lines is shown three times and then counted.
 The same probes were run again on GitHub. The score above is from before the fixes and was not recomputed as a new attempt: the same probes
-gave findings in the same places, except one more on `paperless-ngx-17` (`test_split_keep`, a renamed field). It is caused by the change, so
-the earlier run missed it: **the same probe can miss a difference in one run and show it in the next.** Not yet explained. On `recipes-8` the
-500 is now the first thing listed, and the lines that differed only by path are gone.
+gave findings in the same places, except one more on `paperless-ngx-17`, which led to the next item. On `recipes-8` the 500 is now the first
+thing listed, and the lines that differed only by path are gone.
+
+**The same probe could miss a difference in one run and show it in the next.** Cause: a temporary file name with an `_` in it changed how many
+pieces a line split into, and the masking then hid the whole line, a renamed field included. Fixed: temporary names and password salts are
+replaced by name, and masking hides only the parts that differ. Recovering those lines also showed whitespace-only differences in mail HTML,
+which are now ignored. On the recorded results of the reruns, the same probes now give findings in the same places (checked on three runs).
+Randomness of a shape not seen yet could still hide or invent a line.
 
 ## Limits
 

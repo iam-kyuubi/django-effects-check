@@ -36,6 +36,15 @@ separate fresh agent marks them; I check its marks and report where I disagree.
 The tool is worth keeping in this form if it finds the break in **at least two cases more** than reading does, and in at least half the cases.
 If reading does as well, the probes are not earning their cost and the design changes.
 
+## Filter result and one change to the plan (before any arm ran)
+
+Uncaught by the suites: 8 of 15 (helpdesk-5, healthchecks-8, mealie-11, mealie-13, paperless-ngx-16, -17, -21, pretix-1). Failing tests that were
+new or renamed in the breaking commit did not pass on the old side, so by the rule they do not count.
+
+The pick gave six, one of them `mealie`. **Mealie is not a Django project** and the tool under test only runs on Django; the design missed this.
+It is dropped, which leaves five: helpdesk-5, pretix-1, healthchecks-8, paperless-ngx-16, paperless-ngx-17. The bar becomes: at least two cases
+more than reading, and at least three of five.
+
 ## Limits known in advance
 
 - Six cases at most: a direction, not a rate.

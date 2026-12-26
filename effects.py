@@ -79,6 +79,9 @@ def check(a):
         die("nothing differs from " + a.base)
     run.APPS[APP] = dict(kind="django", settings=settings_of(folder), cwd=sub.as_posix(), env={},
                          copy=[(sub / f).as_posix() for f in LOCAL_FILES if (folder / f).exists()], source=str(repo))
+    prep = folder / ".effects" / "prep"  # a shell command each fresh checkout needs, such as creating data folders
+    if prep.exists():
+        run.APPS[APP]["prep"] = prep.read_text(encoding="utf8").strip()
     out = folder / ".effects" / "out"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)

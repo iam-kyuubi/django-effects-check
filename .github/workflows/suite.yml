@@ -1,0 +1,36 @@
+name: suite
+# Filter of PROTOCOL-TRIAL2: does the project's own suite notice the breaking change?
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'JSON list of ids from breaks_set.json'}
+permissions: {contents: read}
+jobs:
+  one:
+    name: ${{ matrix.id }} ${{ matrix.side }}${{ matrix.rep }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {id: "${{ fromJSON(inputs.ids) }}", side: [base, head], rep: [1, 2]}
+    env: {SECRET_KEY: dummy-key, DB: sqlite}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: false}
+      - name: Run
+        env: {CID: "${{ matrix.id }}", SIDE: "${{ matrix.side }}"}
+        run: |
+          app=$(echo $CID | sed 's/-[0-9]*$//')
+          rev=$(python3 -c "import json;print(next(c['$SIDE'] for c in json.load(open('breaks_set.json')) if c['id']=='$CID'))")
+          export CAND_HEAD=$rev
+          bash gate/setup.sh $app > /tmp/setup.log 2>&1 || { tail -c 1500 /tmp/setup.log; exit 1; }
+          VIRTUAL_ENV=/tmp/env uv pip install -q pytest-xdist pytest-timeout
+          if [ $app = healthchecks ] || [ $app = babybuddy ]; then export GATE_ARGV=test; fi
+          mkdir -p out; cd /tmp/src/$app && git checkout -q -f $rev
+          /tmp/env/bin/python $GITHUB_WORKSPACE/gate/suite.py $app $GITHUB_WORKSPACE/out/$CID-$SIDE-${{ matrix.rep }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "suite-${{ matrix.id }}-${{ matrix.side }}-${{ matrix.rep }}", path: out, retention-days: 14}

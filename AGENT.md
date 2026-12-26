@@ -50,6 +50,7 @@ Use the project's own Python. It compares with `HEAD`; if you have committed, ad
 
 - `NOT CHECKED`: the probe is broken or did nothing. Fix it.
 - `NOT REACHED`: no probe ran these changed lines. Add one that does.
+- A probe you expected to differ and that is not listed: look it up in `.effects/out/findings.json` before you trust it.
 
 Repeat until both are gone, at most three rounds. What is still unchecked after that stays in the report.
 

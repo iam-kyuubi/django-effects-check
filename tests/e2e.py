@@ -16,7 +16,7 @@ INSTALLED_APPS = ["shop"]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": "db.sqlite3"}}
 USE_TZ = True
 ''',
-    "conf/urls.py": 'from django.urls import path\nfrom shop import views\nurlpatterns = [path("order/", views.order)]\n',
+    "conf/urls.py": 'from django.urls import path\nfrom shop import views\nurlpatterns = [path("order/", views.order), path("item/<uuid:key>/", views.item)]\n',
     "shop/__init__.py": "",
     "shop/models.py": '''from django.db import models
 
@@ -29,6 +29,10 @@ class Order(models.Model):
 from django.http import JsonResponse
 
 from shop.models import Order
+
+
+def item(request, key):
+    return JsonResponse({"state": "ok"})
 
 
 def order(request):
@@ -56,6 +60,11 @@ import pytest
 def test_order(client):
     for q in ("2", "20", "0"):
         client.get("/order/?qty=" + q)
+
+
+def test_item(client):
+    import os, uuid
+    client.get("/item/%s/" % uuid.UUID(bytes=os.getpid().to_bytes(16, "big")))  # differs between the two runs of the same code
 '''
 
 
@@ -84,7 +93,7 @@ def main():
     # the change, left uncommitted: a discount (announced) that also lets a quantity of 0 through (not announced)
     write(root, "shop/pricing.py", "def total(qty):\n    return qty * 9 if qty >= 10 else qty * 10\n")  # new, untracked
     views = root / "shop/views.py"
-    views.write_text(views.read_text().replace("qty < 1", "qty < 0").replace("total=qty * 10", "total=total(qty)").replace("from shop.models import Order\n", "from shop.models import Order\nfrom shop.pricing import total\n"))
+    views.write_text(views.read_text().replace('"state": "ok"', '"state": "gone"').replace("qty < 1", "qty < 0").replace("total=qty * 10", "total=total(qty)").replace("from shop.models import Order\n", "from shop.models import Order\nfrom shop.pricing import total\n"))
 
     effects = (sys.executable, str(EFFECTS))
     run(*effects, "init", cwd=root)
@@ -94,11 +103,12 @@ def main():
     out = run(*effects, "check", cwd=root)
     assert "status = 400" in out and "status = 200" in out, "the unannounced break is missing"
     assert "body.total = 200" in out and "body.total = 180" in out, "the announced change is missing"
+    assert 'body.state = "gone"' in out, "a change behind a random id in the URL is missing"
     assert "NOT CHECKED" not in out and "NOT REACHED" not in out, out
     assert run(*git, "status", "--porcelain", cwd=root) == status, "the working tree or index changed"
     assert run(*git, "worktree", "list", cwd=root).count("\n") == 1, "a worktree was left behind"
     run(*effects, "report", cwd=root, want=2)  # no label yet
-    write(root, ".effects/labels.json", json.dumps({"test_order::test_order": ["not mentioned", "A quantity of 0 is now accepted"]}))
+    write(root, ".effects/labels.json", json.dumps({"test_order::test_order": ["not mentioned", "A quantity of 0 is now accepted"], "test_order::test_item": ["announced", "Items are gone"]}))
     out = run(*effects, "report", cwd=root, want=1)
     assert "NOT mentioned" in out and "A quantity of 0 is now accepted" in out
     print("OK")

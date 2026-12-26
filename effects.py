@@ -131,7 +131,8 @@ def unreached(results):
 
 
 def lines_of(p):
-    return ["    - " + x for x in p["only_old"]] + ["    + " + x for x in p["only_new"]]
+    both = [("-", x) for x in p["only_old"]] + [("+", x) for x in p["only_new"]]
+    return ["    %s %s" % s for s in sorted(both, key=lambda s: (s[1].startswith("..."), probe.rank(s[1])))]
 
 
 def show(results):
@@ -169,7 +170,7 @@ def report(a):
         if by_sentence:
             print("\n# " + head)
         for sentence, keys in by_sentence.items():
-            print("\n* %s  (%d probes, e.g. %s)" % (sentence, len(keys), keys[0]))
+            print("\n* %s  (%d probe%s, e.g. %s)" % (sentence, len(keys), "s" * (len(keys) > 1), keys[0]))
             if want == "not mentioned":
                 unsaid += 1
                 print("\n".join(x[:200] for x in lines_of(diff[keys[0]])[:6]))
@@ -177,6 +178,8 @@ def report(a):
     if left:
         print("\n# Not checked")
         print("\n".join("* " + x[:400] for x in left))
+    else:
+        print("\n# Not checked\n* every probe ran and every changed line in a function was reached")
     if not diff and not left:
         print("No difference in what the probes did. This says nothing about behaviour they do not exercise.")
     sys.exit(1 if unsaid else 0)

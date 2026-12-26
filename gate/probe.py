@@ -105,14 +105,32 @@ def squeeze(v):
     return [squeeze(x) for x in v] if isinstance(v, list) else v
 
 
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+SECRET = re.compile(r"[A-Za-z0-9_-]{24,}")
+
+
+def name_of(u):
+    """What a line is called. It must read the same in every run, and say which request it was."""
+    label = SECRET.sub("<token>", UUID.sub("<id>", u["label"]))
+    req = u.get("req") or {}
+    sent = "" if "multipart" in (req.get("ctype") or "") else (req.get("body") or req.get("query") or "")
+    sent = re.sub(r'[\s{}"|]', "", SECRET.sub("<token>", UUID.sub("<id>", sent)))[:60]
+    return label + (" [%s]" % sent if sent else "")
+
+
+def rank(f):
+    return next((i for i, r in enumerate(FIRST) if r.search(f[:300])), len(FIRST))
+
+
 def facts(t):
     out = [] if t["outcome"] == "passed" else ["probe itself failed: " + re.sub(r"0x[0-9a-f]+|:\d+:", "", (t["err"] or "")[-300:])]
     seen = Counter()
     for u in t["units"]:
         if u["kind"] == "test":
             continue
-        seen[u["label"]] += 1
-        p = "%s #%d" % (u["label"], seen[u["label"]])
+        label = name_of(u)
+        seen[label] += 1
+        p = "%s #%d" % (label, seen[label])
         r = dict(u.get("resp") or {})
         b = r.pop("body", None)
         if isinstance(b, dict) and "t" in b:
@@ -252,7 +270,6 @@ LIMIT, SAME = 40, 3
 
 def brief(lines):
     """What a reader has room for: errors and statuses first, then effects, then content; a long run of alike lines is counted, not listed."""
-    rank = lambda f: next((i for i, r in enumerate(FIRST) if r.search(f[:300])), len(FIRST))
     out, seen = [], Counter()
     for f in sorted(lines, key=rank):
         shape = (rank(f), re.sub(r"\d+", "N", KEY(f)))
@@ -275,7 +292,7 @@ def compare(od, old=None, new=None):
         noisy = na + nb
         gone, came = cancel(list((A - B).elements()), list((B - A).elements()))
         bad = [x[name]["outcome"] != "passed" for x in (a1, b1)]
-        state = "probe broken" if all(bad) else ("different" if gone or came else ("nothing worked" if idle(a1[name]) and idle(b1[name]) else "same"))
+        state = "probe broken" if all(bad) else ("different" if gone or came else ("nothing worked" if idle(a1[name]) and idle(b1[name]) else "mostly random, not compared" if noisy > sum(A.values()) else "same"))
         out.append({"probe": name, "state": state, "facts": sum(A.values()), "noisy": noisy, "only_old": brief(gone), "only_new": brief(came), "n": len(gone) + len(came), "err": [x[name]["err"] for x in (a1, b1)] if any(bad) else None})
     return out
 

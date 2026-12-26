@@ -178,10 +178,12 @@ def clean(v):
     return [clean(x) for x in v] if isinstance(v, list) else v
 
 
-def load(p):
+def load(p, root=None):
+    """The two versions sit in different folders. A message that quotes the folder is not a difference."""
     if not p.exists():
         return {}
-    return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in open(p, encoding="utf8"))}
+    lines = (l.replace(str(root), "<repo>") if root else l for l in open(p, encoding="utf8"))
+    return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in lines)}
 
 
 def idle(t):
@@ -210,8 +212,27 @@ def alike(f, g):
     return len(a) == len(b) and all(p == q or "<varies>" in (p, q) for p, q in zip(a, b))
 
 
-def compare(od):
-    a1, a2, b1, b2 = (load(od / (x + ".jsonl")) for x in ("o1", "o2", "n1", "n2"))
+FIRST = [re.compile(x) for x in (r"^probe itself failed| error = | error \| |\.raised = ", r" response\.status = ", r" (mail|mock) \{", r" db \w+ (add|del|upd) ")]
+LIMIT, SAME = 40, 3
+
+
+def brief(lines):
+    """What a reader has room for: errors and statuses first, then effects, then content; a long run of alike lines is counted, not listed."""
+    rank = lambda f: next((i for i, r in enumerate(FIRST) if r.search(f[:300])), len(FIRST))
+    out, seen = [], Counter()
+    for f in sorted(lines, key=rank):
+        shape = (rank(f), re.sub(r"\d+", "N", KEY(f)))
+        seen[shape] += 1
+        if rank(f) < 2 or seen[shape] <= SAME:
+            out.append((shape, f))
+    shown = [f for _, f in out[:LIMIT]]
+    listed = Counter(shape for shape, _ in out[:LIMIT])
+    rest = ["... %d more like: %s" % (n - listed[k], k[1][:200]) for k, n in seen.most_common() if n > listed[k]]
+    return shown + rest[:10]
+
+
+def compare(od, old=None, new=None):
+    a1, a2, b1, b2 = (load(od / (x + ".jsonl"), old if x[0] == "o" else new) for x in ("o1", "o2", "n1", "n2"))
     out = []
     for name in sorted(set(a1) | set(b1)):
         if not all(name in x for x in (a1, a2, b1, b2)):
@@ -221,7 +242,7 @@ def compare(od):
         gone, came = cancel(list((A - B).elements()), list((B - A).elements()))
         bad = [x[name]["outcome"] != "passed" for x in (a1, b1)]
         state = "probe broken" if all(bad) else ("different" if gone or came else ("nothing worked" if idle(a1[name]) and idle(b1[name]) else "same"))
-        out.append({"probe": name, "state": state, "facts": sum(A.values()), "noisy": noisy, "only_old": gone[:40], "only_new": came[:40], "n": len(gone) + len(came), "err": [x[name]["err"] for x in (a1, b1)] if any(bad) else None})
+        out.append({"probe": name, "state": state, "facts": sum(A.values()), "noisy": noisy, "only_old": brief(gone), "only_new": brief(came), "n": len(gone) + len(came), "err": [x[name]["err"] for x in (a1, b1)] if any(bad) else None})
     return out
 
 
@@ -249,7 +270,7 @@ def one(repo, app, c, src, outdir):
         res["bad"] = {k: r["tail"] for k, r in runs.items() if r["code"] not in (0, 1)}
         global TICK
         TICK = run.APPS[app]["kind"] != "django"  # only these run with a moving clock
-        res["probes"] = compare(od)
+        res["probes"] = compare(od, old, new)
         res["not_reached"] = {}
         for side, want in (("o1", lo), ("n1", ln)):
             p = od / (side + "-reach.json")

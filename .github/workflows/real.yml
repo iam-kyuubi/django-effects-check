@@ -1,0 +1,30 @@
+name: real
+# The tool as a developer would run it, on two real projects: the old commit checked out, the breaking change left uncommitted.
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: {id: [recipes-0, healthchecks-8]}
+    env:  # what healthchecks needs to run its tests; a developer has these in their shell
+      SECRET_KEY: dummy-key
+      DB: sqlite
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: false}
+      - name: Run
+        env: {CID: "${{ matrix.id }}"}
+        run: |
+          app=$(echo $CID | sed 's/-[0-9]*$//')
+          read base head < <(python3 -c "import json;c=next(c for c in json.load(open('breaks_set.json')) if c['id']=='$CID');print(c['base'],c['head'])")
+          export CAND_HEAD=$head
+          bash gate/setup.sh $app > /tmp/setup.log 2>&1 || { tail -c 1500 /tmp/setup.log; exit 1; }
+          cd /tmp/src/$app
+          git checkout -q -f $head && git reset -q $base
+          mkdir -p .effects/probes && cp $GITHUB_WORKSPACE/probes/breaks-$CID.py .effects/probes/
+          /tmp/env/bin/python $GITHUB_WORKSPACE/effects.py check | cut -c1-200 | head -60

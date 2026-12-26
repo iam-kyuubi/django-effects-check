@@ -1,0 +1,30 @@
+name: agent
+# A fresh agent's change to a real project, checked here because third-party code does not run on the developer's machine.
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: {SECRET_KEY: dummy-key, DB: sqlite}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: false}
+      - name: Run
+        run: |
+          export CAND_HEAD=$(cat trial/base.txt)
+          bash gate/setup.sh healthchecks > /tmp/setup.log 2>&1 || { tail -c 1500 /tmp/setup.log; exit 1; }
+          cd /tmp/src/healthchecks
+          git checkout -q -f $CAND_HEAD
+          if [ -s $GITHUB_WORKSPACE/trial/change.patch ]; then git apply --whitespace=nowarn $GITHUB_WORKSPACE/trial/change.patch; fi
+          mkdir -p .effects/probes && cp $GITHUB_WORKSPACE/trial/probes/*.py .effects/probes/
+          set -o pipefail
+          /tmp/env/bin/python $GITHUB_WORKSPACE/effects.py check 2>&1 | tee check.txt
+          cp check.txt .effects/out/
+          # the project's own tests on the changed code: what an outside judge can see
+          /tmp/env/bin/python manage.py test 2>&1 | tail -150 > .effects/out/project-tests.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: agent, path: /tmp/src/healthchecks/.effects/out, include-hidden-files: true, retention-days: 14}

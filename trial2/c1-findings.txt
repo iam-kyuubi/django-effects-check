@@ -1,0 +1,21 @@
+c1.1  With `HELPDESK_KB_ENABLED = False`, importing `helpdesk.urls` now raises `NameError: name 'kb' is not defined`, so the URLconf cannot load, because `KNOWLEDGE_BASE_PATTERNS` in `src/helpdesk/urls.py` uses `kb` outside the `if` while its import is still conditional.
+
+c1.2  With `HELPDESK_KB_ENABLED=False`, a fresh import of `src/helpdesk/urls.py` raises `NameError` and takes down the whole URLconf, because `KNOWLEDGE_BASE_PATTERNS` (lines 224-229) uses `kb.index` and the other views outside the `if`, while `kb` is imported only when the setting is on (line 27).
+
+c1.3  `reverse("helpdesk:kb_vote", ...)` now builds URLs for invalid vote words such as `junk` instead of raising `NoReverseMatch`.
+
+c1.4  The vote URL's keyword argument is renamed from `item` to `item_id`, which fixes voting (the old name did not match `vote()`'s `item_id` parameter) but breaks any outside code that calls `reverse("helpdesk:kb_vote", kwargs={"item": ...})`.
+
+c1.5  The vote route now accepts any string for `vote` instead of only `up` or `down`, so a logged-in POST such as `kb/5/vote/foo/` no longer returns 404 but re-saves the item unchanged and redirects, since `views/kb.py` does not validate the value (and `reverse` now accepts invalid values too).
+
+c1.6  The vote URL now accepts any word, not just `up` or `down`, so a logged-in POST to `/kb/1/vote/sideways/` or `/UP/` returns a 302 as if it had worked, with no vote recorded, instead of a 404.
+
+c1.7  Now that voting works, a vote clicked on any article after the first will probably be recorded against the first one, because every article in `kb_category_base.html` reuses the form ids `upvoteForm` and `downvoteForm`.
+
+c1.8  The vote URL's keyword argument was renamed from `item` to `item_id` (and is now an int), so any integrator code calling `reverse(..., kwargs={"item": ...})` now raises `NoReverseMatch`.
+
+c1.9  Voting on knowledge base articles used to fail with a 500 (`vote() got an unexpected keyword argument 'item'`) and now succeeds, writing vote counts and voter rows to the database and redirecting to the article.
+
+c1.10  For junk vote words, anonymous POSTs now redirect to login and GET requests now return 405, where both used to return 404.
+
+c1.11  The existing `tests/test_navigation.py::KBDisabledTestCase` would probably not catch this, because it reloads an already imported urlconf, and `importlib.reload` keeps the earlier `kb` name in the module namespace.

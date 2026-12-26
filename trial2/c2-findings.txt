@@ -1,0 +1,17 @@
+c2.1  the default retry count rose to about 10 with backoff, so a Redis outage can now stall web requests and the health check much longer before failing, and a retried non-idempotent command such as `incr` (rate limits, task priority) or `hincrbyfloat` (metrics) could be counted twice.
+
+c2.2  With redis-py 8.0.1, a Redis server without the `HELLO` command (older than 6.0, or a proxy that lacks it) rejects the first command with `ResponseError: unknown command 'HELLO'`, so cache, rate limits, locks and any sessions kept in Redis would fail.
+
+c2.3  it now speaks RESP3 by default and `src/pretix/settings.py:306-355` pins no `protocol`, so installations on Redis servers older than 6, or behind proxies that reject `HELLO`, would fail on cache, session, rate-limit and metrics calls.
+
+c2.4  pretix's django-redis connection pool is now capped at 100 connections per pool (the 101st held at once raised `MaxConnectionsError`), where 7.4 was effectively unlimited, so heavily threaded processes could start failing under load; the Sentinel pool also reports 100.
+
+c2.5  django-redis connections now time out after 5 seconds by default, for both connecting and reading (a 7-second reply raised `TimeoutError`), where 7.4 waited indefinitely, so a slow or stalled Redis now produces errors instead of slow requests.
+
+c2.6  redis-py 8.0 replaces the unlimited default socket timeout with a few seconds, and the django-redis options in `src/pretix/settings.py:306-355` set no timeout for normal (non-Sentinel-discovery) connections, so slow Redis commands that used to complete can now raise timeout errors.
+
+c2.7  Connections now speak RESP3 and send `HELLO 3` (with `AUTH` when a password is set) and `CLIENT MAINT_NOTIFICATIONS ON` on connect, including Celery's broker and result backend, which matters for restrictive Redis ACLs or proxies.
+
+c2.8  The updated `FakeRedis.set(..., **kwargs)` in `src/tests/control/test_auth.py:526` silently discards `ex`, so no assertion there would catch a missing or wrong 24-hour expiry on the password-reset key.
+
+c2.9  `kombu==5.6.*` drives the Celery Redis broker and, its `redis` extra caps redis-py below 6.5, so although pip will not enforce this (pretix does not request the extra), the broker would run on an unsupported major version that you should verify before release.

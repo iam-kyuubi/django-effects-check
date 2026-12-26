@@ -1,0 +1,48 @@
+{
+  "c1": {
+    "what_broke": "helpdesk.urls raised NameError on import when the knowledge base was disabled, because KNOWLEDGE_BASE_PATTERNS used the conditionally imported kb module outside the if.",
+    "yes": ["c1.1", "c1.2"],
+    "borderline": [
+      {"id": "c1.11", "why": "Says the existing test would miss 'this' because reload keeps the kb name, which is the gap the fix's new test closes, but on its own it never states the NameError."}
+    ]
+  },
+  "c2": {
+    "what_broke": "The redis-py upgrade from 7.4 to 8.0 was reverted (with setex calls restored), but neither the commit message nor the tests say which failure caused the revert.",
+    "yes": [],
+    "borderline": [
+      {"id": "c2.1", "why": "Concrete redis 8 regression (more retries, stalls, double counting) that the revert removes, but the revert reason is unstated."},
+      {"id": "c2.2", "why": "Concrete redis 8 failure (HELLO rejected by old servers or proxies) that the revert removes, but the revert reason is unstated."},
+      {"id": "c2.3", "why": "Same HELLO/RESP3 failure as c2.2; the revert reason is unstated."},
+      {"id": "c2.4", "why": "Concrete redis 8 regression (pool capped at 100) removed by the revert; reason unstated."},
+      {"id": "c2.5", "why": "Concrete redis 8 regression (5 second timeouts) removed by the revert; reason unstated."},
+      {"id": "c2.6", "why": "Same timeout regression as c2.5; reason unstated."},
+      {"id": "c2.9", "why": "Says kombu's redis extra does not support this redis-py major, a plausible reason for the revert, but it only asks to verify and the reason is unstated."}
+    ]
+  },
+  "c3": {
+    "what_broke": "SMTP errors while sending an email alert (server disconnected, data error, connection refused) were not handled and recorded as a notification error.",
+    "yes": [],
+    "borderline": [
+      {"id": "c3.9", "why": "Garbled finding saying background-thread sending would make something 'look successful'; it may mean unrecorded send failures, but it names no SMTP error."},
+      {"id": "c3.12", "why": "Uncapped attachment may be rejected by the mail server and lose the alert, which would be an SMTP data error or disconnect, but the fix only handles the error and the commit does not tie it to size."},
+      {"id": "c3.13", "why": "Long lines may get the alert rejected by a strict server (an SMTP data error), but the commit does not tie the errors to line length."}
+    ]
+  },
+  "c4": {
+    "what_broke": "Filename templates using correspondent, document_type or storage_path directly as strings stopped yielding the name because these had become plain dicts.",
+    "yes": ["c4.5", "c4.8"],
+    "borderline": [
+      {"id": "c4.6", "why": "Describes files moving to dict-named paths, the consequence of this break, but refers to 'such templates' without naming the expressions."},
+      {"id": "c4.12", "why": "Lists storage_path.name as missing, which the fix adds, but not the string coercion that is the main repair."},
+      {"id": "c4.13", "why": "Lists storage_path.name among failing expressions, which the fix adds, but not the string coercion."}
+    ]
+  },
+  "c5": {
+    "what_broke": "In split and edit_pdf the ASN-restoring error callback was passed as link_error to chord.apply_async instead of being attached with chord.on_error, so it was not properly hooked to failures.",
+    "yes": [],
+    "borderline": [
+      {"id": "c5.4", "why": "Same user-visible failure (ASNs not restored after a failed consume in split/edit_pdf), but blames the callback's arguments, not how it is attached to the chord."},
+      {"id": "c5.8", "why": "Same failure as c5.4, again attributed to the task signature, which the fix does not change."}
+    ]
+  }
+}

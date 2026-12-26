@@ -1,0 +1,33 @@
+c5.1  `edit_pdf(delete_original=True)` with more than one output document likewise clears the original's ASN and hands it to none of them.
+
+c5.2  A task queued before the upgrade that carries `skip_asn=True` would no longer be honoured after the field's rename to `skip_asn_if_exists`.
+
+c5.3  Split, or edit_pdf with several outputs, with delete-original strips the original's ASN and gives it to no new document (merge likewise drops all but one source ASN), so the trashed originals no longer carry their numbers.
+
+c5.4  The restore-on-failure callback never restores anything, because Celery passes it the task id where it expects the backup map, so after a failed consume in merge, split or edit_pdf the originals stay without their ASN.
+
+c5.5  ASN barcodes are no longer ignored on merged, split or edited output, so an unused barcode number is now assigned and, when originals are deleted, can override the handed-over ASN.
+
+c5.6  A merged, split or edited file that is then split on barcode separator pages now gives every part the same handed-over ASN, so later parts should be rejected as duplicates after the parent task has succeeded and the originals may already have been deleted.
+
+c5.7  Merge with `delete_originals=True` queues the merged file twice (once with the delete and restore callbacks, once bare), which should produce a duplicate, an ASN collision or a failed second consume, depending on which runs first.
+
+c5.8  `restore_archive_serial_numbers_task` is bound and takes `(backup, *args)`, so, exc, traceback)` ahead of `backup`, meaning an asynchronous consume failure does not restore the ASNs.
+
+c5.9  When barcode separator splitting applies to a merged or edited file, every child task receives the same handed-off `metadata.asn`, so only one can be consumed and the others fail the ASN check, while the parent's early successful exit still lets the originals be deleted.
+
+c5.10  In `merge()` (`src/documents/bulk_edit.py`) the old `else: consume_task.delay()` now belongs to the `try` rather than to `if delete_originals`, so a merge with `delete_originals=False` returns "OK" without ever queuing the merged document.
+
+c5.11  `split(delete_originals=True)` releases the original's ASN but never assigns it to any output (`from_document` does not copy it), so unless a barcode supplies one the number is lost and the trashed original no longer has it either.
+
+c5.12  Merge with a `metadata_document_id` whose file cannot be read still hands that document's ASN to the merged file without releasing it, so consumption should fail with "ASN already exists" after the other originals have already had their ASNs cleared.
+
+c5.13  For the same reason, `merge(delete_originals=True)` queues consumption twice (`apply_async` with callbacks, then `delay()`), so the second run can fail on the duplicate ASN or create a second merged document when there is no ASN.
+
+c5.14  Merge with `delete_originals=False` now queues nothing and still returns "OK", so no merged document is ever created, because the `else: consume_task.delay()` in `src/documents/bulk_edit.py` now belongs to the `try` rather than to `if delete_originals`.
+
+c5.15  In `merge(delete_originals=True)`, a `metadata_document_id` whose document was not merged (not in `doc_ids` results because it failed to open) still has its ASN handed off without being released, so consuming the merged file fails as a duplicate.
+
+c5.16  ASNs are released with a queryset `update()` before the replacement exists, which bypasses save signals (so probably no audit-log entry or ASN-based file rename) and leaves the numbers free for another upload to take meanwhile.
+
+c5.17  With `skip_asn` gone and `skip_asn_if_exists` left False when originals are deleted, a barcode in the merged or edited PDF now overrides the handed-off ASN, and one belonging to an unrelated document makes consumption fail where it was previously ignored.

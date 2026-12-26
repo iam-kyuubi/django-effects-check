@@ -1,0 +1,25 @@
+c4.1  `{{ document }}` used to render as a short "date correspondent title" string and now renders the whole dict, including the `content` field (the document's full text), into the path.
+
+c4.2  Because `validate_path` renders against the same restricted context, saving a storage path whose existing template uses a removed attribute is now rejected as "Invalid variable detected", including edits that resend the unchanged path.
+
+c4.3  Saving a storage path that uses the removed tag, custom field, note or attribute expressions now returns 400 "Invalid variable detected", including an edit of an already stored path where you only change its name and resend the path.
+
+c4.4  The storage path test endpoint now returns 400 for a document the user cannot view, but the UI's `testPath` subscription in `storage-path-edit-dialog.component.ts` has no error handler, so in that case (e.g. access revoked after the document was picked) the loading state is never cleared.
+
+c4.5  `{{ document.correspondent }}`, `{{ document.document_type }}`, `{{ document.storage_path }}` and `{{ document.owner }}` used to render the object's string form but now render a Python dict such as `{'name': ..., 'id': ...}` with no error, so files get garbage names and string comparisons against these objects silently stop matching.
+
+c4.6  From reading the code, existing documents that use such templates would have their files moved to the new default or dict-named path the next time their filename is recalculated, with no migration or warning.
+
+c4.7  `document.tags.all()`, `.first()` and `.count()` no longer work, so a filename template using them falls back to default naming (`a-b/T.pdf` became `0000001.pdf`).
+
+c4.8  `{{ document.correspondent }}`, `{{ document.document_type }}`, `{{ document.owner }}` and `{{ document.storage_path }}` now render as Python dicts instead of names, so templates using them still pass validation but silently produce paths like `{'name': 'Acme', 'id': 1}/T.pdf`.
+
+c4.9  A template with a fallback such as `{{ document.owner.first_name | default('x') }}` now silently renders `x` even when the owner has a first name.
+
+c4.10  The documentation does not warn that this is a breaking change for existing templates or say how to migrate them, and its new field list leaves out `owner` and `tags` and does not say which subfields each nested object has (`storage_path`, for instance, has `path` and `id` but no `name`).
+
+c4.11  `test_template_with_security` now passes only because `save` is absent from the dict (its expected log changed from "restricted operation" to "no attribute 'save'"), so it no longer tests the sandbox's blocking of `save`/`delete`/`update` in `templating/environment.py`.
+
+c4.12  Existing storage paths and `PAPERLESS_FILENAME_FORMAT` templates that use anything missing from the new dict (e.g. `document.tags.all()`, `document.storage_path.name`, `document.correspondent.slug`, `document.storage_type`, `document.file_type`, `document.created_date`, `document.notes`, `document.custom_fields`) now fail to render and silently fall back to ID-based names, so the affected files are renamed and moved the next time `update_filename_and_move_files` runs for them (`templating/filepath.py`, `file_handling.py`).
+
+c4.13  Many other previously working expressions now fail the same way, including `document.custom_fields`, `document.notes`, `get_public_filename()`, `created_date`, `file_type`, `has_archive_version`, `source_path`, `storage_type`, `correspondent.match`, `correspondent_id`, `storage_path.name` and `owner.get_username()`.

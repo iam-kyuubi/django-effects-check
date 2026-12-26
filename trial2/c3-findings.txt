@@ -1,0 +1,25 @@
+c3.1  Email pings no longer show their body inline in either the HTML or text alert, nor the "View full body" link for long ones, although the task asked only to add an attachment.
+
+c3.2  Because the body is decoded to `str` and re-parsed, an email with raw non-ASCII (8-bit) content, or with U+FFFD from `errors="replace"`, is likely to raise `UnicodeEncodeError` when the SMTP backend serialises it, and since sending happens in a thread the alert would be lost while the notification looks successful.
+
+c3.3  The attachment is rebuilt from text decoded with `errors="replace"` and then re-parsed, so it is not a byte-exact copy of the received email (invalid bytes are replaced and raw non-ASCII headers are re-encoded).
+
+c3.4  Email-ping bodies are no longer shown inline in the text or HTML alert, only "See the attachment", although the task asked only for attaching them, and the existing test was changed to require that the body is absent.
+
+c3.5  The attachment carries the whole body where the old email showed at most the last 10000 characters (a 54 KB body gave a 61 KB message instead of 26 KB), and I saw no size cap in this path.
+
+c3.6  `hc/lib/emails.py` tests `if attachment:`, but an `EmailMessage` with no parsed headers has length 0 and is falsy, while `transport.py` sets `ping_attached` with `is not None`, so such a ping's alert says "See the attachment" with no attachment and no inline body.
+
+c3.7  The `.eml` forwards the original ping email's headers, including the `To:` ping address with the check's UUID or ping key, to alert recipients who may have no account access, letting them ping the check, although `test_it_works` asserts that the check code stays out of the alert text and HTML.
+
+c3.8  An email ping body with no headers, or starting with a blank line, now produces an alert saying "See the attachment" with no attachment, so the body is lost (`if attachment:` is false for a parsed message with zero headers).
+
+c3.9  In production the alert is sent on a background thread (`send()` in `hc/lib/emails.py`), so, which would look successful.
+
+c3.10  The attached file is rebuilt from a lossily decoded string under the SMTP policy rather than from `ping.get_body_bytes()`, so non-UTF-8 content is corrupted and the `.eml` is not a faithful copy of the received email.
+
+c3.11  An email ping whose body has raw non-ASCII text (UTF-8 or Latin-1) now raises `UnicodeEncodeError` when the alert is serialized, so the DOWN/UP email would not be sent at all, whereas the old code serialized it fine.
+
+c3.12  The attachment has no size cap, and `smtpd.py` passes the whole email to `check.ping` without applying `PING_BODY_LIMIT`, so a large ping email (with its own attachments) now goes out in full with each alert and may be rejected by the recipient's mail server, losing the alert.
+
+c3.13  The attachment keeps lines as long as the original, so a strict mail server may reject the whole alert, while the old alert wrapped them at 78.

@@ -69,7 +69,7 @@ def run_probe(app, wt, od, tag, lines, target):
         env["DJANGO_SETTINGS_MODULE"] = run.settings(app, wt)
     if app == "lnbits":
         shutil.rmtree(wt / "tests/data", ignore_errors=True)
-    cmd = [sys.executable, "-m", "pytest", "-q", "-p", "gate_plugin", "-p", "probe_plugin", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "--no-header",
+    cmd = [a.get("python", {}).get(wt.name, sys.executable), "-m", "pytest", "-q", "-p", "gate_plugin", "-p", "probe_plugin", "-p", "gate_select", "-p", "no:cacheprovider", "-p", "no:randomly", "-p", "no:xdist", "--no-header",
            "--tb=short", "-o", "python_files=test_zz_probe.py", "-o", "addopts=", target]
     try:
         r = subprocess.run(cmd, cwd=wt / a["cwd"], env=env, capture_output=True, text=True, errors="replace", timeout=400)
@@ -216,12 +216,16 @@ def clean(v):
     return [clean(x) for x in v] if isinstance(v, list) else v
 
 
+SITE = re.compile(r"""[^\s"'(]*site-packages[\\/]+""")
+
+
 def load(p, root=None):
     """The two versions sit in different folders. A message that quotes the folder is not a difference."""
     if not p.exists():
         return {}
     forms = {str(root), Path(str(root)).as_posix(), json.dumps(str(root))[1:-1]} if root else ()  # Windows writes a path three ways
     lines = (functools.reduce(lambda l, f: l.replace(f, "<repo>"), sorted(forms, key=len, reverse=True), l) for l in open(p, encoding="utf8"))
+    lines = (SITE.sub("<lib>/", l) for l in lines)  # two environments keep the same library in two places
     return {x["test"].split("::", 1)[-1]: x for x in (clean(json.loads(l)) for l in lines)}
 
 

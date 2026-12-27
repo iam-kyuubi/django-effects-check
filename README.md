@@ -34,12 +34,18 @@ python path/to/django-effects-check/effects.py report    # exit code 1 if someth
 Your working tree, index and branches are not changed. Both versions are checked out in a temporary folder; `.env` and `local_settings.py`
 are copied over. **Probes run your project's code**, against the test database of your settings: mock what reaches outside.
 
+To check a **dependency upgrade**, make a second environment with the old packages and run `check` with the new one:
+
+```
+/path/to/new-env/bin/python effects.py check --old-python /path/to/old-env/bin/python
+```
+
 ## What it does not do
 
 - It sees only what the probes exercise. No difference is not proof of no change.
 - "Not mentioned" is the agent's own judgement of its own summary.
 - Async tests, settings variations and real queues are not covered.
-- Both versions run with the same installed packages.
+- Both versions run with the same installed packages unless you give `--old-python`.
 
 ## Tested so far
 

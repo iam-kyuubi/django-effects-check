@@ -1,6 +1,6 @@
 """The whole loop on a small project written here: init, an uncommitted change that does one announced and one unannounced thing, check, label, report.
 Run with a Python that has django, pytest, pytest-django and time-machine."""
-import json, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 EFFECTS = Path(__file__).resolve().parent.parent / "effects.py"
@@ -82,6 +82,35 @@ def run(*cmd, cwd, want=0):
     return r.stdout
 
 
+def environment(folder, rounding):
+    """An interpreter that sees this one's packages and its own version of a small library."""
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(folder)], check=True)
+    py = folder / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    mine = subprocess.run([str(py), "-c", "import sysconfig;print(sysconfig.get_path('purelib'))"], capture_output=True, text=True, check=True).stdout.strip()
+    lib = folder / "lib_money"
+    write(lib, "money.py", "def price(x):\n    return %s\n" % rounding)
+    here = [p for p in sys.path if p.endswith("site-packages")]
+    Path(mine, "money.pth").write_text("\n".join([str(lib), *here]) + "\n", encoding="utf8")
+    return str(py)
+
+
+def upgrade():
+    base = Path(tempfile.mkdtemp(prefix="up "))
+    old, new = environment(base / "old", "round(x)"), environment(base / "new", "int(x)")
+    root = base / "project"
+    for rel, text in {**FILES, "shop/migrations/__init__.py": "", "shop/migrations/0001_initial.py": MIGRATION, ".env": "s\n", "requirements.txt": "money==1\n",
+                      "shop/views.py": "from django.http import JsonResponse\nfrom money import price\n\n\ndef order(request):\n    return JsonResponse({\"total\": price(9.7)})\n\n\ndef item(request, key):\n    return JsonResponse({})\n"}.items():
+        write(root, rel, text)
+    git = ("git", "-c", "user.name=t", "-c", "user.email=t@localhost")
+    for a in (("init", "-q"), ("add", "-A"), ("commit", "-qm", "shop")):
+        run(*git, *a, cwd=root)
+    write(root, "requirements.txt", "money==2\n")
+    write(root, ".effects/probes/test_total.py", "def test_total(client):\n    client.get('/order/')\n")
+    out = run(new, str(EFFECTS), "check", "--old-python", old, cwd=root)
+    assert "body.total = 10" in out and "body.total = 9" in out, "the library's change is missing"
+    assert "NOT CHECKED" not in out, out
+
+
 def main():
     root = Path(tempfile.mkdtemp(prefix="shop "))  # a space in the path on purpose
     for rel, text in {**FILES, "shop/migrations/__init__.py": "", "shop/migrations/0001_initial.py": MIGRATION, ".env": "Corner shop\n"}.items():
@@ -111,6 +140,7 @@ def main():
     write(root, ".effects/labels.json", json.dumps({"test_order::test_order": ["not mentioned", "A quantity of 0 is now accepted"], "test_order::test_item": ["announced", "Items are gone"]}))
     out = run(*effects, "report", cwd=root, want=1)
     assert "NOT mentioned" in out and "A quantity of 0 is now accepted" in out
+    upgrade()
     print("OK")
 
 

@@ -5,6 +5,7 @@
   python effects.py report  [--project DIR]                 what the developer reads; exit 1 if something was not mentioned
 
 Run it with the project's own Python (3.12 or newer, with pytest, pytest-django and time-machine installed).
+For a dependency upgrade, run it with the new environment's Python and give the old one with --old-python.
 Probes are .effects/probes/*.py. "Old" is --base (default HEAD); "new" is the working tree, uncommitted files included.
 Your files and branches are not touched: both versions are checked out in a temporary folder.
 """
@@ -42,6 +43,16 @@ def snapshot(repo):
         return git(repo, "commit-tree", tree, "-p", "HEAD", "-m", "effects snapshot", env=env)
 
 
+def packages(python):
+    """Where an interpreter keeps its libraries, and which versions it has."""
+    code = "import json,sys,importlib.metadata as m; d={}\nfor x in m.distributions(): d.setdefault((x.metadata['Name'] or '?').lower(), x.version)\nprint(json.dumps([[p for p in sys.path if p.endswith('site-packages')], d]))"
+    r = subprocess.run([python, "-c", code], capture_output=True, text=True)
+    if r.returncode:
+        die("cannot run %s: %s" % (python, r.stderr[-400:]))
+    where, got = json.loads(r.stdout)
+    return ", ".join(where), got
+
+
 def settings_of(folder):
     if os.environ.get("DJANGO_SETTINGS_MODULE"):
         return os.environ["DJANGO_SETTINGS_MODULE"]
@@ -75,9 +86,18 @@ def check(a):
         die("no probes in .effects/probes (run `init` and follow the instructions it writes)")
     base, head = git(repo, "rev-parse", a.base + "^{commit}"), snapshot(repo)
     files = git(repo, "diff", "--name-only", base, head).splitlines()
-    if not files:
+    python = {}
+    if a.old_python:
+        old_python = str(Path(a.old_python).absolute())  # not resolve(): a venv's python is often a link
+        libs = dict(old=packages(old_python), new=packages(sys.executable))
+        moved = sorted("%s %s -> %s" % (n, libs["old"][1].get(n, "-"), libs["new"][1].get(n, "-"))
+                       for n in set(libs["old"][1]) | set(libs["new"][1]) if libs["old"][1].get(n) != libs["new"][1].get(n))
+        python = {"old": old_python}
+        print("packages that differ: %s" % ("; ".join(moved) or "none"))
+        print("their code is in:\n  old %s\n  new %s" % (libs["old"][0], libs["new"][0]))
+    elif not files:
         die("nothing differs from " + a.base)
-    run.APPS[APP] = dict(kind="django", settings=settings_of(folder), cwd=sub.as_posix(), env={},
+    run.APPS[APP] = dict(python=python, kind="django", settings=settings_of(folder), cwd=sub.as_posix(), env={},
                          copy=[(sub / f).as_posix() for f in LOCAL_FILES if (folder / f).exists()], source=str(repo))
     prep = folder / ".effects" / "prep"  # a shell command each fresh checkout needs, such as creating data folders
     if prep.exists():
@@ -203,6 +223,7 @@ def main():
     ap.add_argument("command", choices=["init", "check", "report"])
     ap.add_argument("--project", default=".", help="folder with manage.py")
     ap.add_argument("--base", default="HEAD", help="the version to compare with")
+    ap.add_argument("--old-python", help="Python of an environment with the old packages, to check a dependency upgrade")
     a = ap.parse_args()
     {"init": init, "check": check, "report": report}[a.command](a)
 

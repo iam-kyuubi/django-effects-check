@@ -48,6 +48,10 @@ python {effects} check
 
 Use the project's own Python. It compares with `HEAD`; if you have committed, add `--base <the commit before your work>`.
 
+**If the change upgrades a library**, the old side needs the old library: make a second environment with the packages from before the change and add
+`--old-python <that environment's python>`. `check` prints which versions differ and where each side's library code is. Read the changelog and the
+code of what moved, and write probes for what the project uses of it: defaults, errors, timeouts, stored formats.
+
 - `NOT CHECKED`: the probe is broken or did nothing. Fix it.
 - `NOT REACHED`: no probe ran these changed lines. Add one that does.
 - A probe you expected to differ and that is not listed: look it up in `.effects/out/findings.json` before you trust it.
